@@ -3,9 +3,12 @@ import "./terminal.js";
 
 const $ = id => document.getElementById(id);
 const SOUND_FONT_URL = "https://raw.githubusercontent.com/mrbumpy409/GeneralUser-GS/684543d5e5efaef08d02be50dcda8d552478fa60/GeneralUser-GS.sf2";
+const readStored = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback)); } catch { return fallback; } };
 const state = {
   tracks: [], filtered: [], current: -1, view: "all",
-  favorites: new Set(JSON.parse(localStorage.getItem("universum-favs") || "[]")),
+  favorites: new Set(readStored("universum-favs", [])),
+  queue: readStored("universum-queue", []), history: readStored("universum-history", []),
+  covers: readStored("universum-covers", {}),
   repeat: false, shuffle: false, sort: "title",
   midiBuffer: null, loadedId: null, enginePromise: null,
   context: null, synth: null, sequencer: null, worker: null,
@@ -33,14 +36,17 @@ function artStyle(track) {
 }
 function render() {
   const q=$("searchInput").value.trim().toLowerCase();
-  state.filtered=state.tracks.filter(t=>
-    (state.view!=="favorites"||state.favorites.has(t.id)) &&
-    (!q||(t.title+" "+t.artist).toLowerCase().includes(q))
-  );
-  state.filtered.sort((a,b)=>state.sort==="title"?a.title.localeCompare(b.title,"ru"):a.id.localeCompare(b.id));
+  let source=state.tracks;
+  if(state.view==="queue") source=state.queue.map(id=>state.tracks.find(t=>t.id===id)).filter(Boolean);
+  else if(state.view==="history") source=state.history.map(id=>state.tracks.find(t=>t.id===id)).filter(Boolean);
+  else if(state.view==="favorites") source=state.tracks.filter(t=>state.favorites.has(t.id));
+  state.filtered=source.filter(t=>!q||(t.title+" "+t.artist).toLowerCase().includes(q));
+  if(state.view!=="queue"&&state.view!=="history") state.filtered.sort((a,b)=>state.sort==="title"?a.title.localeCompare(b.title,"ru"):a.id.localeCompare(b.id));
   $("allCount").textContent=state.tracks.length;
   $("favCount").textContent=state.favorites.size;
-  $("resultLabel").textContent=state.filtered.length+" ОБЪЕКТОВ В КОЛЛЕКЦИИ";
+  $("queueCount").textContent=state.queue.length;
+  $("historyCount").textContent=state.history.length;
+  $("resultLabel").textContent=state.filtered.length+" "+(state.view==="queue"?"В ОЧЕРЕДИ":state.view==="history"?"НЕДАВНО СЛУШАЛИ":"ОБЪЕКТОВ В КОЛЛЕКЦИИ");
   $("emptyState").hidden=state.filtered.length!==0;
   $("tiles").innerHTML=state.filtered.map(t=>`
     <article class="track-card ${state.current>=0&&state.tracks[state.current].id===t.id?"playing":""}" data-id="${esc(t.id)}">
@@ -65,8 +71,36 @@ function updatePlayer() {
   document.documentElement.style.setProperty("--cover-a",p[0]);
   document.documentElement.style.setProperty("--cover-b",p[1]);
   document.documentElement.style.setProperty("--cover-c",p[2]);
-  $("coverArt").style.background=`linear-gradient(135deg,${p[0]},${p[1]} 55%,${p[2]})`;
+  $("coverArt").style.backgroundImage=state.covers[t.id]?'url("'+state.covers[t.id]+'")':`linear-gradient(135deg,${p[0]},${p[1]} 55%,${p[2]})`;
+  $("coverArt").classList.toggle("has-image",Boolean(state.covers[t.id]));
+  $("coverArt").dataset.layout=hash(t.id)%4;
+  void loadCover(t);
   document.querySelectorAll(".track-card").forEach(el=>el.classList.toggle("playing",el.dataset.id===t.id));
+}
+function saveQueue(){localStorage.setItem("universum-queue",JSON.stringify(state.queue));$("queueCount").textContent=state.queue.length;}
+function saveHistory(){localStorage.setItem("universum-history",JSON.stringify(state.history));$("historyCount").textContent=state.history.length;}
+function addQueue(id){if(state.queue.includes(id)){toast("УЖЕ В ОЧЕРЕДИ");return;}state.queue.push(id);saveQueue();if(state.view==="queue")render();toast("ДОБАВЛЕНО В ОЧЕРЕДЬ");}
+function addHistory(id){state.history=[id,...state.history.filter(x=>x!==id)].slice(0,50);saveHistory();if(state.view==="history")render();}
+async function loadCover(track){
+  if(Object.prototype.hasOwnProperty.call(state.covers,track.id)){applyCover(track);return;}
+  try{
+    const term=encodeURIComponent(track.title+" "+(track.artist||""));
+    const response=await fetch("https://itunes.apple.com/search?term="+term+"&entity=song&limit=5");
+    if(!response.ok)throw new Error("Artwork lookup "+response.status);
+    const data=await response.json();
+    const norm=s=>String(s||"").toLowerCase().replace(/[^a-z0-9а-яё]/gi,"");
+    const wanted=norm(track.title),artist=norm(track.artist);
+    const matches=(data.results||[]).filter(x=>{const found=norm(x.trackName);return found===wanted||found.includes(wanted)||wanted.includes(found);});
+    matches.sort((a,b)=>Number(norm(b.artistName).includes(artist))-Number(norm(a.artistName).includes(artist)));
+    state.covers[track.id]=matches[0]?.artworkUrl100?.replace("100x100bb","600x600bb")||null;
+  }catch(error){console.warn("Cover lookup failed:",track.title,error);state.covers[track.id]=null;}
+  localStorage.setItem("universum-covers",JSON.stringify(state.covers));applyCover(track);render();
+}
+function applyCover(track){
+  const url=state.covers[track.id],art=$("coverArt");
+  art.classList.toggle("has-image",Boolean(url));
+  art.style.backgroundImage=url?'url("'+url+'")':'linear-gradient(135deg,var(--cover-a),var(--cover-b) 55%,var(--cover-c))';
+  art.dataset.layout=hash(track.id)%4;
 }
 function saveFavorites() {
   localStorage.setItem("universum-favs",JSON.stringify([...state.favorites]));
@@ -132,8 +166,10 @@ async function ensureEngine() {
     });
     state.sequencer.eventHandler.addEvent("songEnded","universum-song-ended",()=>{
       state.playing=false;
+      $("coverArt").classList.remove("is-playing");
       $("playBtn").textContent="▶";
-      if(!state.repeat) $("engineStatus").textContent="FINISHED";
+      if(state.queue.length&&!state.repeat) next();
+      else if(!state.repeat) $("engineStatus").textContent="FINISHED";
     });
     $("engineStatus").textContent="SYNTH READY";
     $("engineStatus").title="GeneralUser GS 2.0.3 · S. Christian Collins";
@@ -166,6 +202,7 @@ async function choose(id,autoplay=false) {
   const index=state.tracks.findIndex(t=>t.id===id);
   if(index<0)return;
   state.current=index;
+  if(state.queue.includes(id)){state.queue=state.queue.filter(x=>x!==id);saveQueue();}
   state.midiBuffer=null;
   state.loadedId=null;
   if(state.sequencer){state.sequencer.pause();state.sequencer.currentTime=0;}
@@ -210,6 +247,8 @@ async function startPlayback() {
     state.sequencer.loopCount=state.repeat?Infinity:0;
     state.sequencer.play();
     state.playing=true;
+    addHistory(track.id);
+    $("coverArt").classList.add("is-playing");
     $("playBtn").textContent="Ⅱ";
     $("engineStatus").textContent="PLAYING";
     setTimeout(syncDuration,120);
@@ -223,6 +262,7 @@ async function startPlayback() {
 }
 function next(random=false) {
   if(!state.tracks.length)return;
+  if(!random&&!state.shuffle&&state.queue.length){void choose(state.queue[0],true);return;}
   const index=random||state.shuffle?Math.floor(Math.random()*state.tracks.length):(state.current+1)%state.tracks.length;
   void choose(state.tracks[index].id,true);
 }
@@ -238,9 +278,11 @@ function updateClock() {
   if(!state.sequencer)return;
   if(!state.sequencer.paused) {
     state.playing=true;
+    $("coverArt").classList.add("is-playing");
     $("playBtn").textContent="Ⅱ";
   } else if(state.playing) {
     state.playing=false;
+    $("coverArt").classList.remove("is-playing");
     $("playBtn").textContent="▶";
   }
   syncDuration();
@@ -281,6 +323,7 @@ function drawVisualizer() {
 
 $("tiles").addEventListener("click",event=>{
   const fav=event.target.closest("[data-fav]");
+  const queue=event.target.closest("[data-queue]");
   const playButton=event.target.closest("[data-play]");
   const card=event.target.closest(".track-card");
   if(fav) {
@@ -288,13 +331,16 @@ $("tiles").addEventListener("click",event=>{
     state.favorites.has(id)?state.favorites.delete(id):state.favorites.add(id);
     saveFavorites();event.stopPropagation();return;
   }
+  if(queue){addQueue(queue.dataset.queue);return;}
   if(playButton){void choose(playButton.dataset.play,true);return;}
   if(card)void choose(card.dataset.id,false);
 });
 document.querySelectorAll(".nav-item").forEach(button=>button.addEventListener("click",()=>{
   state.view=button.dataset.view;
   document.querySelectorAll(".nav-item").forEach(item=>item.classList.toggle("active",item===button));
-  $("viewTitle").innerHTML=state.view==="favorites"?"Избранное<span>♡</span>":"Коллекция<span>✳</span>";
+  const titles={all:"Коллекция<span>✳</span>",favorites:"Избранное<span>♡</span>",queue:"Очередь<span>＋</span>",history:"История<span>↶</span>"};
+  $("viewTitle").innerHTML=titles[state.view]||titles.all;
+  $("sortButton").hidden=state.view==="queue"||state.view==="history";
   $("viewSubtitle").textContent="";
   render();
 }));
