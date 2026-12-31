@@ -150,6 +150,10 @@ async function loadLibrary() {
     if(!response.ok) throw new Error("tracks.json: "+response.status);
     state.tracks=await response.json();
     if(!state.tracks.length) throw new Error("Каталог пуст");
+    const validIds=new Set(state.tracks.map(track=>track.id));
+    state.queue=state.queue.filter(id=>validIds.has(id));
+    state.history=state.history.filter(id=>validIds.has(id));
+    saveQueue();saveHistory();
     $("trackCount").textContent=state.tracks.length;
     $("libraryStatus").textContent="ONLINE";
     $("engineStatus").textContent="READY";
