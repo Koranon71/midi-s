@@ -8,7 +8,7 @@ const state = {
   tracks: [], filtered: [], current: -1, view: "all",
   favorites: new Set(readStored("universum-favs", [])),
   queue: readStored("universum-queue", []), history: readStored("universum-history", []),
-  covers: Object.fromEntries(Object.entries(readStored("universum-covers", {})).filter(([,url])=>typeof url==="string"&&(url.startsWith("https://")||url.startsWith("http://")))), coverMisses: readStored("universum-cover-misses", {}), coverPending: new Set(), coverObserver: null,
+  covers: Object.fromEntries(Object.entries(readStored("universum-covers", {})||{}).filter(([,url])=>typeof url==="string"&&(url.startsWith("https://")||url.startsWith("http://")))), coverMisses: Object.assign({},readStored("universum-cover-misses", {})), coverPending: new Set(), coverObserver: null,
   repeat: false, shuffle: false, sort: "title",
   midiBuffer: null, loadedId: null, enginePromise: null,
   context: null, synth: null, sequencer: null, worker: null,
