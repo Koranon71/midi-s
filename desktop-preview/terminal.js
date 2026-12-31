@@ -75,7 +75,8 @@ function requestAccess(){
 }
 document.querySelectorAll(".term-file").forEach(el=>el.addEventListener("click",()=>openFile(el.dataset.id)));
 document.getElementById("termClose").addEventListener("click",closeTerminal);
-const terminalInput=document.getElementById("termInput");\nterminalInput?.addEventListener("keydown",event=>{if(event.key==="Enter"){runTerminalCommand(terminalInput.value);terminalInput.value="";}});
+const terminalInput=document.getElementById("termInput");
+terminalInput?.addEventListener("keydown",event=>{if(event.key==="Enter"){runTerminalCommand(terminalInput.value);terminalInput.value="";}});
 document.addEventListener("keydown",event=>{
  if(event.key==="Escape"&&document.getElementById("fullscreen-terminal").classList.contains("active"))closeTerminal();
 });
