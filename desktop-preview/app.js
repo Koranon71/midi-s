@@ -1,7 +1,7 @@
 import { Sequencer, WorkerSynthesizer } from "https://esm.sh/spessasynth_lib@4.4.13?bundle";
 
 const $ = id => document.getElementById(id);
-const SOUND_FONT_URL = "https://cdn.jsdelivr.net/gh/HKT0131/audio-assets@main/GeneralUser-GS.sf2";
+const SOUND_FONT_URL = "https://raw.githubusercontent.com/mrbumpy409/GeneralUser-GS/684543d5e5efaef08d02be50dcda8d552478fa60/GeneralUser-GS.sf2";
 const state = {
   tracks: [], filtered: [], current: -1, view: "all",
   favorites: new Set(JSON.parse(localStorage.getItem("universum-favs") || "[]")),
