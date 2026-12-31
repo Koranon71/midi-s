@@ -1,0 +1,27 @@
+name: Universum validation
+
+on:
+  pull_request:
+    paths:
+      - "desktop-preview/**"
+      - ".github/workflows/validate-universum.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "desktop-preview/**"
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --input-type=module --check < desktop-preview/app.js
+          node --check desktop-preview/terminal.js
+      - name: Validate track catalogue
+        run: python -m json.tool desktop-preview/tracks.json > /dev/null
