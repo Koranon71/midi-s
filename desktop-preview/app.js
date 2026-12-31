@@ -8,7 +8,7 @@ const state = {
   tracks: [], filtered: [], current: -1, view: "all",
   favorites: new Set(readStored("universum-favs", [])),
   queue: readStored("universum-queue", []), history: readStored("universum-history", []),
-  covers: readStored("universum-covers", {}),
+  covers: readStored("universum-covers", {}), coverPending: new Set(), coverObserver: null,
   repeat: false, shuffle: false, sort: "title",
   midiBuffer: null, loadedId: null, enginePromise: null,
   context: null, synth: null, sequencer: null, worker: null,
@@ -61,6 +61,16 @@ function render() {
       <div class="tile-actions"><button class="tile-queue ${state.queue.includes(t.id)?"queued":""}" data-queue="${esc(t.id)}" title="Добавить в очередь">${state.queue.includes(t.id)?"✓":"＋"}</button><button class="tile-fav ${state.favorites.has(t.id)?"active":""}" data-fav="${esc(t.id)}" aria-label="В избранное">♡</button></div>
     </article>`
   ).join("");
+  if(state.coverObserver) state.coverObserver.disconnect();
+  if("IntersectionObserver" in window){
+    state.coverObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+      if(!entry.isIntersecting)return;
+      const track=state.tracks.find(t=>t.id===entry.target.dataset.id);
+      if(track) void loadCover(track);
+      state.coverObserver.unobserve(entry.target);
+    }),{root:$("library"),rootMargin:"180px"});
+    document.querySelectorAll(".track-card").forEach(card=>state.coverObserver.observe(card));
+  }
 }
 function updatePlayer() {
   const t=state.tracks[state.current];
@@ -88,6 +98,8 @@ function addQueue(id){if(state.queue.includes(id)){if(state.view==="queue"){stat
 function addHistory(id){state.history=[id,...state.history.filter(x=>x!==id)].slice(0,50);saveHistory();if(state.view==="history")render();}
 async function loadCover(track){
   if(Object.prototype.hasOwnProperty.call(state.covers,track.id)){applyCover(track);return;}
+  if(state.coverPending.has(track.id))return;
+  state.coverPending.add(track.id);
   try{
     const term=encodeURIComponent(track.title+" "+(track.artist||""));
     const response=await fetch("https://itunes.apple.com/search?term="+term+"&entity=song&limit=5");
@@ -99,18 +111,20 @@ async function loadCover(track){
     matches.sort((a,b)=>Number(norm(b.artistName).includes(artist))-Number(norm(a.artistName).includes(artist)));
     state.covers[track.id]=matches[0]?.artworkUrl100?.replace("100x100bb","600x600bb")||null;
   }catch(error){console.warn("Cover lookup failed:",track.title,error);state.covers[track.id]=null;}
+  state.coverPending.delete(track.id);
   localStorage.setItem("universum-covers",JSON.stringify(state.covers));applyCover(track);render();
 }
 function applyCover(track){
-  const url=state.covers[track.id],art=$("coverArt");
-  art.classList.toggle("has-image",Boolean(url));
-  art.style.backgroundImage=url?'url("'+url+'")':'linear-gradient(135deg,var(--cover-a),var(--cover-b) 55%,var(--cover-c))';
-  art.dataset.layout=hash(track.id)%4;
-  if(state.tracks[state.current]?.id!==track.id)return;
-  art.classList.toggle("is-playing",state.playing);
+  const url=state.covers[track.id];
   const card=[...document.querySelectorAll(".track-card")].find(el=>el.dataset.id===track.id);
   const tile=card?.querySelector(".tile-art");
-  if(tile){tile.classList.toggle("has-image",Boolean(url));tile.style.backgroundImage=url?"url("+url+")":"";}
+  if(tile){tile.classList.toggle("has-image",Boolean(url));tile.style.backgroundImage=url?("url("+url+")"):"";}
+  if(state.tracks[state.current]?.id!==track.id)return;
+  const art=$("coverArt");
+  art.classList.toggle("has-image",Boolean(url));
+  art.style.backgroundImage=url?("url("+url+")"):"linear-gradient(135deg,var(--cover-a),var(--cover-b) 55%,var(--cover-c))";
+  art.dataset.layout=hash(track.id)%4;
+  art.classList.toggle("is-playing",state.playing);
 }
 function saveFavorites() {
   localStorage.setItem("universum-favs",JSON.stringify([...state.favorites]));
