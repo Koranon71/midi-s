@@ -1,56 +1,357 @@
-(() => {
-  const overlay = document.getElementById('archiveOverlay');
-  const frame = document.getElementById('archiveFrame');
-  const randomButton = document.getElementById('randomBtn');
-  let randomAfterLoad = false;
+import { Sequencer, WorkerSynthesizer } from "https://esm.sh/spessasynth_lib@4.4.13?bundle";
 
-  function openArchive(random = false) {
-    overlay.hidden = false;
-    document.body.style.overflow = 'hidden';
-    if (random) {
-      randomAfterLoad = true;
-      tryRandomTrack();
-    }
+const $ = id => document.getElementById(id);
+const SOUND_FONT_URL = "https://cdn.jsdelivr.net/gh/HKT0131/audio-assets@main/GeneralUser-GS.sf2";
+const state = {
+  tracks: [], filtered: [], current: -1, view: "all",
+  favorites: new Set(JSON.parse(localStorage.getItem("universum-favs") || "[]")),
+  repeat: false, shuffle: false, sort: "title",
+  midiBuffer: null, loadedId: null, enginePromise: null,
+  context: null, synth: null, sequencer: null, worker: null,
+  analyser: null, gain: null, timer: null, playing: false
+};
+const palettes = [
+  ["#d8ff35","#ff4b9a","#9168ff"],["#50e4d0","#ff9b4a","#8b72ff"],
+  ["#ff4b9a","#ffcf45","#5c49b8"],["#a6ffcb","#ff6b6b","#4e6dff"],
+  ["#c8a7ff","#f4e65b","#ff659c"],["#ffb84a","#43d6c7","#eb4d9b"]
+];
+const hash = s => { let h=2166136261; for(let i=0;i<s.length;i++) h=Math.imul(h^s.charCodeAt(i),16777619); return h>>>0; };
+const palette = s => palettes[hash(s)%palettes.length];
+const esc = s => String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const formatTime = n => !Number.isFinite(n)||n<0 ? "0:00" : Math.floor(n/60)+":"+String(Math.floor(n%60)).padStart(2,"0");
+
+function toast(message) {
+  $("toast").textContent=message;
+  $("toast").classList.add("show");
+  setTimeout(()=>$("toast").classList.remove("show"),2600);
+}
+function artStyle(track) {
+  const p=palette(track.title);
+  return `--a:${p[0]};--b:${p[1]};--c:${p[2]}`;
+}
+function render() {
+  const q=$("searchInput").value.trim().toLowerCase();
+  state.filtered=state.tracks.filter(t=>
+    (state.view!=="favorites"||state.favorites.has(t.id)) &&
+    (!q||(t.title+" "+t.artist).toLowerCase().includes(q))
+  );
+  state.filtered.sort((a,b)=>state.sort==="title"?a.title.localeCompare(b.title,"ru"):a.id.localeCompare(b.id));
+  $("allCount").textContent=state.tracks.length;
+  $("favCount").textContent=state.favorites.size;
+  $("resultLabel").textContent=state.filtered.length+" ОБЪЕКТОВ В КОЛЛЕКЦИИ";
+  $("emptyState").hidden=state.filtered.length!==0;
+  $("tiles").innerHTML=state.filtered.map(t=>`
+    <article class="track-card ${state.current>=0&&state.tracks[state.current].id===t.id?"playing":""}" data-id="${esc(t.id)}">
+      <div class="tile-art" style="${artStyle(t)}"><span>☺</span><i></i></div>
+      <button class="tile-play" data-play="${esc(t.id)}" aria-label="Слушать ${esc(t.title)}">▶</button>
+      <div class="tile-title" title="${esc(t.title)}">${esc(t.title)}</div>
+      <div class="tile-sub" title="${esc(t.artist)}">${esc(t.artist||"MIDI OBJECT")}</div>
+      <div class="tile-actions"><button class="tile-fav ${state.favorites.has(t.id)?"active":""}" data-fav="${esc(t.id)}" aria-label="В избранное">♡</button></div>
+    </article>`
+  ).join("");
+}
+function updatePlayer() {
+  const t=state.tracks[state.current];
+  if(!t)return;
+  $("playerTitle").textContent=t.title;
+  $("playerArtist").textContent=t.artist||"MIDI FILE";
+  $("trackCategory").textContent="MIDI COLLECTION";
+  $("likeCurrent").classList.toggle("active",state.favorites.has(t.id));
+  const p=palette(t.title);
+  document.documentElement.style.setProperty("--cover-a",p[0]);
+  document.documentElement.style.setProperty("--cover-b",p[1]);
+  document.documentElement.style.setProperty("--cover-c",p[2]);
+  $("coverArt").style.background=`linear-gradient(135deg,${p[0]},${p[1]} 55%,${p[2]})`;
+  document.querySelectorAll(".track-card").forEach(el=>el.classList.toggle("playing",el.dataset.id===t.id));
+}
+function saveFavorites() {
+  localStorage.setItem("universum-favs",JSON.stringify([...state.favorites]));
+  $("favCount").textContent=state.favorites.size;
+  render();
+}
+async function loadLibrary() {
+  try {
+    $("libraryStatus").textContent="ЧИТАЕМ КОЛЛЕКЦИЮ";
+    const response=await fetch("./tracks.json");
+    if(!response.ok) throw new Error("tracks.json: "+response.status);
+    state.tracks=await response.json();
+    if(!state.tracks.length) throw new Error("Каталог пуст");
+    $("trackCount").textContent=state.tracks.length;
+    $("libraryStatus").textContent="КОЛЛЕКЦИЯ НА СВЯЗИ";
+    $("engineStatus").textContent="SYNTH READY · WAITING";
+    render();
+  } catch(error) {
+    $("libraryStatus").textContent="КОЛЛЕКЦИЯ НЕ НАЙДЕНА";
+    $("tiles").innerHTML='<div class="loading-tiles">Не удалось загрузить tracks.json. Проверь, что сайт открыт через GitHub Pages или локальный сервер.</div>';
+    console.error(error);
   }
-  function tryRandomTrack() {
-    if (!randomAfterLoad) return;
-    try {
-      const button = frame.contentDocument?.getElementById('randomBtn');
-      if (button) {
-        button.click();
-        randomAfterLoad = false;
+}
+async function ensureEngine() {
+  if(state.synth) return;
+  if(state.enginePromise) return state.enginePromise;
+  state.enginePromise=(async()=>{
+    $("engineStatus").textContent="ЗАГРУЖАЕМ SOUNDfont · 0%";
+    const response=await fetch(SOUND_FONT_URL);
+    if(!response.ok) throw new Error("SoundFont request failed: "+response.status);
+    const total=Number(response.headers.get("content-length"))||0;
+    const reader=response.body?.getReader();
+    let bytes=0,parts=[];
+    if(reader) {
+      while(true) {
+        const {done,value}=await reader.read();
+        if(done) break;
+        parts.push(value);bytes+=value.length;
+        if(total) $("engineStatus").textContent="SOUNDFONT · "+Math.round(bytes/total*100)+"%";
       }
-    } catch (_) {
-      randomAfterLoad = false;
+      const joined=new Uint8Array(bytes);let offset=0;
+      for(const part of parts){joined.set(part,offset);offset+=part.length;}
+      state.soundFontBuffer=joined.buffer;
+    } else state.soundFontBuffer=await response.arrayBuffer();
+
+    state.context=new AudioContext();
+    await WorkerSynthesizer.registerPlaybackWorklet(state.context);
+    state.worker=new Worker(new URL("./synth-worker.js",import.meta.url),{type:"module"});
+    state.synth=new WorkerSynthesizer(state.context,state.worker.postMessage.bind(state.worker));
+    state.worker.addEventListener("message",event=>state.synth.handleWorkerMessage(event.data));
+    state.analyser=state.context.createAnalyser();
+    state.analyser.fftSize=2048;
+    state.gain=state.context.createGain();
+    state.gain.gain.value=Number($("volume").value);
+    state.synth.connect(state.analyser);
+    state.analyser.connect(state.gain);
+    state.gain.connect(state.context.destination);
+    await state.synth.isReady;
+    await state.synth.soundBankManager.addSoundBank(state.soundFontBuffer,"main");
+    state.sequencer=new Sequencer(state.synth);
+    state.sequencer.eventHandler.addEvent("songChange","universum-song-change",()=>{
+      syncDuration();
+    });
+    state.sequencer.eventHandler.addEvent("songEnded","universum-song-ended",()=>{
+      state.playing=false;
+      $("playBtn").textContent="▶";
+      if(!state.repeat) $("engineStatus").textContent="TRACK FINISHED";
+    });
+    $("engineStatus").textContent="GENERALUSER GS · READY";
+    $("engineStatus").title="GeneralUser GS 2.0.3 · S. Christian Collins";
+  })();
+  try { await state.enginePromise; }
+  catch(error) {
+    state.enginePromise=null;
+    state.synth=null;
+    $("engineStatus").textContent="SYNTH ERROR";
+    console.error(error);
+    throw error;
+  }
+}
+async function loadMidi(track) {
+  if(state.loadedId===track.id && state.midiBuffer) return;
+  $("engineStatus").textContent="ЗАГРУЖАЕМ MIDI";
+  const response=await fetch("../"+track.url);
+  if(!response.ok) throw new Error("MIDI file not found: "+track.url);
+  state.midiBuffer=await response.arrayBuffer();
+  state.loadedId=track.id;
+}
+function syncDuration() {
+  if(!state.sequencer)return;
+  const duration=state.sequencer.duration||0;
+  $("duration").textContent=formatTime(duration);
+  $("currentTime").textContent=formatTime(state.sequencer.currentTime||0);
+  $("progress").value=duration?Math.round((state.sequencer.currentTime/duration)*1000):0;
+}
+async function choose(id,autoplay=false) {
+  const index=state.tracks.findIndex(t=>t.id===id);
+  if(index<0)return;
+  state.current=index;
+  state.midiBuffer=null;
+  state.loadedId=null;
+  if(state.sequencer){state.sequencer.pause();state.sequencer.currentTime=0;}
+  state.playing=false;
+  $("playBtn").textContent="▶";
+  $("currentTime").textContent="0:00";
+  $("duration").textContent="--:--";
+  $("progress").value=0;
+  updatePlayer();render();
+  $("engineStatus").textContent="TRACK SELECTED";
+  try {
+    await loadMidi(state.tracks[index]);
+    $("engineStatus").textContent="MIDI READY · PRESS PLAY";
+    if(autoplay) await startPlayback();
+  } catch(error) {
+    $("engineStatus").textContent="MIDI FILE ERROR";
+    toast("Не удалось загрузить этот MIDI-файл");
+    console.error(error);
+  }
+}
+async function startPlayback() {
+  if(state.current<0) {
+    if(state.tracks.length) await choose(state.tracks[0].id,true);
+    return;
+  }
+  try {
+    const track=state.tracks[state.current];
+    if(!state.midiBuffer || state.loadedId!==track.id) await loadMidi(track);
+    await ensureEngine();
+    await state.context.resume();
+    if(state.sequencer && state.activeSequenceId===track.id && !state.sequencer.paused) {
+      state.sequencer.pause();
+      state.playing=false;
+      $("playBtn").textContent="▶";
+      return;
+    }
+    if(state.activeSequenceId!==track.id) {
+      state.sequencer.loopCount=state.repeat?Infinity:0;
+      state.sequencer.loadNewSongList([{binary:state.midiBuffer,fileName:track.title}]);
+      state.activeSequenceId=track.id;
+    }
+    state.sequencer.loopCount=state.repeat?Infinity:0;
+    state.sequencer.play();
+    state.playing=true;
+    $("playBtn").textContent="Ⅱ";
+    $("engineStatus").textContent="NOW PLAYING · GENERALUSER GS";
+    setTimeout(syncDuration,120);
+  } catch(error) {
+    state.playing=false;
+    $("playBtn").textContent="▶";
+    $("engineStatus").textContent="PLAYBACK ERROR";
+    toast("Не удалось запустить синтезатор: "+error.message);
+    console.error(error);
+  }
+}
+function next(random=false) {
+  if(!state.tracks.length)return;
+  const index=random||state.shuffle?Math.floor(Math.random()*state.tracks.length):(state.current+1)%state.tracks.length;
+  void choose(state.tracks[index].id,true);
+}
+function previous() {
+  if(state.current<0)return;
+  if(state.sequencer && state.sequencer.currentTime>3) {
+    state.sequencer.currentTime=0;syncDuration();return;
+  }
+  const index=(state.current-1+state.tracks.length)%state.tracks.length;
+  void choose(state.tracks[index].id,true);
+}
+function updateClock() {
+  if(!state.sequencer)return;
+  if(!state.sequencer.paused) {
+    state.playing=true;
+    $("playBtn").textContent="Ⅱ";
+  } else if(state.playing) {
+    state.playing=false;
+    $("playBtn").textContent="▶";
+  }
+  syncDuration();
+}
+function drawVisualizer() {
+  const canvas=$("visualizer"),ctx=canvas.getContext("2d");
+  let width=0,height=0,dpr=1;
+  function resize() {
+    dpr=window.devicePixelRatio||1;
+    width=canvas.clientWidth;height=canvas.clientHeight;
+    canvas.width=Math.max(1,Math.floor(width*dpr));
+    canvas.height=Math.max(1,Math.floor(height*dpr));
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  resize();window.addEventListener("resize",resize);
+  const data=new Uint8Array(1024);
+  let phase=0;
+  function frame() {
+    phase+=.035;
+    ctx.clearRect(0,0,width,height);
+    const active=state.analyser;
+    if(active) active.getByteTimeDomainData(data);
+    ctx.beginPath();
+    for(let x=0;x<width;x++) {
+      let y=height/2;
+      if(active) {
+        const sample=data[Math.min(data.length-1,Math.floor(x/Math.max(1,width)*data.length))];
+        y+=(sample-128)*.43;
+      } else y+=Math.sin(x*.045+phase*2)*Math.sin(x*.012+phase)*5;
+      if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+    }
+    ctx.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue("--cover-b").trim()||"#ff4b9a";
+    ctx.lineWidth=2;ctx.shadowBlur=8;ctx.shadowColor=ctx.strokeStyle;ctx.stroke();ctx.shadowBlur=0;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+$("tiles").addEventListener("click",event=>{
+  const fav=event.target.closest("[data-fav]");
+  const playButton=event.target.closest("[data-play]");
+  const card=event.target.closest(".track-card");
+  if(fav) {
+    const id=fav.dataset.fav;
+    state.favorites.has(id)?state.favorites.delete(id):state.favorites.add(id);
+    saveFavorites();event.stopPropagation();return;
+  }
+  if(playButton){void choose(playButton.dataset.play,true);return;}
+  if(card)void choose(card.dataset.id,false);
+});
+document.querySelectorAll(".nav-item").forEach(button=>button.addEventListener("click",()=>{
+  state.view=button.dataset.view;
+  document.querySelectorAll(".nav-item").forEach(item=>item.classList.toggle("active",item===button));
+  $("viewTitle").innerHTML=state.view==="favorites"?"Избранное<span>♡</span>":"Коллекция<span>✳</span>";
+  $("viewSubtitle").textContent=state.view==="favorites"?"Мелодии, которые ты сохранил.":"Мелодии, которые нашли дорогу сюда.";
+  render();
+}));
+$("searchInput").addEventListener("input",render);
+$("sortButton").addEventListener("click",()=>{
+  state.sort=state.sort==="title"?"added":"title";
+  $("sortButton").textContent=state.sort==="title"?"НАЗВАНИЕ ↕":"ДОБАВЛЕНИЕ ↕";
+  render();
+});
+$("playBtn").addEventListener("click",()=>void startPlayback());
+$("nextBtn").addEventListener("click",()=>next());
+$("prevBtn").addEventListener("click",previous);
+$("shuffleBtn").addEventListener("click",()=>{
+  state.shuffle=!state.shuffle;
+  $("shuffleBtn").classList.toggle("active",state.shuffle);
+});
+$("randomTop").addEventListener("click",()=>next(true));
+$("repeatBtn").addEventListener("click",()=>{
+  state.repeat=!state.repeat;
+  $("repeatBtn").classList.toggle("active",state.repeat);
+  if(state.sequencer)state.sequencer.loopCount=state.repeat?Infinity:0;
+});
+$("likeCurrent").addEventListener("click",()=>{
+  const track=state.tracks[state.current];if(!track)return;
+  state.favorites.has(track.id)?state.favorites.delete(track.id):state.favorites.add(track.id);
+  saveFavorites();
+  $("likeCurrent").classList.toggle("active",state.favorites.has(track.id));
+});
+$("progress").addEventListener("input",event=>{
+  if(state.sequencer && state.sequencer.duration) {
+    state.sequencer.currentTime=Number(event.target.value)/1000*state.sequencer.duration;
+    syncDuration();
+  }
+});
+$("volume").addEventListener("input",event=>{
+  if(state.gain)state.gain.gain.setTargetAtTime(Number(event.target.value),state.context.currentTime,.02);
+});
+document.addEventListener("keydown",event=>{
+  if(event.key==="/"&&document.activeElement!==$("searchInput")){event.preventDefault();$("searchInput").focus();}
+  if(event.code==="Space"&&document.activeElement.tagName!=="INPUT"){event.preventDefault();void startPlayback();}
+});
+function boot() {
+  const started=performance.now(),duration=2600;
+  function tick(now) {
+    const progress=Math.min(100,(now-started)/duration*100);
+    $("bootProgress").style.width=progress+"%";
+    if(progress<100)requestAnimationFrame(tick);
+    else {
+      $("bootStatus").textContent="ПРИВЕТ, СТРАННИК.";
+      setTimeout(()=>{
+        $("boot").classList.add("melting");
+        setTimeout(()=>{
+          $("boot").classList.add("done");
+          $("app").classList.add("ready");
+          $("app").setAttribute("aria-hidden","false");
+          void loadLibrary();drawVisualizer();
+        },900);
+      },650);
     }
   }
-  frame.addEventListener('load', tryRandomTrack);
-  document.getElementById('enterBtn').addEventListener('click', () => openArchive(false));
-  randomButton.addEventListener('click', () => openArchive(true));
-  document.getElementById('closeArchive').addEventListener('click', () => {
-    overlay.hidden = true;
-    document.body.style.overflow = '';
-  });
-  document.getElementById('aboutBtn').addEventListener('click', () => {
-    document.getElementById('aboutOverlay').hidden = false;
-  });
-  document.getElementById('closeAbout').addEventListener('click', () => {
-    document.getElementById('aboutOverlay').hidden = true;
-  });
-  document.getElementById('aboutOverlay').addEventListener('click', event => {
-    if (event.target.id === 'aboutOverlay') event.currentTarget.hidden = true;
-  });
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') {
-      overlay.hidden = true;
-      document.getElementById('aboutOverlay').hidden = true;
-      document.body.style.overflow = '';
-    }
-  });
-  function updateClock() {
-    document.getElementById('clock').textContent =
-      new Intl.DateTimeFormat('ru-RU', {hour:'2-digit',minute:'2-digit'}).format(new Date());
-  }
-  updateClock();
-  setInterval(updateClock, 30000);
-})();
+  requestAnimationFrame(tick);
+}
+state.timer=setInterval(updateClock,120);
+boot();
