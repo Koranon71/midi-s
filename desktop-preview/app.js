@@ -314,17 +314,19 @@ function drawVisualizer() {
     ctx.clearRect(0,0,width,height);
     const active=state.analyser;
     if(active) active.getByteTimeDomainData(data);
+    const color=getComputedStyle(document.documentElement).getPropertyValue("--cover-b").trim()||"#ff4b9a";
     ctx.beginPath();
     for(let x=0;x<width;x++) {
       let y=height/2;
       if(active) {
         const sample=data[Math.min(data.length-1,Math.floor(x/Math.max(1,width)*data.length))];
-        y+=(sample-128)*.43;
-      } else y+=Math.sin(x*.045+phase*2)*Math.sin(x*.012+phase)*5;
+        y+=(sample-128)*.72;
+      } else y+=Math.sin(x*.045+phase*2)*Math.sin(x*.012+phase)*7;
       if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
     }
-    ctx.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue("--cover-b").trim()||"#ff4b9a";
-    ctx.lineWidth=2;ctx.shadowBlur=8;ctx.shadowColor=ctx.strokeStyle;ctx.stroke();ctx.shadowBlur=0;
+    ctx.strokeStyle=color;ctx.lineWidth=2.4;ctx.shadowBlur=15;ctx.shadowColor=color;ctx.stroke();ctx.shadowBlur=0;
+    ctx.beginPath();ctx.moveTo(0,height/2);ctx.lineTo(width,height/2);
+    ctx.strokeStyle=color+"35";ctx.lineWidth=1;ctx.stroke();
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
