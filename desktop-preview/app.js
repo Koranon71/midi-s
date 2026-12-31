@@ -206,8 +206,12 @@ async function findMusicBrainzCover(track){
     return rank(a)-rank(b);
   });
   for(const group of groups.slice(0,8)){
-    const art=await fetch("https://coverartarchive.org/release-group/"+group.id+"/front-500");
-    if(art.ok)return art.url;
+    const art=await fetch("https://coverartarchive.org/release-group/"+group.id,{headers:{"Accept":"application/json"}});
+    if(!art.ok)continue;
+    const artwork=await art.json();
+    const front=(artwork.images||[]).find(image=>image.front)||(artwork.images||[])[0];
+    const url=front?.thumbnails?.["500"]||front?.thumbnails?.large||front?.image;
+    if(url)return url;
   }
   return null;
 }
