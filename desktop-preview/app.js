@@ -3,7 +3,22 @@
   const toast = document.getElementById('toast');
   let z = 10;
   const showToast = (message) => { toast.textContent = message; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2200); };
+  const archiveFrame = document.querySelector('.archive-content iframe');
+  let randomWhenReady = false;
+  function triggerRandomTrack() {
+    try {
+      const button = archiveFrame.contentDocument?.getElementById('randomBtn');
+      if (button) { button.click(); randomWhenReady = false; }
+    } catch (_) { showToast('Открой музыкальный архив и попробуй ещё раз.'); }
+  }
+  archiveFrame.addEventListener('load', () => { if (randomWhenReady) triggerRandomTrack(); });
   function openApp(name) {
+    if (name === 'random') {
+      openApp('archive');
+      randomWhenReady = true;
+      if (archiveFrame.contentDocument?.readyState === 'complete') triggerRandomTrack();
+      return;
+    }
     const win = document.querySelector('[data-window="' + name + '"]');
     if (!win) return;
     windows.forEach(w => { if (w !== win) w.hidden = true; });
@@ -13,8 +28,12 @@
     if (name === 'terminal') document.getElementById('terminalInput').focus();
   }
   document.querySelectorAll('[data-open]').forEach(button => button.addEventListener('click', () => openApp(button.dataset.open)));
-  document.querySelectorAll('.win-close').forEach(button => button.addEventListener('click', () => { button.closest('.app-window').hidden = true; }));
-  document.querySelectorAll('.win-min').forEach(button => button.addEventListener('click', () => { button.closest('.app-window').hidden = true; }));
+  function closeWindow(button) {
+    button.closest('.app-window').hidden = true;
+    document.querySelectorAll('.dock-btn').forEach(b => b.classList.remove('active'));
+  }
+  document.querySelectorAll('.win-close').forEach(button => button.addEventListener('click', () => closeWindow(button)));
+  document.querySelectorAll('.win-min').forEach(button => button.addEventListener('click', () => closeWindow(button)));
   document.querySelectorAll('.app-window').forEach(win => win.addEventListener('pointerdown', () => win.style.zIndex = ++z));
   document.getElementById('aboutBtn').addEventListener('click', () => openApp('about'));
   function clock(){ document.getElementById('clock').textContent = new Intl.DateTimeFormat('ru-RU',{hour:'2-digit',minute:'2-digit'}).format(new Date()); }
