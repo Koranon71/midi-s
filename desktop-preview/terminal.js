@@ -74,7 +74,8 @@ function requestAccess(){
  else if(code)window.dispatchEvent(new CustomEvent("universum-toast",{detail:"ДОСТУП ЗАПРЕЩЁН"}));
 }
 document.querySelectorAll(".term-file").forEach(el=>el.addEventListener("click",()=>openFile(el.dataset.id)));
-document.getElementById("termClose").addEventListener("click",closeTerminal);\nconst terminalInput=document.getElementById("termInput");\nterminalInput?.addEventListener("keydown",event=>{if(event.key==="Enter"){runTerminalCommand(terminalInput.value);terminalInput.value="";}});
+document.getElementById("termClose").addEventListener("click",closeTerminal);
+const terminalInput=document.getElementById("termInput");\nterminalInput?.addEventListener("keydown",event=>{if(event.key==="Enter"){runTerminalCommand(terminalInput.value);terminalInput.value="";}});
 document.addEventListener("keydown",event=>{
  if(event.key==="Escape"&&document.getElementById("fullscreen-terminal").classList.contains("active"))closeTerminal();
 });
