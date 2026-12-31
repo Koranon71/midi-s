@@ -38,3 +38,10 @@ html,body{background:var(--bg);color:var(--ink)}.topbar{background:#101218;borde
 @media(max-width:780px){.sidebar{display:flex;flex-direction:row;overflow-x:auto;gap:5px;padding:8px 12px;border-right:0;border-bottom:1px solid var(--line)}.nav-item{width:auto;white-space:nowrap;padding:9px 11px;margin:0}.nav-item small{margin-left:3px}}
 
 .tile-art.has-image{background-image:var(--cover-image)!important}
+
+.tile-art[data-layout="1"]:before{transform:rotate(-28deg);border-radius:20% 80% 45% 55%}
+.tile-art[data-layout="1"]:after{width:28%;border-radius:12%;transform:rotate(25deg)}
+.tile-art[data-layout="2"]:before{transform:rotate(72deg);border-radius:50%}
+.tile-art[data-layout="2"]:after{width:56%;height:20%;border-radius:50%;transform:rotate(-35deg)}
+.tile-art[data-layout="3"]:before{transform:rotate(8deg);border-radius:8% 65% 12% 70%}
+.tile-art[data-layout="3"]:after{width:35%;height:75%;border-radius:48%}
