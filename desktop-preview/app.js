@@ -96,15 +96,27 @@ function saveQueue(){localStorage.setItem("universum-queue",JSON.stringify(state
 function saveHistory(){localStorage.setItem("universum-history",JSON.stringify(state.history));$("historyCount").textContent=state.history.length;}
 function addQueue(id){if(state.queue.includes(id)){if(state.view==="queue"){state.queue=state.queue.filter(x=>x!==id);saveQueue();render();toast("УБРАНО ИЗ ОЧЕРЕДИ");}else toast("УЖЕ В ОЧЕРЕДИ");return;}state.queue.push(id);saveQueue();if(state.view==="queue")render();toast("ДОБАВЛЕНО В ОЧЕРЕДЬ");}
 function addHistory(id){state.history=[id,...state.history.filter(x=>x!==id)].slice(0,50);saveHistory();if(state.view==="history")render();}
+let itunesRequestId=0;
+function searchItunes(term){
+  return new Promise((resolve,reject)=>{
+    const callback="universumItunesCallback"+(++itunesRequestId);
+    const script=document.createElement("script");
+    const cleanup=()=>{clearTimeout(timeout);delete window[callback];script.remove();};
+    const finish=(error,data)=>{cleanup();error?reject(error):resolve(data);};
+    const timeout=setTimeout(()=>finish(new Error("iTunes artwork lookup timed out")),12000);
+    window[callback]=data=>finish(null,data);
+    script.onerror=()=>finish(new Error("iTunes artwork request failed"));
+    script.src="https://itunes.apple.com/search?term="+term+"&entity=song&limit=5&callback="+callback;
+    document.head.appendChild(script);
+  });
+}
 async function loadCover(track){
   if(Object.prototype.hasOwnProperty.call(state.covers,track.id)){applyCover(track);return;}
   if(state.coverPending.has(track.id))return;
   state.coverPending.add(track.id);
   try{
     const term=encodeURIComponent(track.title+" "+(track.artist||""));
-    const response=await fetch("https://itunes.apple.com/search?term="+term+"&entity=song&limit=5");
-    if(!response.ok)throw new Error("Artwork lookup "+response.status);
-    const data=await response.json();
+    const data=await searchItunes(term);
     const norm=s=>String(s||"").toLowerCase().replace(/[^a-z0-9а-яё]/gi,"");
     const wanted=norm(track.title),artist=norm(track.artist);
     const matches=(data.results||[]).filter(x=>{const found=norm(x.trackName);return found===wanted||found.includes(wanted)||wanted.includes(found);});
