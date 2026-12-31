@@ -177,19 +177,36 @@ function requestMusicBrainz(url){
 }
 async function findMusicBrainzCover(track){
   const safeTitle=String(track.title||"").replace(/(["\\])/g,"\\$1");
-  const query=encodeURIComponent('releasegroup:"'+safeTitle+'"');
-  const response=await requestMusicBrainz("https://musicbrainz.org/ws/2/release-group/?query="+query+"&fmt=json&limit=10");
-  if(!response.ok)throw new Error("MusicBrainz request failed: "+response.status);
-  const groups=(await response.json())["release-groups"]||[];
-  const ranked=groups.map(group=>{
-    const credits=(group["artist-credit"]||[]).map(part=>typeof part==="string"?part:(part.name||part.artist?.name||"")).join(" ");
-    const titleScore=coverSimilarity(track.title,group.title);
+  const query=encodeURIComponent('recording:"'+safeTitle+'"');
+  const search=await requestMusicBrainz("https://musicbrainz.org/ws/2/recording/?query="+query+"&fmt=json&limit=10");
+  if(!search.ok)throw new Error("MusicBrainz recording search failed: "+search.status);
+  const recordings=(await search.json()).recordings||[];
+  const ranked=recordings.map(recording=>{
+    const credits=(recording["artist-credit"]||[]).map(part=>typeof part==="string"?part:(part.name||part.artist?.name||"")).join(" ");
+    const titleScore=coverSimilarity(track.title,recording.title);
     const artistScore=track.artist?coverSimilarity(track.artist,credits):0;
     const score=track.artist?titleScore*.8+artistScore*.2:titleScore;
-    return {group,score,titleScore};
+    return {recording,score,titleScore};
   }).filter(item=>item.titleScore>=.88&&item.score>=.72).sort((a,b)=>b.score-a.score);
-  for(const item of ranked.slice(0,4)){
-    const art=await fetch("https://coverartarchive.org/release-group/"+item.group.id+"/front-500");
+  const match=ranked[0]?.recording;
+  if(!match?.id)return null;
+
+  const details=await requestMusicBrainz("https://musicbrainz.org/ws/2/recording/"+match.id+"?inc=releases+release-groups+artist-credits&fmt=json");
+  if(!details.ok)throw new Error("MusicBrainz recording lookup failed: "+details.status);
+  const data=await details.json();
+  const groups=data["release-groups"]||[];
+  if(!groups.length){
+    for(const release of data.releases||[]){
+      const group=release["release-group"];
+      if(group?.id&&!groups.some(item=>item.id===group.id))groups.push(group);
+    }
+  }
+  groups.sort((a,b)=>{
+    const rank=group=>(group["primary-type"]==="Album"?0:group["primary-type"]==="Single"?1:group["primary-type"]==="EP"?2:3);
+    return rank(a)-rank(b);
+  });
+  for(const group of groups.slice(0,8)){
+    const art=await fetch("https://coverartarchive.org/release-group/"+group.id+"/front-500");
     if(art.ok)return art.url;
   }
   return null;
