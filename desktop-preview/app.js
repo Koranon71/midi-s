@@ -58,7 +58,7 @@ function render() {
       <button class="tile-play" data-play="${esc(t.id)}" aria-label="Слушать ${esc(t.title)}">▶</button>
       <div class="tile-title" title="${esc(t.title)}">${esc(t.title)}</div>
       <div class="tile-sub" title="${esc(t.artist)}">${esc(t.artist||"MIDI OBJECT")}</div>
-      <div class="tile-actions"><button class="tile-queue ${state.queue.includes(t.id)?"queued":""}" data-queue="${esc(t.id)}" title="Добавить в очередь">${state.queue.includes(t.id)?"✓":"＋"}</button><button class="tile-fav ${state.favorites.has(t.id)?"active":""}" data-fav="${esc(t.id)}" aria-label="В избранное">♡</button></div>
+      <div class="tile-actions"><button class="tile-queue ${state.queue.includes(t.id)?"queued":""}" data-queue="${esc(t.id)}" title="${state.queue.includes(t.id)?"Убрать из очереди":"Добавить в очередь"}">${state.queue.includes(t.id)?"✓":"＋"}</button><button class="tile-fav ${state.favorites.has(t.id)?"active":""}" data-fav="${esc(t.id)}" aria-label="В избранное">♡</button></div>
     </article>`
   ).join("");
   if(state.coverObserver) state.coverObserver.disconnect();
