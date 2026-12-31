@@ -5,12 +5,39 @@ const termFileNames = {
  customs:"customs_shenzhen.log",surveillance:"surveillance_baltic.log",
  interrogation:"interrogation_05.txt",capture:"capture_report.txt",glossary:"glossary.txt"
 };
-let glitchTimer=null,dumpAudio=null;
+let glitchTimer=null,dumpAudio=null,typeTimer=null,audioContext=null;
+function terminalTone(freq=900,duration=.025,volume=.025){try{audioContext ||= new (window.AudioContext||window.webkitAudioContext)();if(audioContext.state==="suspended")audioContext.resume();const osc=audioContext.createOscillator(),gain=audioContext.createGain();osc.type="square";osc.frequency.value=freq;gain.gain.setValueAtTime(volume,audioContext.currentTime);gain.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+duration);osc.connect(gain).connect(audioContext.destination);osc.start();osc.stop(audioContext.currentTime+duration);}catch{}}
+function typeSound(){if(typeTimer)clearInterval(typeTimer);let n=0;typeTimer=setInterval(()=>{terminalTone(620+(n%4)*95,.012,.009);if(++n>44){clearInterval(typeTimer);typeTimer=null;}},24);}
 function openFile(id){
  if(!termFiles[id])return;
  document.getElementById("termText").innerHTML=termFiles[id];
+ const command=document.getElementById("termInput");if(command)command.value="cat "+(termFileNames[id]||id);
+ typeSound();
  document.getElementById("termHeader").textContent="АРХИВ // ФАЙЛ: "+(termFileNames[id]||id).toUpperCase();
  document.querySelectorAll(".term-file").forEach(el=>el.classList.toggle("active",el.dataset.id===id));
+}
+function runTerminalCommand(raw){
+ const input=document.getElementById("termInput");
+ const output=document.getElementById("termText");
+ const command=String(raw||"").trim();
+ if(!command)return;
+ const [verb,...args]=command.split(/\s+/);
+ const arg=args.join(" ").replace(/^["']|["']$/g,"");
+ const key=Object.keys(termFileNames).find(id=>termFileNames[id].toLowerCase()===arg.toLowerCase())||Object.keys(termFileNames).find(id=>id.toLowerCase()===arg.toLowerCase());
+ if(verb.toLowerCase()==="help"){
+  output.textContent="ДОСТУПНЫЕ КОМАНДЫ\n  help                 список команд\n  ls                   список файлов\n  cat <filename>       открыть документ\n  clear                очистить экран\n  exit                 закрыть терминал";
+ }else if(verb.toLowerCase()==="ls"){
+  output.textContent=Object.values(termFileNames).join("\n");
+ }else if(verb.toLowerCase()==="cat"&&key){
+  openFile(key);return;
+ }else if(verb.toLowerCase()==="clear"){
+  output.textContent="";
+ }else if(verb.toLowerCase()==="exit"){
+  closeTerminal();return;
+ }else{
+  output.textContent="Команда не найдена: "+command+"\nВведите help для списка доступных команд.";
+ }
+ typeSound();
 }
 function closeTerminal(){
  document.getElementById("fullscreen-terminal").classList.remove("active");
@@ -18,19 +45,21 @@ function closeTerminal(){
  if(glitchTimer)clearInterval(glitchTimer);
  glitchTimer=null;
  if(dumpAudio){dumpAudio.pause();dumpAudio.currentTime=0;dumpAudio=null;}
+ if(typeTimer){clearInterval(typeTimer);typeTimer=null;}
 }
 function openTerminal(){
  const overlay=document.getElementById("glitch-overlay");
  const terminal=document.getElementById("fullscreen-terminal");
  const text=overlay.querySelector(".glitch-text");
  overlay.classList.add("active");
+ terminalTone(180,.22,.07);setTimeout(()=>terminalTone(420,.16,.045),170);
  let count=0;
  glitchTimer=setInterval(()=>{
   text.textContent=count%2?"SIGNAL LOST // 0xEVA":"▓▒░ SIGNAL RECOVERY ░▒▓";
   count++;
   if(count>=10){
    clearInterval(glitchTimer);glitchTimer=null;
-   overlay.classList.remove("active");terminal.classList.add("active");openFile("readme");
+   overlay.classList.remove("active");terminal.classList.add("active");openFile("readme");terminalTone(760,.08,.035);setTimeout(()=>document.getElementById("termInput")?.focus(),0);
   }
  },100);
  try{
@@ -45,7 +74,7 @@ function requestAccess(){
  else if(code)window.dispatchEvent(new CustomEvent("universum-toast",{detail:"ДОСТУП ЗАПРЕЩЁН"}));
 }
 document.querySelectorAll(".term-file").forEach(el=>el.addEventListener("click",()=>openFile(el.dataset.id)));
-document.getElementById("termClose").addEventListener("click",closeTerminal);
+document.getElementById("termClose").addEventListener("click",closeTerminal);\nconst terminalInput=document.getElementById("termInput");\nterminalInput?.addEventListener("keydown",event=>{if(event.key==="Enter"){runTerminalCommand(terminalInput.value);terminalInput.value="";}});
 document.addEventListener("keydown",event=>{
  if(event.key==="Escape"&&document.getElementById("fullscreen-terminal").classList.contains("active"))closeTerminal();
 });
