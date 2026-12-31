@@ -151,7 +151,7 @@ def apply_fix(path: Path, data: dict[str, Any], report: dict[str, Any], backup: 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Сверка MIDI-файлов с tracks.yaml.")
-    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent,
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent,
                         help="Корень архива (по умолчанию — папка скрипта).")
     parser.add_argument("--fix", action="store_true",
                         help="Добавить новые MIDI в singles с credit: ???.")
