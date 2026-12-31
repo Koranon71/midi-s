@@ -32,7 +32,7 @@ function toast(message) {
 }
 function artStyle(track) {
   const p=palette(track.title);
-  return `--a:${p[0]};--b:${p[1]};--c:${p[2]}`;
+  return `--a:${p[0]};--b:${p[1]};--c:${p[2]};--layout:${hash(track.id)%4}`;
 }
 function render() {
   const q=$("searchInput").value.trim().toLowerCase();
@@ -54,7 +54,7 @@ function render() {
   $("emptyState").querySelector("span").textContent=empty[1];
   $("tiles").innerHTML=state.filtered.map(t=>`
     <article class="track-card ${state.current>=0&&state.tracks[state.current].id===t.id?"playing":""}" data-id="${esc(t.id)}">
-      <div class="tile-art ${state.covers[t.id]?"has-image":""}" style="${artStyle(t)};--cover-image:url(${state.covers[t.id]||"none"})"><span>☺</span><i></i></div>
+      <div class="tile-art ${state.covers[t.id]?"has-image":""}" data-layout="${hash(t.id)%4}" style="${artStyle(t)};--cover-image:url(${state.covers[t.id]||"none"})"><span>☺</span><i></i></div>
       <button class="tile-play" data-play="${esc(t.id)}" aria-label="Слушать ${esc(t.title)}">▶</button>
       <div class="tile-title" title="${esc(t.title)}">${esc(t.title)}</div>
       <div class="tile-sub" title="${esc(t.artist)}">${esc(t.artist||"MIDI OBJECT")}</div>
@@ -78,6 +78,7 @@ function updatePlayer() {
   $("coverArt").style.backgroundImage=state.covers[t.id]?'url("'+state.covers[t.id]+'")':`linear-gradient(135deg,${p[0]},${p[1]} 55%,${p[2]})`;
   $("coverArt").classList.toggle("has-image",Boolean(state.covers[t.id]));
   $("coverArt").dataset.layout=hash(t.id)%4;
+  $("coverArt").classList.remove("is-playing");
   void loadCover(t);
   document.querySelectorAll(".track-card").forEach(el=>el.classList.toggle("playing",el.dataset.id===t.id));
 }
@@ -245,6 +246,7 @@ async function startPlayback() {
     if(state.sequencer && state.activeSequenceId===track.id && !state.sequencer.paused) {
       state.sequencer.pause();
       state.playing=false;
+      $("coverArt").classList.remove("is-playing");
       $("playBtn").textContent="▶";
       return;
     }
