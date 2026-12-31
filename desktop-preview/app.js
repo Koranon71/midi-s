@@ -48,13 +48,17 @@ function render() {
   $("historyCount").textContent=state.history.length;
   $("resultLabel").textContent=state.filtered.length+" "+(state.view==="queue"?"В ОЧЕРЕДИ":state.view==="history"?"НЕДАВНО СЛУШАЛИ":"ОБЪЕКТОВ В КОЛЛЕКЦИИ");
   $("emptyState").hidden=state.filtered.length!==0;
+  const emptyCopy={queue:["Очередь пуста","Добавляй треки кнопкой ＋ на карточках."],history:["История пока пуста","Здесь появятся недавно прослушанные треки."],favorites:["Избранное пока пусто","Сохраняй любимые композиции сердечком."]};
+  const empty=emptyCopy[state.view]||["Здесь пока тихо.","Попробуй изменить запрос."];
+  $("emptyState").querySelector("b").textContent=empty[0];
+  $("emptyState").querySelector("span").textContent=empty[1];
   $("tiles").innerHTML=state.filtered.map(t=>`
     <article class="track-card ${state.current>=0&&state.tracks[state.current].id===t.id?"playing":""}" data-id="${esc(t.id)}">
-      <div class="tile-art" style="${artStyle(t)}"><span>☺</span><i></i></div>
+      <div class="tile-art ${state.covers[t.id]?"has-image":""}" style="${artStyle(t)};--cover-image:url(${state.covers[t.id]||"none"})"><span>☺</span><i></i></div>
       <button class="tile-play" data-play="${esc(t.id)}" aria-label="Слушать ${esc(t.title)}">▶</button>
       <div class="tile-title" title="${esc(t.title)}">${esc(t.title)}</div>
       <div class="tile-sub" title="${esc(t.artist)}">${esc(t.artist||"MIDI OBJECT")}</div>
-      <div class="tile-actions"><button class="tile-fav ${state.favorites.has(t.id)?"active":""}" data-fav="${esc(t.id)}" aria-label="В избранное">♡</button></div>
+      <div class="tile-actions"><button class="tile-queue ${state.queue.includes(t.id)?"queued":""}" data-queue="${esc(t.id)}" title="Добавить в очередь">${state.queue.includes(t.id)?"✓":"＋"}</button><button class="tile-fav ${state.favorites.has(t.id)?"active":""}" data-fav="${esc(t.id)}" aria-label="В избранное">♡</button></div>
     </article>`
   ).join("");
 }
@@ -79,7 +83,7 @@ function updatePlayer() {
 }
 function saveQueue(){localStorage.setItem("universum-queue",JSON.stringify(state.queue));$("queueCount").textContent=state.queue.length;}
 function saveHistory(){localStorage.setItem("universum-history",JSON.stringify(state.history));$("historyCount").textContent=state.history.length;}
-function addQueue(id){if(state.queue.includes(id)){toast("УЖЕ В ОЧЕРЕДИ");return;}state.queue.push(id);saveQueue();if(state.view==="queue")render();toast("ДОБАВЛЕНО В ОЧЕРЕДЬ");}
+function addQueue(id){if(state.queue.includes(id)){if(state.view==="queue"){state.queue=state.queue.filter(x=>x!==id);saveQueue();render();toast("УБРАНО ИЗ ОЧЕРЕДИ");}else toast("УЖЕ В ОЧЕРЕДИ");return;}state.queue.push(id);saveQueue();if(state.view==="queue")render();toast("ДОБАВЛЕНО В ОЧЕРЕДЬ");}
 function addHistory(id){state.history=[id,...state.history.filter(x=>x!==id)].slice(0,50);saveHistory();if(state.view==="history")render();}
 async function loadCover(track){
   if(Object.prototype.hasOwnProperty.call(state.covers,track.id)){applyCover(track);return;}
@@ -101,6 +105,11 @@ function applyCover(track){
   art.classList.toggle("has-image",Boolean(url));
   art.style.backgroundImage=url?'url("'+url+'")':'linear-gradient(135deg,var(--cover-a),var(--cover-b) 55%,var(--cover-c))';
   art.dataset.layout=hash(track.id)%4;
+  if(state.tracks[state.current]?.id!==track.id)return;
+  art.classList.toggle("is-playing",state.playing);
+  const card=[...document.querySelectorAll(".track-card")].find(el=>el.dataset.id===track.id);
+  const tile=card?.querySelector(".tile-art");
+  if(tile){tile.classList.toggle("has-image",Boolean(url));tile.style.backgroundImage=url?"url("+url+")":"";}
 }
 function saveFavorites() {
   localStorage.setItem("universum-favs",JSON.stringify([...state.favorites]));
