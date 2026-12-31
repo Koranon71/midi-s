@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#d9ff32">
+<meta name="theme-color" content="#090a0e">
 <title>ЮНИВЕРСУМ — музыкальный плеер</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
@@ -14,25 +14,27 @@
   <div class="boot-noise"></div><div class="boot-mark" id="bootMark">☺</div>
   <div class="boot-word">ЮНИВЕРСУМ</div>
   <div class="boot-line"><i id="bootProgress"></i></div>
-  <div class="boot-status" id="bootStatus">НАСТРАИВАЕМ ЧАСТОТЫ...</div>
-  <div class="boot-version">A LITTLE UNIVERSE OF SOUND · 2027</div>
+  <div class="boot-status" id="bootStatus">ЗАПУСК...</div>
+  
 </div>
 <div class="app" id="app" aria-hidden="true">
   <header class="topbar">
-    <a class="logo" href="#" aria-label="Юниверсум"><span class="logo-face">☺</span><span>ЮНИВЕРСУМ<small>PERSONAL MUSIC PLAYER</small></span></a>
+    <a class="logo" href="#" aria-label="Юниверсум"><span class="logo-face">☺</span><span>ЮНИВЕРСУМ</span></a>
     <div class="top-status"><span class="pulse-dot"></span><span id="libraryStatus">ПОДКЛЮЧАЕМ КОЛЛЕКЦИЮ</span><b id="trackCount">—</b></div>
     <button class="icon-button" id="randomTop" title="Случайный трек">⤨</button>
   </header>
   <main class="workspace">
     <aside class="sidebar">
-      <div class="side-label">ТВОЁ ПРОСТРАНСТВО</div>
+      
       <button class="nav-item active" data-view="all"><span>▦</span> Все треки <small id="allCount">—</small></button>
       <button class="nav-item" data-view="favorites"><span>♡</span> Избранное <small id="favCount">0</small></button>
-      <div class="sidebar-bottom"><span class="mini-orbit">✳</span><p>Музыка — это<br>место, куда<br>можно вернуться.</p><small>TAKE A LISTEN, STAY A WHILE.</small></div>
+      <button class="nav-item" data-view="queue"><span>≡</span> Очередь <small id="queueCount">0</small></button>
+      <button class="nav-item" data-view="history"><span>↶</span> История <small id="historyCount">0</small></button>
+      
     </aside>
     <section class="library">
       <div class="library-head">
-        <div><div class="eyebrow"><span></span> ТВОЯ МУЗЫКАЛЬНАЯ ВСЕЛЕННАЯ</div><h1 id="viewTitle">Коллекция<span>✳</span></h1><p id="viewSubtitle">Мелодии, которые нашли дорогу сюда.</p></div>
+        <div><h1 id="viewTitle">Коллекция<span>✳</span></h1><p id="viewSubtitle"></p></div>
         <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Найти мелодию..." autocomplete="off"><kbd>/</kbd></label>
       </div>
       <div class="collection-meta"><span id="resultLabel">ЗАГРУЗКА КОЛЛЕКЦИИ</span><span class="meta-line"></span><button id="sortButton">НАЗВАНИЕ ↕</button></div>
@@ -40,19 +42,21 @@
       <div class="empty-state" id="emptyState" hidden><div>☻</div><b>Здесь пока тихо.</b><span>Попробуй изменить запрос или добавь что-нибудь в избранное.</span></div>
     </section>
     <aside class="now-playing">
-      <div class="now-label"><span class="pulse-dot"></span> NOW RESONATING <span class="now-index">01 / ∞</span></div>
-      <div class="visualizer-wrap"><canvas id="visualizer"></canvas><div class="visualizer-caption">SIGNAL / LIVE</div></div>
-      <div class="cover-wrap"><div class="cover-glow"></div><div class="cover-art" id="coverArt"><div class="cover-shape shape-one"></div><div class="cover-shape shape-two"></div><div class="cover-shape shape-three"></div><span class="cover-symbol">☺</span><small>UNIVERSUM · SOUND OBJECT</small></div><div class="cover-sticker">SIDE<br>A</div></div>
-      <div class="track-info"><div class="track-kicker" id="trackCategory">READY WHEN YOU ARE</div><h2 id="playerTitle">Выбери свою<br>мелодию</h2><p id="playerArtist">Коллекция ждёт тебя</p></div>
+      
+      <div class="visualizer-wrap"><canvas id="visualizer"></canvas></div>
+      <div class="cover-wrap"><div class="cover-glow"></div><div class="cover-art" id="coverArt"><div class="cover-shape shape-one"></div><div class="cover-shape shape-two"></div><div class="cover-shape shape-three"></div><span class="cover-symbol">☺</span></div><div class="cover-sticker">SIDE<br>A</div></div>
+      <div class="track-info"><div class="track-kicker" id="trackCategory">MIDI</div><h2 id="playerTitle">Выбери трек</h2><button class="terminal-access player-terminal-access" id="playerTerminalAccess" data-terminal-access title="Системный доступ" aria-label="Системный доступ" hidden>⌘</button><p id="playerArtist">Коллекция ждёт тебя</p></div>
       <div class="timeline"><span id="currentTime">0:00</span><input id="progress" type="range" min="0" max="1000" value="0"><span id="duration">0:00</span></div>
       <div class="controls">
         <button id="shuffleBtn" title="Случайный трек">⤨</button><button id="prevBtn" title="Предыдущий">|◀</button><button id="playBtn" class="play-button" title="Воспроизвести">▶</button><button id="nextBtn" title="Следующий">▶|</button><button id="repeatBtn" title="Повтор">↻</button>
       </div>
       <div class="volume-row"><span>◖</span><input id="volume" type="range" min="0" max="1" step=".01" value=".72"><span>◗</span><button id="likeCurrent" title="В избранное">♡</button></div>
-      <div class="player-foot"><span>UNIVERSUM PLAYER</span><span id="engineStatus">MIDI ENGINE STANDBY</span></div>
+      <div class="player-foot"><span id="engineStatus">MIDI ENGINE STANDBY</span></div>
     </aside>
   </main>
   <div class="toast" id="toast"></div>
+<div id="glitch-overlay"><div class="glitch-text"></div></div>
+<div id="fullscreen-terminal"><aside class="term-sidebar"><div class="term-sidebar-header">/ ROOT / ARCHIVE</div><div class="term-file" data-id="readme">📄 readme.txt</div><div class="term-file" data-id="opz_file">📄 opz_report_2093.txt</div><div class="term-file" data-id="capture_log">📄 capture_log_viranda.txt</div><div class="term-file" data-id="council_meeting">📄 council_stenogram.txt</div><div class="term-file" data-id="dossier">📄 dossier_eva.txt</div><div class="term-file" data-id="intercept">📄 intercept_112.log</div><div class="term-file" data-id="customs">📄 customs_shenzhen.log</div><div class="term-file" data-id="surveillance">📄 surveillance_baltic.log</div><div class="term-file" data-id="interrogation">📄 interrogation_05.txt</div><div class="term-file" data-id="capture">📄 capture_report.txt</div><div class="term-file" data-id="glossary">📄 glossary.txt</div></aside><section class="term-content"><div class="term-content-header"><span id="termHeader">АРХИВ // ФАЙЛ: README.TXT</span><button class="term-close" id="termClose">[ЗАКРЫТЬ]</button></div><div class="term-text" id="termText"></div></section></div>
 </div>
 <script type="module" src="app.js"></script>
 </body>
