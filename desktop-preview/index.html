@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7e8b7">
+<title>Sunbeam OS — MIDI Archive</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sky sky-a"></div><div class="sky sky-b"></div><div class="sun"></div>
+<div class="desktop">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">✳</span><span>SUNBEAM<span class="brand-os"> OS</span></span></div>
+    <div class="top-status"><span class="online-dot"></span> музыкальная станция в порядке <span class="top-divider">/</span><span id="clock">--:--</span></div>
+    <button class="top-pill" id="aboutBtn">О системе</button>
+  </header>
+  <main class="workspace">
+    <aside class="icons">
+      <button class="desktop-icon" data-open="archive"><span class="icon-art archive-art">♫</span><span>Музархив</span></button>
+      <button class="desktop-icon" data-open="random"><span class="icon-art random-art">✳</span><span>Случайный<br>трек</span></button>
+      <button class="desktop-icon" data-open="notes"><span class="icon-art notes-art">▤</span><span>Заметки</span></button>
+      <button class="desktop-icon" data-open="gallery"><span class="icon-art gallery-art">☼</span><span>Галерея</span></button>
+      <button class="desktop-icon" data-open="terminal"><span class="icon-art terminal-art">_&gt;</span><span>Терминал</span></button>
+    </aside>
+    <section class="welcome-card">
+      <div class="welcome-eyebrow"><span>✦</span> ДОБРО ПОЖАЛОВАТЬ ДОМОЙ</div>
+      <h1>Музыка — это<br><em>маленькая вселенная.</em></h1>
+      <p>Твоя коллекция, твои воспоминания и немного солнечного безумия.</p>
+      <button class="primary-btn" data-open="archive">Открыть музыкальный архив <span>↗</span></button>
+      <div class="welcome-doodle">♪</div>
+    </section>
+    <div class="desktop-note"><span class="note-pin">✳</span><b>НЕ ЗАБУДЬ</b><p>Иногда самые интересные вещи прячутся на виду.</p><small>записка № 001</small></div>
+    <div class="floaty floaty-one">☁</div><div class="floaty floaty-two">✧</div>
+  </main>
+  <footer class="dock-wrap">
+    <nav class="dock">
+      <button class="dock-btn" data-open="archive" title="Музыкальный архив">♫</button>
+      <button class="dock-btn" data-open="random" title="Случайный трек">✳</button>
+      <button class="dock-btn" data-open="notes" title="Заметки">▤</button>
+      <button class="dock-btn" data-open="gallery" title="Галерея">▧</button>
+      <span class="dock-sep"></span>
+      <button class="dock-btn terminal-dock" data-open="terminal" title="Терминал">_&gt;</button>
+    </nav>
+    <div class="dock-caption">SUNBEAM DESKTOP · build 0.1</div>
+  </footer>
+</div>
+<div class="window-layer" id="windowLayer">
+  <section class="app-window archive-window" data-window="archive" hidden>
+    <header class="window-bar"><span><i class="window-dot"></i> Музархив — основной каталог</span><div><button class="win-min">—</button><button class="win-close">×</button></div></header>
+    <div class="window-content archive-content"><div class="app-placeholder"><div class="placeholder-icon">♫</div><h2>Твоя музыкальная библиотека</h2><p>Существующий архив открывается внутри рабочего стола. Плеер, избранное, поиск и секретная точка остаются на месте.</p><a class="open-original" href="../index.html" target="_blank" rel="noopener">Открыть архив отдельно ↗</a></div><iframe title="Исходный MIDI-архив" src="../index.html"></iframe></div>
+  </section>
+  <section class="app-window small-window" data-window="notes" hidden>
+    <header class="window-bar"><span><i class="window-dot yellow"></i> Блокнот</span><div><button class="win-min">—</button><button class="win-close">×</button></div></header>
+    <div class="window-content notes-content"><div class="paper-label">ЛИЧНЫЕ ЗАМЕТКИ · ЛОКАЛЬНО</div><textarea id="notes" placeholder="Запиши сюда мысль, название трека или что-нибудь хорошее..."></textarea><div class="save-state" id="saveState">Сохраняется на этом устройстве автоматически.</div></div>
+  </section>
+  <section class="app-window small-window" data-window="gallery" hidden>
+    <header class="window-bar"><span><i class="window-dot pink"></i> Галерея странностей</span><div><button class="win-min">—</button><button class="win-close">×</button></div></header>
+    <div class="window-content gallery-content"><div class="gallery-sun">☼</div><h2>Солнечная сторона</h2><p>Здесь будут обои, арты и маленькие визуальные секреты архива.</p><div class="gallery-swatches"><span>лимонный</span><span>лавандовый</span><span>арбузный</span><span>небесный</span></div><small>Галерея пока собирается. Ничего не потеряно.</small></div>
+  </section>
+  <section class="app-window small-window" data-window="terminal" hidden>
+    <header class="window-bar terminal-bar"><span>▣ SYSTEM TERMINAL</span><div><button class="win-min">—</button><button class="win-close">×</button></div></header>
+    <div class="window-content terminal-content"><p>Sunbeam OS [Version 0.1.26]</p><p>Система работает штатно.</p><p>Некоторые службы предпочитают оставаться незамеченными.</p><label>guest@sunbeam:~$ <input id="terminalInput" autocomplete="off" spellcheck="false" aria-label="Команда терминала"></label><div id="terminalOutput"></div></div>
+  </section>
+  <section class="app-window small-window" data-window="about" hidden>
+    <header class="window-bar"><span><i class="window-dot"></i> О системе</span><div><button class="win-close">×</button></div></header>
+    <div class="window-content about-content"><div class="about-logo">✳</div><h2>Sunbeam OS</h2><p>Небольшой компьютер для большой музыкальной коллекции.</p><p class="version">Happy Surrealism × Retro Computer<br>Build 0.1 — экспериментальная оболочка</p></div>
+  </section>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
