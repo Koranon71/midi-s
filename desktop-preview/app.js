@@ -1,4 +1,5 @@
 import { Sequencer, WorkerSynthesizer } from "https://esm.sh/spessasynth_lib@4.4.13?bundle";
+import "./terminal.js";
 
 const $ = id => document.getElementById(id);
 const SOUND_FONT_URL = "https://raw.githubusercontent.com/mrbumpy409/GeneralUser-GS/684543d5e5efaef08d02be50dcda8d552478fa60/GeneralUser-GS.sf2";
@@ -20,6 +21,7 @@ const palette = s => palettes[hash(s)%palettes.length];
 const esc = s => String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const formatTime = n => !Number.isFinite(n)||n<0 ? "0:00" : Math.floor(n/60)+":"+String(Math.floor(n%60)).padStart(2,"0");
 
+window.addEventListener("universum-toast",event=>toast(event.detail));
 function toast(message) {
   $("toast").textContent=message;
   $("toast").classList.add("show");
@@ -55,7 +57,9 @@ function updatePlayer() {
   if(!t)return;
   $("playerTitle").textContent=t.title;
   $("playerArtist").textContent=t.artist||"MIDI FILE";
-  $("trackCategory").textContent="MIDI COLLECTION";
+  $("trackCategory").textContent="MIDI";
+  const secretAccess=$("playerTerminalAccess");
+  if(secretAccess) secretAccess.hidden=t.title.toLowerCase().replace(/[’‘]/g,"'")!=="she's too much";
   $("likeCurrent").classList.toggle("active",state.favorites.has(t.id));
   const p=palette(t.title);
   document.documentElement.style.setProperty("--cover-a",p[0]);
@@ -77,8 +81,8 @@ async function loadLibrary() {
     state.tracks=await response.json();
     if(!state.tracks.length) throw new Error("Каталог пуст");
     $("trackCount").textContent=state.tracks.length;
-    $("libraryStatus").textContent="КОЛЛЕКЦИЯ НА СВЯЗИ";
-    $("engineStatus").textContent="SYNTH READY · WAITING";
+    $("libraryStatus").textContent="ONLINE";
+    $("engineStatus").textContent="READY";
     render();
   } catch(error) {
     $("libraryStatus").textContent="КОЛЛЕКЦИЯ НЕ НАЙДЕНА";
@@ -129,9 +133,9 @@ async function ensureEngine() {
     state.sequencer.eventHandler.addEvent("songEnded","universum-song-ended",()=>{
       state.playing=false;
       $("playBtn").textContent="▶";
-      if(!state.repeat) $("engineStatus").textContent="TRACK FINISHED";
+      if(!state.repeat) $("engineStatus").textContent="FINISHED";
     });
-    $("engineStatus").textContent="GENERALUSER GS · READY";
+    $("engineStatus").textContent="SYNTH READY";
     $("engineStatus").title="GeneralUser GS 2.0.3 · S. Christian Collins";
   })();
   try { await state.enginePromise; }
@@ -171,10 +175,10 @@ async function choose(id,autoplay=false) {
   $("duration").textContent="--:--";
   $("progress").value=0;
   updatePlayer();render();
-  $("engineStatus").textContent="TRACK SELECTED";
+  $("engineStatus").textContent="SELECTED";
   try {
     await loadMidi(state.tracks[index]);
-    $("engineStatus").textContent="MIDI READY · PRESS PLAY";
+    $("engineStatus").textContent="READY";
     if(autoplay) await startPlayback();
   } catch(error) {
     $("engineStatus").textContent="MIDI FILE ERROR";
@@ -207,7 +211,7 @@ async function startPlayback() {
     state.sequencer.play();
     state.playing=true;
     $("playBtn").textContent="Ⅱ";
-    $("engineStatus").textContent="NOW PLAYING · GENERALUSER GS";
+    $("engineStatus").textContent="PLAYING";
     setTimeout(syncDuration,120);
   } catch(error) {
     state.playing=false;
@@ -291,7 +295,7 @@ document.querySelectorAll(".nav-item").forEach(button=>button.addEventListener("
   state.view=button.dataset.view;
   document.querySelectorAll(".nav-item").forEach(item=>item.classList.toggle("active",item===button));
   $("viewTitle").innerHTML=state.view==="favorites"?"Избранное<span>♡</span>":"Коллекция<span>✳</span>";
-  $("viewSubtitle").textContent=state.view==="favorites"?"Мелодии, которые ты сохранил.":"Мелодии, которые нашли дорогу сюда.";
+  $("viewSubtitle").textContent="";
   render();
 }));
 $("searchInput").addEventListener("input",render);
