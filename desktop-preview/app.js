@@ -8,7 +8,7 @@ const state = {
   tracks: [], filtered: [], current: -1, view: "all",
   favorites: new Set(readStored("universum-favs", [])),
   queue: readStored("universum-queue", []), history: readStored("universum-history", []),
-  covers: readStored("universum-covers", {}), coverPending: new Set(), coverObserver: null,
+  covers: Object.fromEntries(Object.entries(readStored("universum-covers", {})).filter(([,url])=>typeof url==="string"&&(url.startsWith("https://")||url.startsWith("http://")))), coverMisses: readStored("universum-cover-misses", {}), coverPending: new Set(), coverObserver: null,
   repeat: false, shuffle: false, sort: "title",
   midiBuffer: null, loadedId: null, enginePromise: null,
   context: null, synth: null, sequencer: null, worker: null,
@@ -69,7 +69,12 @@ function render() {
       if(track) void loadCover(track);
       state.coverObserver.unobserve(entry.target);
     }),{root:$("library"),rootMargin:"180px"});
-    document.querySelectorAll(".track-card").forEach(card=>state.coverObserver.observe(card));
+    document.querySelectorAll(".track-card").forEach(card=>{
+      const id=card.dataset.id;
+      if(!state.covers[id]&&!hasFreshCoverMiss(id)) state.coverObserver.observe(card);
+    });
+  }else{
+    state.filtered.slice(0,8).forEach(track=>void loadCover(track));
   }
 }
 function updatePlayer() {
@@ -97,44 +102,140 @@ function saveHistory(){localStorage.setItem("universum-history",JSON.stringify(s
 function addQueue(id){if(state.queue.includes(id)){if(state.view==="queue"){state.queue=state.queue.filter(x=>x!==id);saveQueue();render();toast("УБРАНО ИЗ ОЧЕРЕДИ");}else toast("УЖЕ В ОЧЕРЕДИ");return;}state.queue.push(id);saveQueue();if(state.view==="queue")render();toast("ДОБАВЛЕНО В ОЧЕРЕДЬ");}
 function addHistory(id){state.history=[id,...state.history.filter(x=>x!==id)].slice(0,50);saveHistory();if(state.view==="history")render();}
 let itunesRequestId=0;
-function searchItunes(term){
+const COVER_MISS_TTL=7*24*60*60*1000;
+let musicBrainzQueue=Promise.resolve();
+let lastMusicBrainzRequest=0;
+
+function normalizeCoverText(value){
+  return String(value||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9а-яё]+/gi," ").trim().replace(/\s+/g," ");
+}
+function coverSimilarity(a,b){
+  const left=normalizeCoverText(a),right=normalizeCoverText(b);
+  if(!left||!right)return 0;
+  if(left===right)return 1;
+  if(left.includes(right)||right.includes(left)){
+    const ratio=Math.min(left.length,right.length)/Math.max(left.length,right.length);
+    if(ratio>=.62)return .88;
+  }
+  const aa=new Set(left.split(/\s+/).filter(Boolean));
+  const bb=new Set(right.split(/\s+/).filter(Boolean));
+  const intersection=[...aa].filter(token=>bb.has(token)).length;
+  const union=new Set([...aa,...bb]).size;
+  return union?intersection/union:0;
+}
+function searchItunes(term,entity="song"){
   return new Promise((resolve,reject)=>{
     const callback="universumItunesCallback"+(++itunesRequestId);
     const script=document.createElement("script");
+    let timeout;
     const cleanup=()=>{clearTimeout(timeout);delete window[callback];script.remove();};
     const finish=(error,data)=>{cleanup();error?reject(error):resolve(data);};
-    const timeout=setTimeout(()=>finish(new Error("iTunes artwork lookup timed out")),12000);
+    timeout=setTimeout(()=>finish(new Error("iTunes artwork lookup timed out")),12000);
     window[callback]=data=>finish(null,data);
     script.onerror=()=>finish(new Error("iTunes artwork request failed"));
-    script.src="https://itunes.apple.com/search?term="+term+"&entity=song&limit=5&callback="+callback;
+    script.src="https://itunes.apple.com/search?term="+encodeURIComponent(term)+"&entity="+encodeURIComponent(entity)+"&limit=20&callback="+callback;
     document.head.appendChild(script);
   });
 }
+function coverMatch(results,track,entity="song"){
+  let best=null,bestScore=0;
+  for(const item of results||[]){
+    const title=entity==="album"?item.collectionName:item.trackName;
+    const titleScore=coverSimilarity(track.title,title);
+    if(titleScore<.68)continue;
+    const artistScore=track.artist?coverSimilarity(track.artist,item.artistName):0;
+    let score=track.artist?titleScore*.78+artistScore*.22:titleScore;
+    if(titleScore===1)score+=.12;
+    if(track.artist&&artistScore<.15&&titleScore<1)score-=.12;
+    if(score>bestScore){bestScore=score;best=item;}
+  }
+  return bestScore>=.76?best:null;
+}
+function artworkUrl(item){
+  return item?.artworkUrl100?.replace(/\d+x\d+bb/,"600x600bb")||null;
+}
+async function findItunesCover(track){
+  const terms=[(String(track.title||"")+" "+String(track.artist||"")).trim(),String(track.title||"")].filter(Boolean);
+  for(const term of [...new Set(terms)]){
+    const data=await searchItunes(term,"song");
+    const match=coverMatch(data.results,track,"song");
+    const url=artworkUrl(match);
+    if(url)return url;
+  }
+  const albumData=await searchItunes((String(track.title||"")+" "+String(track.artist||"")).trim(),"album");
+  return artworkUrl(coverMatch(albumData.results,track,"album"));
+}
+function requestMusicBrainz(url){
+  const request=musicBrainzQueue.then(async()=>{
+    const wait=Math.max(0,1100-(Date.now()-lastMusicBrainzRequest));
+    if(wait)await new Promise(resolve=>setTimeout(resolve,wait));
+    lastMusicBrainzRequest=Date.now();
+    return fetch(url,{headers:{"Accept":"application/json"}});
+  });
+  musicBrainzQueue=request.catch(()=>undefined);
+  return request;
+}
+async function findMusicBrainzCover(track){
+  const safeTitle=String(track.title||"").replace(/(["\\])/g,"\\$1");
+  const query=encodeURIComponent('releasegroup:"'+safeTitle+'"');
+  const response=await requestMusicBrainz("https://musicbrainz.org/ws/2/release-group/?query="+query+"&fmt=json&limit=10");
+  if(!response.ok)throw new Error("MusicBrainz request failed: "+response.status);
+  const groups=(await response.json())["release-groups"]||[];
+  const ranked=groups.map(group=>{
+    const credits=(group["artist-credit"]||[]).map(part=>typeof part==="string"?part:(part.name||part.artist?.name||"")).join(" ");
+    const titleScore=coverSimilarity(track.title,group.title);
+    const artistScore=track.artist?coverSimilarity(track.artist,credits):0;
+    const score=track.artist?titleScore*.8+artistScore*.2:titleScore;
+    return {group,score,titleScore};
+  }).filter(item=>item.titleScore>=.88&&item.score>=.72).sort((a,b)=>b.score-a.score);
+  for(const item of ranked.slice(0,4)){
+    const art=await fetch("https://coverartarchive.org/release-group/"+item.group.id+"/front-500");
+    if(art.ok)return art.url;
+  }
+  return null;
+}
+function hasFreshCoverMiss(id){
+  const missedAt=Number(state.coverMisses?.[id]||0);
+  return missedAt>0&&Date.now()-missedAt<COVER_MISS_TTL;
+}
 async function loadCover(track){
-  if(Object.prototype.hasOwnProperty.call(state.covers,track.id)){applyCover(track);return;}
-  if(state.coverPending.has(track.id))return;
+  if(state.covers[track.id]){applyCover(track);return;}
+  if(hasFreshCoverMiss(track.id)||state.coverPending.has(track.id))return;
   state.coverPending.add(track.id);
+  let coverUrl=null;
   try{
-    const term=encodeURIComponent(track.title+" "+(track.artist||""));
-    const data=await searchItunes(term);
-    const norm=s=>String(s||"").toLowerCase().replace(/[^a-z0-9а-яё]/gi,"");
-    const wanted=norm(track.title),artist=norm(track.artist);
-    const matches=(data.results||[]).filter(x=>{const found=norm(x.trackName);return found===wanted||found.includes(wanted)||wanted.includes(found);});
-    matches.sort((a,b)=>Number(norm(b.artistName).includes(artist))-Number(norm(a.artistName).includes(artist)));
-    state.covers[track.id]=matches[0]?.artworkUrl100?.replace("100x100bb","600x600bb")||null;
-  }catch(error){console.warn("Cover lookup failed:",track.title,error);state.covers[track.id]=null;}
-  state.coverPending.delete(track.id);
-  localStorage.setItem("universum-covers",JSON.stringify(state.covers));applyCover(track);render();
+    try{coverUrl=await findItunesCover(track);}catch(error){console.warn("iTunes cover lookup failed:",track.title,error);}
+    if(!coverUrl){
+      try{coverUrl=await findMusicBrainzCover(track);}catch(error){console.warn("MusicBrainz cover lookup failed:",track.title,error);}
+    }
+  }finally{
+    state.coverPending.delete(track.id);
+    if(coverUrl){
+      state.covers[track.id]=coverUrl;
+      delete state.coverMisses[track.id];
+    }else{
+      state.coverMisses[track.id]=Date.now();
+    }
+    try{
+      localStorage.setItem("universum-covers",JSON.stringify(state.covers));
+      localStorage.setItem("universum-cover-misses",JSON.stringify(state.coverMisses));
+    }catch(error){console.warn("Could not cache artwork:",error);}
+    applyCover(track);
+  }
 }
 function applyCover(track){
-  const url=state.covers[track.id];
+  const url=state.covers[track.id]||null;
   const card=[...document.querySelectorAll(".track-card")].find(el=>el.dataset.id===track.id);
   const tile=card?.querySelector(".tile-art");
-  if(tile){tile.classList.toggle("has-image",Boolean(url));tile.style.backgroundImage=url?("url("+url+")"):"";}
+  if(tile){
+    tile.classList.toggle("has-image",Boolean(url));
+    tile.style.setProperty("--cover-image",url?'url("'+url+'")':"none");
+    tile.style.backgroundImage=url?'url("'+url+'")':"";
+  }
   if(state.tracks[state.current]?.id!==track.id)return;
   const art=$("coverArt");
   art.classList.toggle("has-image",Boolean(url));
-  art.style.backgroundImage=url?("url("+url+")"):"linear-gradient(135deg,var(--cover-a),var(--cover-b) 55%,var(--cover-c))";
+  art.style.backgroundImage=url?'url("'+url+'")':"linear-gradient(135deg,var(--cover-a),var(--cover-b) 55%,var(--cover-c))";
   art.dataset.layout=hash(track.id)%4;
   art.classList.toggle("is-playing",state.playing);
 }
