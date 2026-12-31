@@ -45,3 +45,5 @@ html,body{background:var(--bg);color:var(--ink)}.topbar{background:#101218;borde
 .tile-art[data-layout="2"]:after{width:56%;height:20%;border-radius:50%;transform:rotate(-35deg)}
 .tile-art[data-layout="3"]:before{transform:rotate(8deg);border-radius:8% 65% 12% 70%}
 .tile-art[data-layout="3"]:after{width:35%;height:75%;border-radius:48%}
+
+@media(max-width:780px){.workspace{grid-template-areas:"nav" "lib" "player"}.sidebar{grid-area:nav}}
