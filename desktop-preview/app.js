@@ -425,7 +425,7 @@ async function ensureEngine() {
       state.playing=false;
       $("coverArt").classList.remove("is-playing");
       syncPlayButtons();
-      else if(!state.repeat) $("engineStatus").textContent="FINISHED";
+      if(!state.repeat) $("engineStatus").textContent="FINISHED";
     });
     $("engineStatus").textContent="SYNTH READY";
     $("engineStatus").title="GeneralUser GS 2.0.3 · S. Christian Collins";
