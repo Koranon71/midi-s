@@ -92,7 +92,7 @@ function render() {
   const libraryScrollTop=document.querySelector(".library")?.scrollTop||0;
   const q=$("searchInput").value.trim().toLowerCase();
   let source=state.tracks;
-  else if(state.view==="history") source=state.history.map(id=>state.tracks.find(t=>t.id===id)).filter(Boolean);
+  if(state.view==="history") source=state.history.map(id=>state.tracks.find(t=>t.id===id)).filter(Boolean);
   else if(state.view==="favorites") source=state.tracks.filter(t=>state.favorites.has(t.id));
   state.filtered=source.filter(t=>!q||(t.title+" "+t.artist).toLowerCase().includes(q));
   if(state.view!=="history") state.filtered.sort((a,b)=>state.sort==="title"?a.title.localeCompare(b.title,"ru"):a.id.localeCompare(b.id));
