@@ -147,7 +147,7 @@ function updatePlayer() {
   $("stageArtist").textContent=t.artist||"MIDI FILE";
   $("stageLikeBtn").classList.toggle("active",state.favorites.has(t.id));
   applyTrackPalette(t);
-  $("coverArt").style.backgroundImage=state.covers[t.id]?'url("'+state.covers[t.id]+'")':`linear-gradient(135deg,${p[0]},${p[1]} 55%,${p[2]})`;
+  $("coverArt").style.backgroundImage=state.covers[t.id]?'url("'+state.covers[t.id]+'")':"linear-gradient(135deg,var(--cover-a),var(--cover-b) 55%,var(--cover-c))";
   $("coverArt").classList.toggle("has-image",Boolean(state.covers[t.id]));
   $("coverArt").dataset.layout=hash(t.id)%4;
   $("stageCoverArt").style.backgroundImage=state.covers[t.id]?'url("'+state.covers[t.id]+'")':"";
@@ -339,6 +339,11 @@ function applyCover(track){
 function saveFavorites() {
   localStorage.setItem("universum-favs",JSON.stringify([...state.favorites]));
   $("favCount").textContent=state.favorites.size;
+  const current=state.tracks[state.current];
+  if(current){
+    $("likeCurrent").classList.toggle("active",state.favorites.has(current.id));
+    $("stageLikeBtn").classList.toggle("active",state.favorites.has(current.id));
+  }
   render();
 }
 async function loadLibrary() {
@@ -405,7 +410,7 @@ async function ensureEngine() {
     state.sequencer.eventHandler.addEvent("songEnded","universum-song-ended",()=>{
       state.playing=false;
       $("coverArt").classList.remove("is-playing");
-      $("playBtn").textContent="▶";
+      syncPlayButtons();
       if(state.queue.length&&!state.repeat) next();
       else if(!state.repeat) $("engineStatus").textContent="FINISHED";
     });
@@ -674,6 +679,7 @@ $("progress").addEventListener("input",event=>{
   }
 });
 $("volume").addEventListener("input",event=>{
+  $("stageVolume").value=event.target.value;
   if(state.gain)state.gain.gain.setTargetAtTime(Number(event.target.value),state.context.currentTime,.02);
 });
 document.addEventListener("keydown",event=>{
