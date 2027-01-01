@@ -6,6 +6,7 @@ const SOUND_FONT_URL = "https://raw.githubusercontent.com/mrbumpy409/GeneralUser
 const readStored = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback)); } catch { return fallback; } };
 const state = {
   tracks: [], filtered: [], current: -1, view: "all",
+  history: readStored("universum-history", []), skipHistoryUpdate: false, playlistMode: "all",
   manualCovers: {}, savedPlayback: readStored("universum-last-playback",null), pendingResumeTime: 0, lastPositionSave: 0,
   favorites: new Set(readStored("universum-favs", [])),
   covers: Object.fromEntries(Object.entries(readStored("universum-covers", {})||{}).filter(([,url])=>typeof url==="string"&&(url.startsWith("https://")||url.startsWith("http://")))), coverColors: Object.assign({},readStored("universum-cover-colors", {})), coverColorPending: new Set(), coverMisses: Object.assign({},readStored("universum-cover-misses", {})), coverPending: new Set(), coverObserver: null,
@@ -513,7 +514,8 @@ async function startPlayback() {
     state.sequencer.loopCount=state.repeat?Infinity:0;
     state.sequencer.play();
     state.playing=true;
-    addHistory(track.id);
+    if(state.skipHistoryUpdate) state.skipHistoryUpdate=false;
+    else addHistory(track.id);
     $("coverArt").classList.add("is-playing");
     syncPlayButtons();
     $("engineStatus").textContent="PLAYING";
@@ -526,18 +528,43 @@ async function startPlayback() {
     console.error(error);
   }
 }
+function playbackTracks(){
+  if(state.playlistMode==="favorites"){
+    const favorites=state.tracks.filter(track=>state.favorites.has(track.id));
+    if(favorites.length)return favorites;
+  }
+  return state.tracks;
+}
 function next(random=false) {
-  if(!state.tracks.length)return;
-  const index=random||state.shuffle?Math.floor(Math.random()*state.tracks.length):(state.current+1)%state.tracks.length;
-  void choose(state.tracks[index].id,true);
+  const tracks=playbackTracks();
+  if(!tracks.length)return;
+  const currentId=state.tracks[state.current]?.id;
+  const currentIndex=tracks.findIndex(track=>track.id===currentId);
+  let index;
+  if(random||state.shuffle){
+    index=Math.floor(Math.random()*tracks.length);
+    if(tracks.length>1&&tracks[index].id===currentId) index=(index+1+Math.floor(Math.random()*(tracks.length-1)))%tracks.length;
+  }else index=currentIndex<0?0:(currentIndex+1)%tracks.length;
+  void choose(tracks[index].id,true);
 }
 function previous() {
   if(state.current<0)return;
   if(state.sequencer && state.sequencer.currentTime>3) {
     state.sequencer.currentTime=0;syncDuration();return;
   }
-  const index=(state.current-1+state.tracks.length)%state.tracks.length;
-  void choose(state.tracks[index].id,true);
+  const currentId=state.tracks[state.current]?.id;
+  const history=state.history||[];
+  const historyIndex=history.indexOf(currentId);
+  const previousId=history[historyIndex<0?0:historyIndex+1];
+  if(previousId&&state.tracks.some(track=>track.id===previousId)){
+    state.skipHistoryUpdate=true;
+    void choose(previousId,true);
+    return;
+  }
+  const tracks=playbackTracks();
+  if(!tracks.length)return;
+  const index=tracks.findIndex(track=>track.id===currentId);
+  void choose(tracks[index<=0?tracks.length-1:index-1].id,true);
 }
 function updateClock() {
   if(!state.sequencer)return;
@@ -677,11 +704,13 @@ $("tiles").addEventListener("click",event=>{
     state.favorites.has(id)?state.favorites.delete(id):state.favorites.add(id);
     saveFavorites();event.stopPropagation();return;
   }
-  if(playButton){void choose(playButton.dataset.play,true);return;}
-  if(card)void choose(card.dataset.id,false);
+  if(playButton){state.playlistMode=state.view==="favorites"?"favorites":"all";void choose(playButton.dataset.play,true);return;}
+  if(card){state.playlistMode=state.view==="favorites"?"favorites":"all";void choose(card.dataset.id,false);}
 });
 document.querySelectorAll(".nav-item").forEach(button=>button.addEventListener("click",()=>{
   state.view=button.dataset.view;
+  if(state.view==="favorites") state.playlistMode="favorites";
+  else if(state.view==="all") state.playlistMode="all";
   document.querySelectorAll(".nav-item").forEach(item=>item.classList.toggle("active",item===button));
   const titles={all:"Коллекция",favorites:"Избранное<span>♡</span>",history:"История<span>↶</span>",player:"Плеер<span>♫</span>"};
   $("viewTitle").innerHTML=titles[state.view]||titles.all;
