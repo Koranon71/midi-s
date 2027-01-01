@@ -245,3 +245,7 @@ body{font-family:'Raydis',sans-serif}
 
 /* Keep both cover surfaces still; the dedicated Player visualizer remains the animated element. */
 .cover-art.is-playing,.stage-cover.is-playing{animation:none!important;}
+
+
+/* Universum default presentation: 125% interface scale. */
+body{zoom:1.25;}
