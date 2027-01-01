@@ -241,3 +241,7 @@ body{font-family:'Raydis',sans-serif}
   .controls .play-button{width:62px;height:62px;font-size:23px}
   .volume-row button{font-size:24px}
 }
+
+
+/* Keep both cover surfaces still; the dedicated Player visualizer remains the animated element. */
+.cover-art.is-playing,.stage-cover.is-playing{animation:none!important;}
