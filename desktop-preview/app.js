@@ -6,7 +6,7 @@ const SOUND_FONT_URL = "https://raw.githubusercontent.com/mrbumpy409/GeneralUser
 const readStored = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback)); } catch { return fallback; } };
 const state = {
   tracks: [], filtered: [], current: -1, view: "all",
-  history: readStored("universum-history", []), skipHistoryUpdate: false, playlistMode: "all",
+  history: (()=>{const value=readStored("universum-history",[]);return Array.isArray(value)?value:[];})(), skipHistoryUpdate: false, playlistMode: "all",
   manualCovers: {}, savedPlayback: readStored("universum-last-playback",null), pendingResumeTime: 0, lastPositionSave: 0,
   favorites: new Set(readStored("universum-favs", [])),
   covers: Object.fromEntries(Object.entries(readStored("universum-covers", {})||{}).filter(([,url])=>typeof url==="string"&&(url.startsWith("https://")||url.startsWith("http://")))), coverColors: Object.assign({},readStored("universum-cover-colors", {})), coverColorPending: new Set(), coverMisses: Object.assign({},readStored("universum-cover-misses", {})), coverPending: new Set(), coverObserver: null,
