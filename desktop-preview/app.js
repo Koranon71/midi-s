@@ -132,7 +132,7 @@ function render() {
   }else{
     state.filtered.slice(0,8).forEach(track=>void loadCover(track));
   }
-  if(libraryScrollTop>0) requestAnimationFrame(()=>{const library=document.querySelector(".library");if(library&&state.view!=="player")library.scrollTop=libraryScrollTop;});
+  if(state.view!=="player") requestAnimationFrame(()=>{const library=document.querySelector(".library");const savedScroll=Number(readStored("universum-library-scroll",0))||0;if(library)library.scrollTop=libraryScrollTop||savedScroll;});
 }
 function updatePlayer() {
   const t=state.tracks[state.current];
