@@ -585,7 +585,7 @@ function drawPlayerVisualizer(){
       return;
     }
 
-    phase+=state.playing?.075:.025;
+    phase += state.playing ? 0.075 : 0.025;
     ctx.clearRect(0,0,width,height);
 
     if(state.analyser&&state.playing) state.analyser.getByteFrequencyData(bins);
