@@ -843,8 +843,8 @@ function resetHorrorVisuals(){
   horrorOverlay.classList.remove("active");
   horrorOverlay.setAttribute("aria-hidden","true");
   if(horrorOriginalTitles){
-    if($("playerTitle"))$("playerTitle").textContent=horrorOriginalTitles.player;
-    if($("stageTitle"))$("stageTitle").textContent=horrorOriginalTitles.stage;
+    if($("playerTitle")?.textContent==="Я ВСЁ ЕЩЁ ЗДЕСЬ")$("playerTitle").textContent=horrorOriginalTitles.player;
+    if($("stageTitle")?.textContent==="Я ВСЁ ЕЩЁ ЗДЕСЬ")$("stageTitle").textContent=horrorOriginalTitles.stage;
     horrorOriginalTitles=null;
   }
 }
