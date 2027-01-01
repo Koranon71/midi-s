@@ -6,6 +6,7 @@ const SOUND_FONT_URL = "https://raw.githubusercontent.com/mrbumpy409/GeneralUser
 const readStored = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback)); } catch { return fallback; } };
 const state = {
   tracks: [], filtered: [], current: -1, view: "all",
+  manualCovers: {}, savedPlayback: readStored("universum-last-playback",null), pendingResumeTime: 0, lastPositionSave: 0,
   favorites: new Set(readStored("universum-favs", [])),
   queue: readStored("universum-queue", []), history: readStored("universum-history", []),
   covers: Object.fromEntries(Object.entries(readStored("universum-covers", {})||{}).filter(([,url])=>typeof url==="string"&&(url.startsWith("https://")||url.startsWith("http://")))), coverColors: Object.assign({},readStored("universum-cover-colors", {})), coverColorPending: new Set(), coverMisses: Object.assign({},readStored("universum-cover-misses", {})), coverPending: new Set(), coverObserver: null,
@@ -97,8 +98,8 @@ function render() {
   state.filtered=source.filter(t=>!q||(t.title+" "+t.artist).toLowerCase().includes(q));
   if(state.view!=="queue"&&state.view!=="history") state.filtered.sort((a,b)=>state.sort==="title"?a.title.localeCompare(b.title,"ru"):a.id.localeCompare(b.id));
   $("playerTab").hidden=state.view!=="player";
-  $("library").classList.toggle("player-mode",state.view==="player");
-  $("workspace").classList.toggle("player-mode",state.view==="player");
+  document.querySelector(".library").classList.toggle("player-mode",state.view==="player");
+  document.querySelector(".workspace").classList.toggle("player-mode",state.view==="player");
   $("allCount").textContent=state.tracks.length;
   $("favCount").textContent=state.favorites.size;
   $("queueCount").textContent=state.queue.length;
@@ -156,6 +157,13 @@ function updatePlayer() {
   if(state.covers[t.id])void updateDominantCoverColor(t,state.covers[t.id]);
   void loadCover(t);
   document.querySelectorAll(".track-card").forEach(el=>el.classList.toggle("playing",el.dataset.id===t.id));
+}
+function savePlaybackState(positionOverride){
+  const track=state.tracks[state.current];if(!track)return;
+  const current=state.sequencer&&state.activeSequenceId===track.id?Number(state.sequencer.currentTime)||0:(state.pendingResumeTime||0);
+  const snapshot={trackId:track.id,time:Math.max(0,Number.isFinite(positionOverride)?positionOverride:current)};
+  state.savedPlayback=snapshot;
+  try{localStorage.setItem("universum-last-playback",JSON.stringify(snapshot));}catch{}
 }
 function saveQueue(){localStorage.setItem("universum-queue",JSON.stringify(state.queue));$("queueCount").textContent=state.queue.length;}
 function saveHistory(){localStorage.setItem("universum-history",JSON.stringify(state.history));$("historyCount").textContent=state.history.length;}
@@ -289,6 +297,7 @@ function hasFreshCoverMiss(id){
   return missedAt>0&&Date.now()-missedAt<COVER_MISS_TTL;
 }
 async function loadCover(track){
+  if(state.manualCovers[track.id]){state.covers[track.id]=state.manualCovers[track.id];applyCover(track);void updateDominantCoverColor(track,state.manualCovers[track.id]);return;}
   if(state.covers[track.id]){applyCover(track);void updateDominantCoverColor(track,state.covers[track.id]);return;}
   if(hasFreshCoverMiss(track.id)||state.coverPending.has(track.id))return;
   state.coverPending.add(track.id);
@@ -353,6 +362,12 @@ async function loadLibrary() {
     if(!response.ok) throw new Error("tracks.json: "+response.status);
     state.tracks=await response.json();
     if(!state.tracks.length) throw new Error("Каталог пуст");
+    const coverResponse=await fetch("./covers.json");
+    if(coverResponse.ok){
+      const manual=await coverResponse.json();
+      state.manualCovers=Object.fromEntries(Object.entries(manual||{}).filter(([id,url])=>typeof id==="string"&&typeof url==="string"&&/^https?:\/\//i.test(url)));
+      Object.assign(state.covers,state.manualCovers);
+    }
     const validIds=new Set(state.tracks.map(track=>track.id));
     state.queue=state.queue.filter(id=>validIds.has(id));
     state.history=state.history.filter(id=>validIds.has(id));
@@ -360,7 +375,10 @@ async function loadLibrary() {
     $("trackCount").textContent=state.tracks.length;
     $("libraryStatus").textContent="ONLINE";
     $("engineStatus").textContent="READY";
-    render();
+    const saved=state.savedPlayback;
+    if(saved&&validIds.has(saved.trackId)) await choose(saved.trackId,false,Number(saved.time)||0);
+    else render();
+    requestAnimationFrame(()=>{$("library").scrollTop=Number(readStored("universum-library-scroll",0))||0;});
   } catch(error) {
     $("libraryStatus").textContent="КОЛЛЕКЦИЯ НЕ НАЙДЕНА";
     $("tiles").innerHTML='<div class="loading-tiles">Не удалось загрузить tracks.json. Проверь, что сайт открыт через GitHub Pages или локальный сервер.</div>';
@@ -444,10 +462,12 @@ function syncDuration() {
   $("stageCurrentTime").textContent=formatTime(state.sequencer.currentTime||0);
   $("stageProgress").value=duration?Math.round((state.sequencer.currentTime/duration)*1000):0;
 }
-async function choose(id,autoplay=false) {
+async function choose(id,autoplay=false,resumeAt=0) {
   const index=state.tracks.findIndex(t=>t.id===id);
   if(index<0)return;
   state.current=index;
+  state.pendingResumeTime=Math.max(0,Number(resumeAt)||0);
+  savePlaybackState(state.pendingResumeTime);
   if(state.queue.includes(id)){state.queue=state.queue.filter(x=>x!==id);saveQueue();}
   state.midiBuffer=null;
   state.loadedId=null;
@@ -494,6 +514,7 @@ async function startPlayback() {
       state.sequencer.loopCount=state.repeat?Infinity:0;
       state.sequencer.loadNewSongList([{binary:state.midiBuffer,fileName:track.title}]);
       state.activeSequenceId=track.id;
+      if(state.pendingResumeTime>0){state.sequencer.currentTime=Math.min(state.pendingResumeTime,Math.max(0,state.sequencer.duration||state.pendingResumeTime));state.pendingResumeTime=0;}
     }
     state.sequencer.loopCount=state.repeat?Infinity:0;
     state.sequencer.play();
@@ -537,6 +558,7 @@ function updateClock() {
     syncPlayButtons();
   }
   syncDuration();
+  if(Date.now()-state.lastPositionSave>1000){savePlaybackState();state.lastPositionSave=Date.now();}
 }
 function drawPlayerVisualizer(){
   const canvas=$("playerVisualizer"),ctx=canvas.getContext("2d");
@@ -656,11 +678,13 @@ $("stageVolume").addEventListener("input",event=>{
 });
 $("nextBtn").addEventListener("click",()=>next());
 $("prevBtn").addEventListener("click",previous);
-$("shuffleBtn").addEventListener("click",()=>{
+function toggleShuffle(){
   state.shuffle=!state.shuffle;
-  $("shuffleBtn").classList.toggle("active",state.shuffle);
-});
-$("randomTop").addEventListener("click",()=>next(true));
+  ["shuffleBtn","stageShuffleBtn"].forEach(id=>$(id)?.classList.toggle("active",state.shuffle));
+}
+$("shuffleBtn").addEventListener("click",toggleShuffle);
+$("stageShuffleBtn").addEventListener("click",toggleShuffle);
+
 $("repeatBtn").addEventListener("click",()=>{
   state.repeat=!state.repeat;
   $("repeatBtn").classList.toggle("active",state.repeat);
@@ -683,9 +707,46 @@ $("volume").addEventListener("input",event=>{
   if(state.gain)state.gain.gain.setTargetAtTime(Number(event.target.value),state.context.currentTime,.02);
 });
 document.addEventListener("keydown",event=>{
-  if(event.key==="/"&&document.activeElement!==$("searchInput")){event.preventDefault();$("searchInput").focus();}
-  if(event.code==="Space"&&document.activeElement.tagName!=="INPUT"){event.preventDefault();void startPlayback();}
+  const active=document.activeElement,tag=active?.tagName||"";
+  if(event.key==="/"&&active!==$("searchInput")&&!["INPUT","TEXTAREA","SELECT"].includes(tag)&&!active?.isContentEditable){event.preventDefault();$("searchInput").focus();return;}
+  if(["INPUT","TEXTAREA","SELECT"].includes(tag)||active?.isContentEditable)return;
+  if(event.code==="Space"){event.preventDefault();void startPlayback();return;}
+  if((event.key==="ArrowLeft"||event.key==="ArrowRight")&&state.sequencer?.duration){event.preventDefault();const delta=event.key==="ArrowRight"?5:-5;state.sequencer.currentTime=Math.max(0,Math.min(state.sequencer.duration,state.sequencer.currentTime+delta));syncDuration();savePlaybackState();}
 });
+$("library").addEventListener("scroll",()=>{if(state.view!=="player"){try{localStorage.setItem("universum-library-scroll",String($("library").scrollTop));}catch{}}},{passive:true});
+window.addEventListener("pagehide",()=>savePlaybackState());
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")savePlaybackState();});
+async function downloadCollection(){
+  const button=$("downloadCollection");if(!button||!state.tracks.length)return;
+  const original=button.textContent;button.disabled=true;
+  try{
+    button.textContent="ПОДГОТОВКА…";
+    const module=await import("https://esm.sh/jszip@3.10.1?bundle");
+    const Zip=module.default,zip=new Zip(),failed=[];let done=0;
+    for(let start=0;start<state.tracks.length;start+=8){
+      const batch=state.tracks.slice(start,start+8);
+      await Promise.all(batch.map(async track=>{
+        try{
+          const response=await fetch("../"+track.url);
+          if(!response.ok)throw new Error(String(response.status));
+          const decoded=decodeURIComponent(track.url).replace(/\\/g,"/");
+          const parts=decoded.split("/").filter(part=>part&&part!=="."&&part!==".."&&!part.includes(":"));
+          const filename=parts.pop()||("track-"+done+".mid");
+          const folder=parts.length?parts.join("/"):"00. Other";
+          zip.file(folder+"/"+filename,await response.arrayBuffer());
+        }catch(error){failed.push(track.title+" ("+error.message+")");}
+        done++;button.textContent="ЗАГРУЗКА "+done+"/"+state.tracks.length;
+      }));
+    }
+    const files=Object.keys(zip.files).length;if(!files)throw new Error("Не удалось загрузить ни одного MIDI-файла");
+    const blob=await zip.generateAsync({type:"blob",compression:"DEFLATE",compressionOptions:{level:6}},meta=>{button.textContent="АРХИВ "+Math.round(meta.percent)+"%";});
+    const url=URL.createObjectURL(blob),link=document.createElement("a");link.href=url;link.download="Universum-Collection.zip";document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+    toast(failed.length?"АРХИВ ГОТОВ · ПРОПУЩЕНО: "+failed.length:"КОЛЛЕКЦИЯ УПАКОВАНА · "+files+" ФАЙЛОВ");
+    if(failed.length)console.warn("Universum ZIP skipped files:",failed);
+  }catch(error){console.error(error);toast("ОШИБКА АРХИВА: "+error.message);}
+  finally{button.disabled=false;button.textContent=original;}
+}
+$("downloadCollection").addEventListener("click",downloadCollection);
 function boot() {
   const started=performance.now(),duration=2600;
   function tick(now) {
