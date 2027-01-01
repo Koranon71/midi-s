@@ -27,21 +27,19 @@
       <button class="nav-item active" data-view="all"><span>▦</span> Библиотека <small id="allCount">—</small></button>
       <button class="nav-item" data-view="player"><span>♫</span> Плеер</button>
       <button class="nav-item" data-view="favorites"><span>♡</span> Избранное <small id="favCount">0</small></button>
-      <button class="nav-item" data-view="queue"><span>≡</span> Очередь <small id="queueCount">0</small></button>
-      <button class="nav-item" data-view="history"><span>↶</span> История <small id="historyCount">0</small></button>
+            <button class="nav-item" data-view="history"><span>↶</span> История <small id="historyCount">0</small></button>
       
     </aside>
     <section class="library">
       <div class="library-head">
-        <div><h1 id="viewTitle">Библиотека<span>✳</span></h1><p id="viewSubtitle"></p></div>
+        <div><h1 id="viewTitle">Коллекция</h1><p id="viewSubtitle"></p></div>
         <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Найти мелодию..." autocomplete="off"><kbd>/</kbd></label>
       </div>
-      <div class="collection-meta"><span id="resultLabel">ЗАГРУЗКА КОЛЛЕКЦИИ</span><span class="meta-line"></span><button id="downloadCollection" type="button">СКАЧАТЬ КОЛЛЕКЦИЮ ↓</button><button id="sortButton">НАЗВАНИЕ ↕</button></div>
+      <div class="collection-meta"><button id="downloadCollection" type="button">↓ СКАЧАТЬ ВСЮ КОЛЛЕКЦИЮ</button><span id="resultLabel">ЗАГРУЗКА КОЛЛЕКЦИИ</span><span class="meta-line"></span><button id="sortButton">НАЗВАНИЕ ↕</button></div>
       <div class="tiles" id="tiles"><div class="loading-tiles"><span class="loader"></span> ИЩЕМ МЕЛОДИИ ВО ВСЕЛЕННОЙ...</div></div>
       <section class="player-tab" id="playerTab" hidden>
-        <canvas class="player-visualizer" id="playerVisualizer" aria-hidden="true"></canvas>
         <div class="player-stage">
-          <div class="stage-cover-wrap"><div class="stage-cover-glow"></div><div class="stage-cover" id="stageCoverArt"><span>☺</span></div></div>
+          <div class="stage-cover-wrap"><canvas class="player-visualizer" id="playerVisualizer" aria-hidden="true"></canvas><div class="stage-cover-glow"></div><div class="stage-cover" id="stageCoverArt"><span>☺</span></div></div>
           <div class="stage-track-info"><div class="stage-kicker"><i></i> NOW PLAYING · MIDI</div><h2 id="stageTitle">Выбери трек</h2><p id="stageArtist">Библиотека ждёт тебя</p></div>
           <div class="stage-timeline"><span id="stageCurrentTime">0:00</span><input id="stageProgress" type="range" min="0" max="1000" value="0"><span id="stageDuration">--:--</span></div>
           <div class="stage-controls"><button id="stageShuffleBtn" aria-label="Перемешать треки" title="Случайный порядок">⤨</button><button id="stagePrevBtn" aria-label="Предыдущий трек">|◀</button><button id="stagePlayBtn" class="stage-play" aria-label="Воспроизвести">▶</button><button id="stageNextBtn" aria-label="Следующий трек">▶|</button><button id="stageLikeBtn" class="stage-like" aria-label="В избранное">♡</button></div>
