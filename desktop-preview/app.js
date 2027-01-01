@@ -126,7 +126,7 @@ function render() {
       const track=state.tracks.find(t=>t.id===entry.target.dataset.id);
       if(track) void loadCover(track);
       state.coverObserver.unobserve(entry.target);
-    }),{root:$("library"),rootMargin:"180px"});
+    }),{root:document.querySelector(".library"),rootMargin:"180px"});
     document.querySelectorAll(".track-card").forEach(card=>{
       const id=card.dataset.id;
       if(!state.covers[id]&&!hasFreshCoverMiss(id)) state.coverObserver.observe(card);
@@ -378,7 +378,7 @@ async function loadLibrary() {
     const saved=state.savedPlayback;
     if(saved&&validIds.has(saved.trackId)) await choose(saved.trackId,false,Number(saved.time)||0);
     else render();
-    requestAnimationFrame(()=>{$("library").scrollTop=Number(readStored("universum-library-scroll",0))||0;});
+    requestAnimationFrame(()=>{document.querySelector(".library").scrollTop=Number(readStored("universum-library-scroll",0))||0;});
   } catch(error) {
     $("libraryStatus").textContent="КОЛЛЕКЦИЯ НЕ НАЙДЕНА";
     $("tiles").innerHTML='<div class="loading-tiles">Не удалось загрузить tracks.json. Проверь, что сайт открыт через GitHub Pages или локальный сервер.</div>';
@@ -713,7 +713,7 @@ document.addEventListener("keydown",event=>{
   if(event.code==="Space"){event.preventDefault();void startPlayback();return;}
   if((event.key==="ArrowLeft"||event.key==="ArrowRight")&&state.sequencer?.duration){event.preventDefault();const delta=event.key==="ArrowRight"?5:-5;state.sequencer.currentTime=Math.max(0,Math.min(state.sequencer.duration,state.sequencer.currentTime+delta));syncDuration();savePlaybackState();}
 });
-$("library").addEventListener("scroll",()=>{if(state.view!=="player"){try{localStorage.setItem("universum-library-scroll",String($("library").scrollTop));}catch{}}},{passive:true});
+document.querySelector(".library").addEventListener("scroll",()=>{if(state.view!=="player"){try{localStorage.setItem("universum-library-scroll",String(document.querySelector(".library").scrollTop));}catch{}}},{passive:true});
 window.addEventListener("pagehide",()=>savePlaybackState());
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")savePlaybackState();});
 async function downloadCollection(){
