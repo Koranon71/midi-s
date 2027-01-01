@@ -8,6 +8,7 @@ const state = {
   tracks: [], filtered: [], current: -1, view: "all",
   manualCovers: {}, savedPlayback: readStored("universum-last-playback",null), pendingResumeTime: 0, lastPositionSave: 0,
   favorites: new Set(readStored("universum-favs", [])),
+  history: readStored("universum-history", []),
   covers: Object.fromEntries(Object.entries(readStored("universum-covers", {})||{}).filter(([,url])=>typeof url==="string"&&(url.startsWith("https://")||url.startsWith("http://")))), coverColors: Object.assign({},readStored("universum-cover-colors", {})), coverColorPending: new Set(), coverMisses: Object.assign({},readStored("universum-cover-misses", {})), coverPending: new Set(), coverObserver: null,
   repeat: false, shuffle: false, sort: "title",
   midiBuffer: null, loadedId: null, enginePromise: null,
@@ -366,7 +367,7 @@ async function loadLibrary() {
       Object.assign(state.covers,state.manualCovers);
     }
     const validIds=new Set(state.tracks.map(track=>track.id));
-    state.history=state.history.filter(id=>validIds.has(id));
+    state.history=(Array.isArray(state.history)?state.history:[]).filter(id=>validIds.has(id));
     saveHistory();
     $("trackCount").textContent=state.tracks.length;
     $("libraryStatus").textContent="ONLINE";
