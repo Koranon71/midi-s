@@ -136,3 +136,76 @@ body{font-family:'Raydis',sans-serif}
 .stage-cover-glow{z-index:0;pointer-events:none;}
 .stage-cover{z-index:1;}
 @media(max-width:780px){.library-head{top:0;margin:-27px 0 0;padding:18px 0 14px;background:#0b0c10;}.collection-meta{flex-wrap:wrap;}.collection-meta .meta-line{display:none;}.collection-meta #downloadCollection{width:100%;text-align:center;order:0;}.collection-meta #resultLabel{order:1;}.collection-meta #sortButton{margin-left:auto;}}
+
+
+/* Final player polish */
+.library-head{
+  align-items:center;
+  margin:-35px 0 0;
+  padding:18px 20px;
+  background:rgba(17,20,29,.96);
+  border:1px solid #2b303d;
+  border-radius:18px;
+  box-shadow:0 12px 30px #0006;
+  backdrop-filter:blur(18px);
+}
+.library-head h1{margin:0 0 6px;line-height:1.05}
+.search{height:43px;border-radius:12px;border-color:#343a49}
+.search kbd{border-radius:6px}
+.tile-title{
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+  white-space:normal;
+  overflow:hidden;
+  overflow-wrap:anywhere;
+  text-overflow:ellipsis;
+  line-height:1.35;
+  min-height:2.7em;
+  padding:0 2px;
+  margin:10px 2px 3px;
+}
+.tile-sub{
+  display:block;
+  max-width:100%;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.cover-art.is-playing,.stage-cover.is-playing{
+  animation:none!important;
+  transform:none!important;
+}
+.cover-art.is-playing{
+  box-shadow:8px 9px 0 #0008;
+}
+.stage-cover.is-playing{
+  box-shadow:0 20px 70px #0009,0 0 35px color-mix(in srgb,var(--cover-a) 18%,transparent);
+}
+.stage-cover-wrap{overflow:visible;isolation:isolate;z-index:1}
+.player-visualizer{
+  position:absolute;
+  left:-40%;
+  top:-32.5%;
+  width:180%;
+  height:165%;
+  opacity:.82;
+  z-index:1;
+  pointer-events:none;
+  mix-blend-mode:screen;
+  mask-image:radial-gradient(ellipse at center,transparent 0%,transparent 25%,#000 39%,#000 76%,transparent 94%);
+  filter:drop-shadow(0 0 12px color-mix(in srgb,var(--cover-b) 45%,transparent));
+}
+.stage-cover-glow{z-index:0;pointer-events:none;opacity:.28}
+.stage-cover{z-index:2}
+@media(max-width:780px){
+  .library-head{
+    top:0;
+    margin:-27px 0 0;
+    padding:15px 16px;
+    border-radius:16px;
+  }
+  .library-head h1{margin:0 0 8px}
+  .search{margin-top:14px;width:100%}
+  .stage-cover-wrap{width:min(38vh,76vw);min-width:170px}
+}
