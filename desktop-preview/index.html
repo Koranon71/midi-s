@@ -5,8 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090a0e">
 <title>ЮНИВЕРСУМ — музыкальный плеер</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -21,30 +19,39 @@
   <header class="topbar">
     <a class="logo" href="#" aria-label="Юниверсум"><span class="logo-face">☺</span><span>ЮНИВЕРСУМ</span></a>
     <div class="top-status"><span class="pulse-dot"></span><span id="libraryStatus">ПОДКЛЮЧАЕМ КОЛЛЕКЦИЮ</span><b id="trackCount">—</b></div>
-    <button class="icon-button" id="randomTop" title="Случайный трек">⤨</button>
+    
   </header>
   <main class="workspace">
     <aside class="sidebar">
       
-      <button class="nav-item active" data-view="all"><span>▦</span> Все треки <small id="allCount">—</small></button>
+      <button class="nav-item active" data-view="all"><span>▦</span> Библиотека <small id="allCount">—</small></button>
+      <button class="nav-item" data-view="player"><span>♫</span> Плеер</button>
       <button class="nav-item" data-view="favorites"><span>♡</span> Избранное <small id="favCount">0</small></button>
-      <button class="nav-item" data-view="queue"><span>≡</span> Очередь <small id="queueCount">0</small></button>
-      <button class="nav-item" data-view="history"><span>↶</span> История <small id="historyCount">0</small></button>
+            <button class="nav-item" data-view="history"><span>↶</span> История <small id="historyCount">0</small></button>
       
     </aside>
     <section class="library">
       <div class="library-head">
-        <div><h1 id="viewTitle">Коллекция<span>✳</span></h1><p id="viewSubtitle"></p></div>
+        <div><h1 id="viewTitle">Коллекция</h1><p id="viewSubtitle"></p></div>
         <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Найти мелодию..." autocomplete="off"><kbd>/</kbd></label>
       </div>
-      <div class="collection-meta"><span id="resultLabel">ЗАГРУЗКА КОЛЛЕКЦИИ</span><span class="meta-line"></span><button id="sortButton">НАЗВАНИЕ ↕</button></div>
+      <div class="collection-meta"><button id="downloadCollection" type="button">↓ СКАЧАТЬ ВСЮ КОЛЛЕКЦИЮ</button><span id="resultLabel">ЗАГРУЗКА КОЛЛЕКЦИИ</span><span class="meta-line"></span><button id="sortButton">НАЗВАНИЕ ↕</button></div>
       <div class="tiles" id="tiles"><div class="loading-tiles"><span class="loader"></span> ИЩЕМ МЕЛОДИИ ВО ВСЕЛЕННОЙ...</div></div>
+      <section class="player-tab" id="playerTab" hidden>
+        <div class="player-stage">
+          <div class="stage-cover-wrap"><canvas class="player-visualizer" id="playerVisualizer" aria-hidden="true"></canvas><div class="stage-cover-glow"></div><div class="stage-cover" id="stageCoverArt"><span>☺</span></div></div>
+          <div class="stage-track-info"><div class="stage-kicker"><i></i> NOW PLAYING · MIDI</div><h2 id="stageTitle">Выбери трек</h2><p id="stageArtist">Библиотека ждёт тебя</p></div>
+          <div class="stage-timeline"><span id="stageCurrentTime">0:00</span><input id="stageProgress" type="range" min="0" max="1000" value="0"><span id="stageDuration">--:--</span></div>
+          <div class="stage-controls"><button id="stageShuffleBtn" aria-label="Перемешать треки" title="Случайный порядок">⤨</button><button id="stagePrevBtn" aria-label="Предыдущий трек">|◀</button><button id="stagePlayBtn" class="stage-play" aria-label="Воспроизвести">▶</button><button id="stageNextBtn" aria-label="Следующий трек">▶|</button><button id="stageLikeBtn" class="stage-like" aria-label="В избранное">♡</button></div>
+          <label class="stage-volume"><span>VOLUME</span><input id="stageVolume" type="range" min="0" max="1" step=".01" value=".72"></label>
+        </div>
+      </section>
       <div class="empty-state" id="emptyState" hidden><div>☻</div><b>Здесь пока тихо.</b><span>Попробуй изменить запрос или добавь что-нибудь в избранное.</span></div>
     </section>
     <aside class="now-playing">
       
       <div class="visualizer-wrap"><canvas id="visualizer"></canvas></div>
-      <div class="cover-wrap"><div class="cover-glow"></div><div class="cover-art" id="coverArt"><div class="cover-shape shape-one"></div><div class="cover-shape shape-two"></div><div class="cover-shape shape-three"></div><span class="cover-symbol">☺</span></div><div class="cover-sticker">SIDE<br>A</div></div>
+      <div class="cover-wrap"><div class="cover-glow"></div><div class="cover-art" id="coverArt"><div class="cover-shape shape-one"></div><div class="cover-shape shape-two"></div><div class="cover-shape shape-three"></div><span class="cover-symbol">☺</span></div></div>
       <div class="track-info"><div class="track-kicker" id="trackCategory">MIDI</div><h2 id="playerTitle">Выбери трек</h2><button class="terminal-access player-terminal-access" id="playerTerminalAccess" data-terminal-access title="Системный доступ" aria-label="Системный доступ" hidden>⌘</button><p id="playerArtist">Коллекция ждёт тебя</p></div>
       <div class="timeline"><span id="currentTime">0:00</span><input id="progress" type="range" min="0" max="1000" value="0"><span id="duration">0:00</span></div>
       <div class="controls">
@@ -56,7 +63,7 @@
   </main>
   <div class="toast" id="toast"></div>
 <div id="glitch-overlay"><div class="glitch-text"></div></div>
-<div id="fullscreen-terminal"><aside class="term-sidebar"><div class="term-sidebar-header">/ ROOT / ARCHIVE</div><div class="term-file" data-id="readme">📄 readme.txt</div><div class="term-file" data-id="opz_file">📄 opz_report_2093.txt</div><div class="term-file" data-id="capture_log">📄 capture_log_viranda.txt</div><div class="term-file" data-id="council_meeting">📄 council_stenogram.txt</div><div class="term-file" data-id="dossier">📄 dossier_eva.txt</div><div class="term-file" data-id="intercept">📄 intercept_112.log</div><div class="term-file" data-id="customs">📄 customs_shenzhen.log</div><div class="term-file" data-id="surveillance">📄 surveillance_baltic.log</div><div class="term-file" data-id="interrogation">📄 interrogation_05.txt</div><div class="term-file" data-id="capture">📄 capture_report.txt</div><div class="term-file" data-id="glossary">📄 glossary.txt</div></aside><section class="term-content"><div class="term-content-header"><span id="termHeader">АРХИВ // ФАЙЛ: README.TXT</span><button class="term-close" id="termClose">[ЗАКРЫТЬ]</button></div><div class="term-text" id="termText"></div></section></div>
+<div id="fullscreen-terminal"><aside class="term-sidebar"><div class="term-sidebar-header">/ ROOT / ARCHIVE</div><div class="term-file" data-id="readme">📄 readme.txt</div><div class="term-file" data-id="opz_file">📄 opz_report_2093.txt</div><div class="term-file" data-id="capture_log">📄 capture_log_viranda.txt</div><div class="term-file" data-id="council_meeting">📄 council_stenogram.txt</div><div class="term-file" data-id="dossier">📄 dossier_eva.txt</div><div class="term-file" data-id="intercept">📄 intercept_112.log</div><div class="term-file" data-id="customs">📄 customs_shenzhen.log</div><div class="term-file" data-id="surveillance">📄 surveillance_baltic.log</div><div class="term-file" data-id="interrogation">📄 interrogation_05.txt</div><div class="term-file" data-id="capture">📄 capture_report.txt</div><div class="term-file" data-id="glossary">📄 glossary.txt</div></aside><section class="term-content"><div class="term-content-header"><span id="termHeader">АРХИВ // ФАЙЛ: README.TXT</span><button class="term-close" id="termClose">[ЗАКРЫТЬ]</button></div><div class="term-text" id="termText"></div><div class="term-prompt"><span class="path">eva@vitrum</span>:<span>~/archive</span>$ <input id="termInput" class="term-input" aria-label="Команда терминала" autocomplete="off" spellcheck="false" value="cat readme.txt"></div></section></div>
 </div>
 <script type="module" src="app.js"></script>
 </body>
