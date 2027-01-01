@@ -365,7 +365,7 @@ async function loadLibrary() {
     const coverResponse=await fetch("./covers.json");
     if(coverResponse.ok){
       const manual=await coverResponse.json();
-      state.manualCovers=Object.fromEntries(Object.entries(manual||{}).filter(([id,url])=>typeof id==="string"&&typeof url==="string"&&/^https?:\\/\\//i.test(url)));
+      state.manualCovers=Object.fromEntries(Object.entries(manual||{}).filter(([id,url])=>typeof id==="string"&&typeof url==="string"&&/^https?:\/\//i.test(url)));
       Object.assign(state.covers,state.manualCovers);
     }
     const validIds=new Set(state.tracks.map(track=>track.id));
@@ -729,7 +729,7 @@ async function downloadCollection(){
         try{
           const response=await fetch("../"+track.url);
           if(!response.ok)throw new Error(String(response.status));
-          const decoded=decodeURIComponent(track.url).replace(/\\\\/g,"/");
+          const decoded=decodeURIComponent(track.url).replace(/\\/g,"/");
           const parts=decoded.split("/").filter(part=>part&&part!=="."&&part!==".."&&!part.includes(":"));
           const filename=parts.pop()||("track-"+done+".mid");
           const folder=parts.length?parts.join("/"):"00. Other";
