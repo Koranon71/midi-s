@@ -816,6 +816,71 @@ async function downloadCollection(){
   finally{button.disabled=false;button.textContent=original;}
 }
 $("downloadCollection").addEventListener("click",downloadCollection);
+ 
+// Extremely rare, local-only horror anomaly. No audio, network calls or real library mutations.
+const horrorStyle=document.createElement("style");
+horrorStyle.textContent="#horror-anomaly{position:fixed;inset:0;z-index:9998;display:grid;place-items:center;background:#050507;opacity:0;pointer-events:none;transition:opacity .22s ease}"+
+"#horror-anomaly.active{opacity:.94}"+
+"#horror-anomaly span{color:#d9d6d2;font:clamp(15px,2vw,25px) 'Courier New',monospace;letter-spacing:.18em;text-align:center;padding:24px;animation:horror-flicker .16s steps(2,end) infinite;text-shadow:2px 0 #8b172b,-2px 0 #263c69}"+
+"body.horror-distortion #coverArt,body.horror-distortion #stageCoverArt{filter:contrast(1.8) grayscale(1) invert(.08);transform:translateX(2px)}"+
+"body.horror-distortion #playerTitle,body.horror-distortion #stageTitle{letter-spacing:.08em}"+
+"@keyframes horror-flicker{0%,100%{opacity:1;transform:translateX(0)}35%{opacity:.72;transform:translateX(-1px)}70%{opacity:.9;transform:translateX(1px)}}";
+document.head.appendChild(horrorStyle);
+const horrorOverlay=document.createElement("div");
+horrorOverlay.id="horror-anomaly";
+horrorOverlay.setAttribute("aria-hidden","true");
+horrorOverlay.innerHTML="<span></span>";
+document.body.appendChild(horrorOverlay);
+const horrorText=horrorOverlay.querySelector("span");
+const HORROR_COOLDOWN=60*24*60*60*1000;
+const HORROR_CHANCE=.0008; // 1 in 1,250 eligible browser sessions
+let horrorTimers=[];
+let horrorOriginalTitles=null;
+function clearHorrorTimers(){horrorTimers.forEach(clearTimeout);horrorTimers=[];}
+function resetHorrorVisuals(){
+  clearHorrorTimers();
+  document.body.classList.remove("horror-distortion");
+  horrorOverlay.classList.remove("active");
+  horrorOverlay.setAttribute("aria-hidden","true");
+  if(horrorOriginalTitles){
+    if($("playerTitle"))$("playerTitle").textContent=horrorOriginalTitles.player;
+    if($("stageTitle"))$("stageTitle").textContent=horrorOriginalTitles.stage;
+    horrorOriginalTitles=null;
+  }
+}
+function triggerHorror(){
+  resetHorrorVisuals();
+  horrorOriginalTitles={player:$("playerTitle")?.textContent||"",stage:$("stageTitle")?.textContent||""};
+  try{localStorage.setItem("universum-horror-last",String(Date.now()));}catch{}
+  document.body.classList.add("horror-distortion");
+  horrorText.textContent="ТЫ ОПЯТЬ ОСТАВИЛА МЕНЯ ОДНУ";
+  horrorOverlay.classList.add("active");
+  horrorOverlay.setAttribute("aria-hidden","false");
+  horrorTimers.push(setTimeout(()=>{
+    horrorOverlay.classList.remove("active");
+    if($("playerTitle"))$("playerTitle").textContent="Я ВСЁ ЕЩЁ ЗДЕСЬ";
+    if($("stageTitle"))$("stageTitle").textContent="Я ВСЁ ЕЩЁ ЗДЕСЬ";
+  },2100));
+  horrorTimers.push(setTimeout(resetHorrorVisuals,6900));
+  return "Аномалия вызвана.";
+}
+function resetHorror(){
+  resetHorrorVisuals();
+  try{localStorage.removeItem("universum-horror-last");sessionStorage.removeItem("universum-horror-checked");}catch{}
+  return "Состояние аномалии сброшено.";
+}
+window.universumHorror=Object.freeze({trigger:triggerHorror,reset:resetHorror});
+try{
+  if(!sessionStorage.getItem("universum-horror-checked")){
+    sessionStorage.setItem("universum-horror-checked","1");
+    const last=Number(localStorage.getItem("universum-horror-last")||0);
+    if(Date.now()-last>HORROR_COOLDOWN&&Math.random()<HORROR_CHANCE){
+      const delay=45000+Math.random()*105000;
+      horrorTimers.push(setTimeout(triggerHorror,delay));
+    }
+  }
+}catch{}
+
 function boot() {
   const started=performance.now(),duration=2600;
   function tick(now) {
