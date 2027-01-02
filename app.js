@@ -2,6 +2,16 @@ import { Sequencer, WorkerSynthesizer } from "https://esm.sh/spessasynth_lib@4.4
 import "./terminal.js";
 
 const $ = id => document.getElementById(id);
+
+async function registerOfflineSupport() {
+  if (!("serviceWorker" in navigator) || !window.isSecureContext) return;
+  try {
+    await navigator.serviceWorker.register("./sw.js", { scope: "./" });
+  } catch (error) {
+    console.warn("Universum: offline cache is unavailable:", error);
+  }
+}
+void registerOfflineSupport();
 const SOUND_FONT_URL = "https://raw.githubusercontent.com/mrbumpy409/GeneralUser-GS/684543d5e5efaef08d02be50dcda8d552478fa60/GeneralUser-GS.sf2";
 const readStored = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback)); } catch { return fallback; } };
 const state = {
