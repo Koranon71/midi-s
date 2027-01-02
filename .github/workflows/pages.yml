@@ -25,6 +25,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Build catalogue from YAML
+        run: |
+          python -m pip install pyyaml
+          python tools/build_catalog.py --write
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
 

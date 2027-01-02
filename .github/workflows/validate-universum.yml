@@ -7,9 +7,11 @@ on:
       - "terminal.js"
       - "admin/**"
       - "worker/**"
+      - "tracks.yaml"
       - "tracks.json"
       - "covers.json"
       - "track-overrides.json"
+      - "tools/**"
       - ".github/workflows/validate-universum.yml"
   push:
     branches:
@@ -19,9 +21,11 @@ on:
       - "terminal.js"
       - "admin/**"
       - "worker/**"
+      - "tracks.yaml"
       - "tracks.json"
       - "covers.json"
       - "track-overrides.json"
+      - "tools/**"
       - ".github/workflows/validate-universum.yml"
 
 jobs:
@@ -38,7 +42,11 @@ jobs:
           node --check terminal.js
           node --check admin/admin.js
           node --check worker/src/index.js
-      - name: Validate track catalogue
+      - name: Build catalogue from YAML
+        run: |
+          python -m pip install pyyaml
+          python tools/build_catalog.py --write
+      - name: Validate catalogue JSON
         run: |
           python -m json.tool tracks.json > /dev/null
           python -m json.tool covers.json > /dev/null
