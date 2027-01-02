@@ -185,6 +185,7 @@ export default {
           ]);
           if (!tracksResponse.ok) throw new Error("Published catalogue unavailable: " + tracksResponse.status);
           const tracks = await tracksResponse.json();
+          if (!Array.isArray(tracks)) throw new Error("Published catalogue has invalid format: expected a JSON array");
           return json({ tracks, overrides: normalizeMap(overrides.content), covers: normalizeMap(covers.content) }, 200, cors);
         }
         if (url.pathname === "/api/save" && request.method === "POST") {
