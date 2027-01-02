@@ -177,5 +177,49 @@
   },
   "02_Classic_Rock_Metal%2FThe%20man%20who%20sold%20the%20world.mid": {
     "artist": "David Bowie"
+  },
+  "01_Cinema_Anime_TV%2FAnytime%20anywhere.mid": {
+    "title": "Anytime anywhere",
+    "artist": "milet"
+  },
+  "01_Cinema_Anime_TV%2FAnytime%20anywhere%20%232.mid": {
+    "title": "Anytime anywhere #2",
+    "artist": "milet"
+  },
+  "01_Cinema_Anime_TV%2FFear%20brought%20me%20this%20far.mid": {
+    "title": "Fear brought me this far",
+    "artist": "Evan Call"
+  },
+  "01_Cinema_Anime_TV%2FTime%20flows%20ever%20onward.mid": {
+    "title": "Time flows ever onward",
+    "artist": "Evan Call"
+  },
+  "02_Classic_Rock_Metal%2FKaminari%20today.mid": {
+    "title": "Kaminari today",
+    "artist": "The Birthday"
+  },
+  "04_Dreams_Memes_Trash%2FSister%E2%80%99s%20%E2%88%9E%20mercY.mid": {
+    "title": "Sister’s ∞ mercY",
+    "artist": "Hitoshizuku-P × Yama△"
+  },
+  "04_Dreams_Memes_Trash%2FSister%E2%80%99s%20%E2%88%9E%20mercY%20%232.mid": {
+    "title": "Sister’s ∞ mercY #2",
+    "artist": "Hitoshizuku-P × Yama△"
+  },
+  "01_Cinema_Anime_TV%2FThe%20story%20of%20us.mid": {
+    "title": "The story of us",
+    "artist": "milet"
+  },
+  "01_Cinema_Anime_TV%2FYuusha%20the%20brave.mid": {
+    "title": "Yuusha the brave",
+    "artist": "YOASOBI"
+  },
+  "09_Russian_Rock_Alternative%2F%D0%93%D0%B0%D0%B3%D0%B0%D1%80%D0%B8%D0%BD%2C%20%D1%8F%20%D0%B2%D0%B0%D1%81%20%D0%BB%D1%8E%D0%B1%D0%B8%D0%BB%D0%B0.mid": {
+    "title": "Гагарин, я вас любила",
+    "artist": "Ундервуд"
+  },
+  "09_Russian_Rock_Alternative%2F%D0%93%D0%B0%D0%B3%D0%B0%D1%80%D0%B8%D0%BD%2C%20%D1%8F%20%D0%B2%D0%B0%D1%81%20%D0%BB%D1%8E%D0%B1%D0%B8%D0%BB%D0%B0%20%232.mid": {
+    "title": "Гагарин, я вас любила #2",
+    "artist": "Ундервуд"
   }
 }
