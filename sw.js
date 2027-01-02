@@ -70,7 +70,7 @@ async function networkFirst(request, cacheName, key) {
 
 async function cacheFirst(request, cacheName, limit) {
   const cache = await caches.open(cacheName);
-  const saved = await cache.match(request);
+  const saved = await cache.match(request, { ignoreSearch: cacheName === SHELL });
   if (saved) return saved;
 
   const response = await fetch(request);
@@ -92,14 +92,14 @@ self.addEventListener("fetch", event => {
   const ownOrigin = url.origin === self.location.origin;
   const path = url.pathname;
 
-  if (ownOrigin && /\\.(json)$/i.test(path)) {
+  if (ownOrigin && path.endsWith(".json")) {
     // JSON is refreshed online, but the last successful copy survives outages.
     const key = new Request(url.origin + path);
     event.respondWith(networkFirst(request, DATA, key));
     return;
   }
 
-  if (ownOrigin && /\\.mid$/i.test(path)) {
+  if (ownOrigin && path.endsWith(".mid")) {
     // MIDI files are cached only after the listener actually selects them.
     event.respondWith(cacheFirst(request, MEDIA, 220));
     return;
@@ -117,7 +117,7 @@ self.addEventListener("fetch", event => {
     return;
   }
 
-  if (ownOrigin && /\\.(?:js|css|svg)$/i.test(path)) {
+  if (ownOrigin && /\.(?:js|css|svg)$/i.test(path)) {
     // The shell cache is versioned with this worker and available offline.
     event.respondWith(cacheFirst(request, SHELL, 24));
   }
