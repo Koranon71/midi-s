@@ -443,7 +443,7 @@ async function ensureEngine() {
 async function loadMidi(track) {
   if(state.loadedId===track.id && state.midiBuffer) return;
   $("engineStatus").textContent="ЗАГРУЖАЕМ MIDI";
-  const response=await fetch("../"+track.url);
+  const response=await fetch("./"+track.url);
   if(!response.ok) throw new Error("MIDI file not found: "+track.url);
   state.midiBuffer=await response.arrayBuffer();
   state.loadedId=track.id;
@@ -796,7 +796,7 @@ async function downloadCollection(){
       const batch=state.tracks.slice(start,start+8);
       await Promise.all(batch.map(async track=>{
         try{
-          const response=await fetch("../"+track.url);
+          const response=await fetch("./"+track.url);
           if(!response.ok)throw new Error(String(response.status));
           const decoded=decodeURIComponent(track.url).replace(/\\/g,"/");
           const parts=decoded.split("/").filter(part=>part&&part!=="."&&part!==".."&&!part.includes(":"));
