@@ -9,7 +9,7 @@ const state = {
   history: (()=>{const value=readStored("universum-history",[]);return Array.isArray(value)?value:[];})(), skipHistoryUpdate: false, playlistMode: "all",
   manualCovers: {}, savedPlayback: readStored("universum-last-playback",null), pendingResumeTime: 0, lastPositionSave: 0,
   favorites: new Set(readStored("universum-favs", [])),
-  covers: Object.fromEntries(Object.entries(readStored("universum-covers", {})||{}).filter(([,url])=>typeof url==="string"&&/^https?:\\/\\//i.test(url)).map(([id,url])=>[id,url.replace(/^http:\\/\\//i,"https://")])), coverColors: Object.assign({},readStored("universum-cover-colors", {})), coverColorPending: new Set(), coverMisses: Object.assign({},readStored("universum-cover-misses", {})), coverPending: new Set(), coverObserver: null,
+  covers: Object.fromEntries(Object.entries(readStored("universum-covers", {})||{}).filter(([,url])=>typeof url==="string"&&/^https?:\/\//i.test(url)).map(([id,url])=>[id,url.replace(/^http:\/\//i,"https://")])), coverColors: Object.assign({},readStored("universum-cover-colors", {})), coverColorPending: new Set(), coverMisses: Object.assign({},readStored("universum-cover-misses", {})), coverPending: new Set(), coverObserver: null,
   repeat: false, shuffle: false, sort: "title",
   midiBuffer: null, loadedId: null, enginePromise: null,
   context: null, synth: null, sequencer: null, worker: null,
@@ -315,7 +315,7 @@ async function loadCover(track){
     if(!coverUrl){
       try{coverUrl=await findMusicBrainzCover(track);}catch(error){console.warn("MusicBrainz cover lookup failed:",track.title,error);}
     }
-    if(typeof coverUrl==="string")coverUrl=coverUrl.replace(/^http:\\/\\//i,"https://");
+    if(typeof coverUrl==="string")coverUrl=coverUrl.replace(/^http:\/\//i,"https://");
   }finally{
     state.coverPending.delete(track.id);
     if(coverUrl){
@@ -819,7 +819,7 @@ async function downloadCollection(){
         try{
           const response=await fetch("./"+track.url);
           if(!response.ok)throw new Error(String(response.status));
-          const decoded=decodeURIComponent(track.url).replace(/\\/g,"/");
+          const decoded=decodeURIComponent(track.url).replace(/\/g,"/");
           const parts=decoded.split("/").filter(part=>part&&part!=="."&&part!==".."&&!part.includes(":"));
           const filename=parts.pop()||("track-"+done+".mid");
           const folder=parts.length?parts.join("/"):"00. Other";
