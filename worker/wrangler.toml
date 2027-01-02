@@ -4,7 +4,7 @@ compatibility_date = "2026-12-31"
 
 [[kv_namespaces]]
 binding = "SESSIONS"
-id = "REPLACE_WITH_KV_NAMESPACE_ID"
+id = "bd3922ba5e804ffb88eaf05d0b58dac8"
 
 [vars]
 ADMIN_ORIGIN = "https://koranon71.github.io"\nADMIN_URL = "https://koranon71.github.io/midi-s"
