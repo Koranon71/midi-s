@@ -819,7 +819,7 @@ async function downloadCollection(){
         try{
           const response=await fetch("./"+track.url);
           if(!response.ok)throw new Error(String(response.status));
-          const decoded=decodeURIComponent(track.url).replace(/\/g,"/");
+          const decoded=decodeURIComponent(track.url).replace(/\\/g,"/");
           const parts=decoded.split("/").filter(part=>part&&part!=="."&&part!==".."&&!part.includes(":"));
           const filename=parts.pop()||("track-"+done+".mid");
           const folder=parts.length?parts.join("/"):"00. Other";
