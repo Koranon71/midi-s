@@ -9,7 +9,7 @@ const state = {
   history: (()=>{const value=readStored("universum-history",[]);return Array.isArray(value)?value:[];})(), skipHistoryUpdate: false, playlistMode: "all",
   manualCovers: {}, savedPlayback: readStored("universum-last-playback",null), pendingResumeTime: 0, lastPositionSave: 0,
   favorites: new Set(readStored("universum-favs", [])),
-  covers: Object.fromEntries(Object.entries(readStored("universum-covers", {})||{}).filter(([,url])=>typeof url==="string"&&(url.startsWith("https://")||url.startsWith("http://")))), coverColors: Object.assign({},readStored("universum-cover-colors", {})), coverColorPending: new Set(), coverMisses: Object.assign({},readStored("universum-cover-misses", {})), coverPending: new Set(), coverObserver: null,
+  covers: Object.fromEntries(Object.entries(readStored("universum-covers", {})||{}).filter(([,url])=>typeof url==="string"&&/^https?:\\/\\//i.test(url)).map(([id,url])=>[id,url.replace(/^http:\\/\\//i,"https://")])), coverColors: Object.assign({},readStored("universum-cover-colors", {})), coverColorPending: new Set(), coverMisses: Object.assign({},readStored("universum-cover-misses", {})), coverPending: new Set(), coverObserver: null,
   repeat: false, shuffle: false, sort: "title",
   midiBuffer: null, loadedId: null, enginePromise: null,
   context: null, synth: null, sequencer: null, worker: null,
@@ -233,10 +233,14 @@ async function findItunesCover(track){
 }
 function requestMusicBrainz(url){
   const request=musicBrainzQueue.then(async()=>{
-    const wait=Math.max(0,1100-(Date.now()-lastMusicBrainzRequest));
-    if(wait)await new Promise(resolve=>setTimeout(resolve,wait));
-    lastMusicBrainzRequest=Date.now();
-    return fetch(url,{headers:{"Accept":"application/json"}});
+    for(let attempt=0;attempt<3;attempt++){
+      const wait=Math.max(0,1100-(Date.now()-lastMusicBrainzRequest));
+      if(wait)await new Promise(resolve=>setTimeout(resolve,wait));
+      lastMusicBrainzRequest=Date.now();
+      const response=await fetch(url,{headers:{"Accept":"application/json"}});
+      if(![429,502,503,504].includes(response.status)||attempt===2)return response;
+      await new Promise(resolve=>setTimeout(resolve,1500*(attempt+1)));
+    }
   });
   musicBrainzQueue=request.catch(()=>undefined);
   return request;
@@ -311,6 +315,7 @@ async function loadCover(track){
     if(!coverUrl){
       try{coverUrl=await findMusicBrainzCover(track);}catch(error){console.warn("MusicBrainz cover lookup failed:",track.title,error);}
     }
+    if(typeof coverUrl==="string")coverUrl=coverUrl.replace(/^http:\\/\\//i,"https://");
   }finally{
     state.coverPending.delete(track.id);
     if(coverUrl){
