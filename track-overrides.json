@@ -8,6 +8,7 @@
     "artist": "Земфира"
   },
   "01_Cinema_Anime_TV%2FBitter%20chocolate%20decoration.mid": {
+    "title": "Bitter choco decoration #2",
     "artist": "syudou feat. Hatsune Miku"
   },
   "01_Cinema_Anime_TV%2FKyoufuu%20all%20back.mid": {
@@ -35,6 +36,7 @@
     "artist": "Sex Pistols"
   },
   "02_Classic_Rock_Metal%2FCalifornia%20uber%20alles.mid": {
+    "title": "California uber alles",
     "artist": "Dead Kennedys"
   },
   "02_Classic_Rock_Metal%2FGreen%20river.mid": {
@@ -109,6 +111,7 @@
     "artist": "Daft Punk"
   },
   "07_Pop_Music_International%2FCoffin%20nails.mid": {
+    "title": "Coffin nails",
     "artist": "MF DOOM"
   },
   "07_Pop_Music_International%2FDVNO.mid": {
@@ -145,10 +148,12 @@
     "artist": "White Town"
   },
   "10_SS14_Game_OST%2FChippin%E2%80%99%20in%20%232.mid": {
+    "title": "Chippin’ in #2",
     "artist": "SAMURAI (Refused)"
   },
   "10_SS14_Game_OST%2FChippin%27%20in.mid": {
-    "artist": "SAMURAI (Refused)"
+    "title": "Chippin' in",
+    "artist": "SAMURAI"
   },
   "10_SS14_Game_OST%2FYour%20reality.mid": {
     "artist": "Dan Salvato"
@@ -568,5 +573,129 @@
   "03_Classical_New_Year%2FBesame%20mucho.mid": {
     "title": "Besame mucho",
     "artist": "Консуэло Веласкес"
+  },
+  "06_Jazz_Swing_Retro%2FBeyond%20the%20sea.mid": {
+    "title": "Beyond the sea",
+    "artist": "Bobby Darin"
+  },
+  "10_SS14_Game_OST%2FBFG%20Division.mid": {
+    "title": "BFG Division",
+    "artist": "DOOM"
+  },
+  "07_Pop_Music_International%2FBig%20and%20chunky.mid": {
+    "title": "Big and chunky",
+    "artist": "Will.i.am"
+  },
+  "06_Jazz_Swing_Retro%2FBig%20Iron.mid": {
+    "title": "Big Iron",
+    "artist": "Marty Robbins"
+  },
+  "06_Jazz_Swing_Retro%2FBig%20spender.mid": {
+    "title": "Big spender",
+    "artist": "Shirley Bassey"
+  },
+  "07_Pop_Music_International%2FBimbo%20doll.mid": {
+    "title": "Bimbo doll",
+    "artist": "Tila Tequila"
+  },
+  "06_Jazz_Swing_Retro%2FBlue%20Moon.mid": {
+    "title": "Blue Moon",
+    "artist": "Frank Sinatra"
+  },
+  "06_Jazz_Swing_Retro%2FBoogie%20man.mid": {
+    "title": "Boogie man",
+    "artist": "Ludwig Seuss"
+  },
+  "07_Pop_Music_International%2FCake.mid": {
+    "title": "Cake",
+    "artist": "Melanie Martinez"
+  },
+  "07_Pop_Music_International%2FCall%20me.mid": {
+    "title": "Call me",
+    "artist": "Blondie"
+  },
+  "07_Pop_Music_International%2FCaramell%20dansen.mid": {
+    "title": "Caramell dansen",
+    "artist": "Caramell"
+  },
+  "05_Folk_Anthems_Reggae_Tango%2FCaravan.mid": {
+    "title": "Caravan",
+    "artist": "Хуан Тизол и Дюк Эллингтон"
+  },
+  "03_Classical_New_Year%2FCarmen%20Suite%20No.%201%2C%20Les%20Tor%C3%A9adors.mid": {
+    "title": "Carmen Suite No. 1, Les Toréadors",
+    "artist": "Жорж Бизе"
+  },
+  "07_Pop_Music_International%2FCarolina%20Moon.mid": {
+    "title": "Carolina Moon",
+    "artist": "Emerson Woolf & the Wishbones"
+  },
+  "07_Pop_Music_International%2FCats%20on%20Mars.mid": {
+    "title": "Cats on Mars",
+    "artist": "The Seatbelts"
+  },
+  "06_Jazz_Swing_Retro%2FCheek%20to%20cheek.mid": {
+    "title": "Cheek to cheek",
+    "artist": "Louis Armstrong"
+  },
+  "01_Cinema_Anime_TV%2FChikatto%20Chika%20Chika.mid": {
+    "title": "Chikatto Chika Chika",
+    "artist": "Konomi Kohara"
+  },
+  "03_Classical_New_Year%2FClair%20de%20Lune.mid": {
+    "title": "Clair de Lune",
+    "artist": "Клод Дебюсси"
+  },
+  "10_SS14_Game_OST%2FClaw%20finger.mid": {
+    "title": "Claw finger",
+    "artist": "Silent Hill 2 OST"
+  },
+  "10_SS14_Game_OST%2FCoalescence.mid": {
+    "title": "Coalescence",
+    "artist": "Risk of Rain OST"
+  },
+  "10_SS14_Game_OST%2FCoconut%20mail.mid": {
+    "title": "Coconut mall",
+    "artist": "Mario Kart Wii"
+  },
+  "05_Folk_Anthems_Reggae_Tango%2FColonel%20Bogey.mid": {
+    "title": "Colonel Bogey",
+    "artist": "Кеннет Элфорд"
+  },
+  "07_Pop_Music_International%2FCome%20a%20little%20bit%20closer.mid": {
+    "title": "Come a little bit closer",
+    "artist": "Jay & The Americans"
+  },
+  "01_Cinema_Anime_TV%2FCome%20along%20with%20me.mid": {
+    "title": "Come along with me",
+    "artist": "Время Приключений"
+  },
+  "07_Pop_Music_International%2FCome%20and%20get%20your%20love.mid": {
+    "title": "Come and get your love",
+    "artist": "Redbone"
+  },
+  "01_Cinema_Anime_TV%2FCooking%20by%20the%20book.mid": {
+    "title": "Cooking by the book",
+    "artist": "LazyTown"
+  },
+  "05_Folk_Anthems_Reggae_Tango%2FCould%20you%20be%20loved.mid": {
+    "title": "Could you be loved",
+    "artist": "Bob Marley"
+  },
+  "01_Cinema_Anime_TV%2FDaddy%20cop.mid": {
+    "title": "Daddy cop",
+    "artist": "The Rookie"
+  },
+  "07_Pop_Music_International%2FDancin.mid": {
+    "title": "Dancin",
+    "artist": "?"
+  },
+  "07_Pop_Music_International%2FDancing%20in%20the%20Moon%20light.mid": {
+    "title": "Dancing in the Moon light",
+    "artist": "King Harvest"
+  },
+  "02_Classic_Rock_Metal%2FDarekaga.mid": {
+    "title": "Darekaga",
+    "artist": "The Birthday"
   }
 }
