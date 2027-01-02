@@ -26,15 +26,17 @@ function coverNorm(value){return String(value||"").normalize("NFKD").replace(/[\
 function coverScore(a,b){const x=coverNorm(a),y=coverNorm(b);if(!x||!y)return 0;if(x===y)return 1;if(x.includes(y)||y.includes(x)){const ratio=Math.min(x.length,y.length)/Math.max(x.length,y.length);if(ratio>=.62)return .88}const aa=new Set(x.split(" ")),bb=new Set(y.split(" "));const common=[...aa].filter(v=>bb.has(v)).length;return common/(new Set([...aa,...bb]).size||1)}
 let itunesJsonpId=0;
 function itunesSearch(term){return new Promise((resolve,reject)=>{const callback="universumAdminItunes"+(++itunesJsonpId),script=document.createElement("script");let timer;const done=(err,data)=>{clearTimeout(timer);delete window[callback];script.remove();err?reject(err):resolve(data)};timer=setTimeout(()=>done(new Error("iTunes timeout")),12000);window[callback]=data=>done(null,data);script.onerror=()=>done(new Error("iTunes request failed"));script.src="https://itunes.apple.com/search?term="+encodeURIComponent(term)+"&entity=song&limit=25&callback="+callback;document.head.appendChild(script)})}
+let adminMbQueue=Promise.resolve(),adminMbLast=0;
+function adminMusicBrainzFetch(url){const job=adminMbQueue.then(async()=>{const wait=Math.max(0,1100-(Date.now()-adminMbLast));if(wait)await new Promise(resolve=>setTimeout(resolve,wait));adminMbLast=Date.now();return fetch(url,{headers:{"Accept":"application/json"}})});adminMbQueue=job.catch(()=>undefined);return job}
 async function musicBrainzCandidates(track){
  const q=encodeURIComponent('recording:"'+String(track.title||"").replace(/(["\\])/g,"\\$1")+'"');
- const response=await fetch("https://musicbrainz.org/ws/2/recording/?query="+q+"&fmt=json&limit=10",{headers:{"Accept":"application/json"}});
+ const response=await adminMusicBrainzFetch("https://musicbrainz.org/ws/2/recording/?query="+q+"&fmt=json&limit=10");
  if(!response.ok)throw new Error("MusicBrainz HTTP "+response.status);
  const recordings=(await response.json()).recordings||[];
  const ranked=recordings.map(recording=>{const artist=(recording["artist-credit"]||[]).map(p=>typeof p==="string"?p:(p.name||p.artist?.name||"")).join(" ");const titleScore=coverScore(track.title,recording.title),artistScore=track.artist?coverScore(track.artist,artist):0;return {recording,artist,titleScore,score:track.artist?titleScore*.8+artistScore*.2:titleScore}}).filter(x=>x.titleScore>=.88&&x.score>=.68).sort((a,b)=>b.score-a.score);
  const out=[];
  for(const item of ranked.slice(0,3)){
-  const detailResponse=await fetch("https://musicbrainz.org/ws/2/recording/"+item.recording.id+"?inc=releases+release-groups+artist-credits&fmt=json",{headers:{"Accept":"application/json"}});
+  const detailResponse=await adminMusicBrainzFetch("https://musicbrainz.org/ws/2/recording/"+item.recording.id+"?inc=releases+release-groups+artist-credits&fmt=json");
   if(!detailResponse.ok)continue;
   const detail=await detailResponse.json(),groups=detail["release-groups"]||[];
   if(!groups.length)for(const release of detail.releases||[]){const group=release["release-group"];if(group?.id&&!groups.some(x=>x.id===group.id))groups.push(group)}
