@@ -117,11 +117,32 @@ export default {
         if (url.pathname === "/api/save" && request.method === "POST") {
           if (request.headers.get("Origin") !== env.ADMIN_ORIGIN) return json({ error: "Origin rejected" }, 403, cors);
           const body = await request.json();
-          if (!body || typeof body.overrides !== "object" || typeof body.covers !== "object" || Array.isArray(body.overrides) || Array.isArray(body.covers)) return json({ error: "Invalid catalogue payload" }, 400, cors);
-          if (JSON.stringify(body.overrides).length > 1_000_000 || JSON.stringify(body.covers).length > 500_000) return json({ error: "Payload too large" }, 413, cors);
-          await writeRepoFile("track-overrides.json", body.overrides, session.token, "Update track metadata from Universum admin");
-          await writeRepoFile("covers.json", body.covers, session.token, "Update track covers from Universum admin");
-          return json({ ok: true }, 200, cors);
+          if (!body || !body.changes || typeof body.changes !== "object" || Array.isArray(body.changes)) return json({ error: "Invalid change set" }, 400, cors);
+          const allowed = ["overrides", "covers"];
+          for (const name of allowed) {
+            const patch = body.changes[name] || {};
+            if (typeof patch !== "object" || Array.isArray(patch)) return json({ error: "Invalid " + name + " changes" }, 400, cors);
+            if (JSON.stringify(patch).length > (name === "covers" ? 500_000 : 1_000_000)) return json({ error: "Payload too large" }, 413, cors);
+          }
+          // Always merge a small patch into the latest GitHub version. A stale admin tab
+          // can therefore never replace the complete catalogue with an old snapshot.
+          const [latestOverrides, latestCovers] = await Promise.all([
+            readRepoFile("track-overrides.json", session.token),
+            readRepoFile("covers.json", session.token)
+          ]);
+          const nextOverrides = { ...latestOverrides.content };
+          const nextCovers = { ...latestCovers.content };
+          for (const [key, value] of Object.entries(body.changes.overrides || {})) {
+            if (value === null) delete nextOverrides[key];
+            else nextOverrides[key] = value;
+          }
+          for (const [key, value] of Object.entries(body.changes.covers || {})) {
+            if (value === null) delete nextCovers[key];
+            else nextCovers[key] = value;
+          }
+          await writeRepoFile("track-overrides.json", nextOverrides, session.token, "Update track metadata from Universum admin");
+          await writeRepoFile("covers.json", nextCovers, session.token, "Update track covers from Universum admin");
+          return json({ ok: true, overrides: nextOverrides, covers: nextCovers }, 200, cors);
         }
         return json({ error: "Not found" }, 404, cors);
       }
