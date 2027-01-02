@@ -384,7 +384,7 @@ async function loadLibrary() {
     const coverResponse=await fetch("./covers.json?v="+Date.now(),{cache:"no-store"});
     if(coverResponse.ok){
       const manual=await coverResponse.json();
-      state.manualCovers=Object.fromEntries(Object.entries(manual||{}).filter(([id,url])=>typeof id==="string"&&typeof url==="string"&&/^https?:\/\//i.test(url)));
+      state.manualCovers=Object.fromEntries(Object.entries(manual||{}).filter(([id,url])=>typeof id==="string"&&typeof url==="string"&&/^https?:\/\//i.test(url)).map(([id,url])=>[id,url.replace(/^http:\/\//i,"https://")]));
       Object.assign(state.covers,state.manualCovers);
     }
     const validIds=new Set(state.tracks.map(track=>track.id));
