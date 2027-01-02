@@ -56,7 +56,7 @@ async function readRepoFile(path, token, ref = BRANCH) {
   const binary = Uint8Array.from(atob(data.content.replace(/\n/g, "")), c => c.charCodeAt(0));
   return { sha: data.sha, content: JSON.parse(new TextDecoder().decode(binary)) };
 }
-async function writeRepoFile(path, value,function canonicalKey(key) {
+function canonicalKey(key) {
   try {
     return encodeURIComponent(decodeURIComponent(key)).replace(/[!'()*]/g, c => "%" + c.charCodeAt(0).toString(16).toUpperCase());
   } catch { return key.replace(/%2f/ig, "%2F"); }
@@ -138,7 +138,8 @@ async function saveCatalogueChanges(changes, token) {
   }
   throw new Error("Could not save catalogue after concurrent updates. Please retry.");
 }
-nv) {
+export default {
+  async fetch(request, env) {
     const url = new URL(request.url);
     const cors = corsHeaders(request, env);
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
