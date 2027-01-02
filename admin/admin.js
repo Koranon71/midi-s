@@ -53,7 +53,7 @@ $("batchFindCovers").onclick=async()=>{
   catch(error){entry.status="Ошибка поиска: "+error.message}
   renderBatchResults();
  }
- $("batchFindCovers").disabled=false;$("batchStopCovers").hidden=true;
+ $("batchFindCovers").disabled=selectedIds.size===0;$("batchStopCovers").hidden=true;$("batchStopCovers").disabled=false;
  const found=batchResults.filter(x=>x.candidates.length).length;
  notice("Пакетный поиск завершён: "+found+" из "+batchResults.length+" треков имеют варианты. Выбирай обложки вручную — они сохраняются в черновики.","good");
 };
