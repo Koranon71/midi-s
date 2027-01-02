@@ -21,8 +21,50 @@ $("bulkArtistApply").onclick=()=>{const artist=$("bulkArtist").value.trim();if(!
 $("bulkCoverApply").onclick=()=>{const cover=$("bulkCover").value.trim();if(!/^https?:\/\//i.test(cover)){notice("Укажи корректную ссылку http(s) на обложку.","error");return}saveBulk((id,next,nextCovers)=>{nextCovers[id]=cover},"Обложка назначена")};
 $("bulkCoverRemove").onclick=()=>saveBulk((id,next,nextCovers)=>{delete nextCovers[id];delete nextCovers[id.replace(/%2F/i,"/")]},"Обложки удалены");
 $("bulkReset").onclick=()=>{if(!confirm("Сбросить индивидуальные названия и авторов выбранных композиций?"))return;saveBulk((id,next)=>{delete next[id]},"Индивидуальные данные сброшены")};
+
+function coverNorm(value){return String(value||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9а-яё]+/gi," ").trim().replace(/\s+/g," ")}
+function coverScore(a,b){const x=coverNorm(a),y=coverNorm(b);if(!x||!y)return 0;if(x===y)return 1;if(x.includes(y)||y.includes(x)){const ratio=Math.min(x.length,y.length)/Math.max(x.length,y.length);if(ratio>=.62)return .88}const aa=new Set(x.split(" ")),bb=new Set(y.split(" "));const common=[...aa].filter(v=>bb.has(v)).length;return common/(new Set([...aa,...bb]).size||1)}
+let itunesJsonpId=0;
+function itunesSearch(term){return new Promise((resolve,reject)=>{const callback="universumAdminItunes"+(++itunesJsonpId),script=document.createElement("script");let timer;const done=(err,data)=>{clearTimeout(timer);delete window[callback];script.remove();err?reject(err):resolve(data)};timer=setTimeout(()=>done(new Error("iTunes timeout")),12000);window[callback]=data=>done(null,data);script.onerror=()=>done(new Error("iTunes request failed"));script.src="https://itunes.apple.com/search?term="+encodeURIComponent(term)+"&entity=song&limit=25&callback="+callback;document.head.appendChild(script)})}
+async function musicBrainzCandidates(track){
+ const q=encodeURIComponent('recording:"'+String(track.title||"").replace(/(["\\])/g,"\\$1")+'"');
+ const response=await fetch("https://musicbrainz.org/ws/2/recording/?query="+q+"&fmt=json&limit=10",{headers:{"Accept":"application/json"}});
+ if(!response.ok)throw new Error("MusicBrainz HTTP "+response.status);
+ const recordings=(await response.json()).recordings||[];
+ const ranked=recordings.map(recording=>{const artist=(recording["artist-credit"]||[]).map(p=>typeof p==="string"?p:(p.name||p.artist?.name||"")).join(" ");const titleScore=coverScore(track.title,recording.title),artistScore=track.artist?coverScore(track.artist,artist):0;return {recording,artist,titleScore,score:track.artist?titleScore*.8+artistScore*.2:titleScore}}).filter(x=>x.titleScore>=.88&&x.score>=.68).sort((a,b)=>b.score-a.score);
+ const out=[];
+ for(const item of ranked.slice(0,3)){
+  const detailResponse=await fetch("https://musicbrainz.org/ws/2/recording/"+item.recording.id+"?inc=releases+release-groups+artist-credits&fmt=json",{headers:{"Accept":"application/json"}});
+  if(!detailResponse.ok)continue;
+  const detail=await detailResponse.json(),groups=detail["release-groups"]||[];
+  if(!groups.length)for(const release of detail.releases||[]){const group=release["release-group"];if(group?.id&&!groups.some(x=>x.id===group.id))groups.push(group)}
+  groups.sort((a,b)=>({Album:0,Single:1,EP:2}[a["primary-type"]]??3)-({Album:0,Single:1,EP:2}[b["primary-type"]]??3));
+  for(const group of groups.slice(0,4)){
+   try{const artResponse=await fetch("https://coverartarchive.org/release-group/"+group.id,{headers:{"Accept":"application/json"}});if(!artResponse.ok)continue;const art=await artResponse.json(),front=(art.images||[]).find(x=>x.front)||(art.images||[])[0],url=front?.thumbnails?.["500"]||front?.thumbnails?.large||front?.image;if(url)out.push({source:"MusicBrainz · Cover Art Archive",title:detail.title||track.title,artist:item.artist||track.artist,album:group.title||"Релиз без названия",url,score:item.score})}catch{}
+  }
+ }
+ return out;
+}
+async function findCoverCandidates(track){
+ const candidates=[],errors=[];
+ const term=(track.title+" "+(track.artist||"")).trim();
+ const jobs=[
+  (async()=>{try{const data=await itunesSearch(term);for(const item of data.results||[]){const ts=coverScore(track.title,item.trackName),as=track.artist?coverScore(track.artist,item.artistName):0,score=track.artist?ts*.78+as*.22:ts;if(ts>=.65&&score>=.62&&item.artworkUrl100)candidates.push({source:"Apple iTunes",title:item.trackName,artist:item.artistName,album:item.collectionName||"",url:item.artworkUrl100.replace(/\d+x\d+bb/,"600x600bb"),score})}}catch(e){errors.push("iTunes: "+e.message)}})(),
+  (async()=>{try{candidates.push(...await musicBrainzCandidates(track))}catch(e){errors.push("MusicBrainz: "+e.message)}})()
+ ];
+ await Promise.all(jobs);
+ const seen=new Set();return {candidates:candidates.sort((a,b)=>b.score-a.score).filter(x=>{if(seen.has(x.url))return false;seen.add(x.url);return true}).slice(0,12),errors};
+}
+function renderCoverCandidates(items,errors=[]){
+ const root=$("coverCandidates");if(!root)return;
+ root.innerHTML=items.length?items.map((item,i)=>'<article class="cover-candidate"><img src="'+esc(item.url)+'" alt="" onerror="this.style.opacity=.2"><div class="candidate-info"><b>'+esc(item.album||item.title)+'</b><small>'+esc(item.artist||item.title)+' · '+esc(item.source)+' · совпадение '+Math.round(item.score*100)+'%</small><button class="btn use-cover" data-cover-index="'+i+'">Использовать обложку</button></div></article>').join(""):'<p class="hint">Подходящих обложек не найдено.</p>';
+ if(errors.length)root.insertAdjacentHTML("beforeend",'<p class="hint">'+esc(errors.join(" · "))+'</p>');
+ root.querySelectorAll("[data-cover-index]").forEach(button=>button.onclick=()=>{const item=items[Number(button.dataset.coverIndex)];if(!selected||!item)return;$("cover").value=item.url;preview();const changes={overrides:{},covers:{}};changes.covers[selected.id]=item.url;stageChanges(changes,"Обложка выбрана из "+item.source);root.innerHTML='<p class="hint">Обложка добавлена в черновик. Не забудь опубликовать изменения.</p>'});
+}
+$("findCover").onclick=async()=>{if(!selected)return;const button=$("findCover");button.disabled=true;notice("Ищем совпадения в Apple iTunes и MusicBrainz…");$("coverCandidates").innerHTML='<p class="hint">Идёт поиск. Для MusicBrainz соблюдается ограничение частоты запросов.</p>';try{const result=await findCoverCandidates({...selected,...effective(selected)});renderCoverCandidates(result.candidates,result.errors);notice("Поиск завершён. Выбери правильный релиз — ничего не публикуется автоматически.","good")}catch(e){notice("Не удалось найти обложки: "+e.message,"error")}finally{button.disabled=false}};
+
 function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
-function selectTrack(id){selected=tracks.find(t=>t.id===id);if(!selected)return;const x=effective(selected);$("trackId").textContent=selected.id;$("editFields").classList.remove("hidden");$("title").value=x.title;$("artist").value=x.artist||"";const legacyId=id.replace(/%2F/i,"/");$("cover").value=covers[id]||covers[legacyId]||"";$("preview").src=$("cover").value||"";renderList()}
+function selectTrack(id){selected=tracks.find(t=>t.id===id);if(!selected)return;const x=effective(selected);$("trackId").textContent=selected.id;$("editFields").classList.remove("hidden");$("title").value=x.title;$("artist").value=x.artist||"";const legacyId=id.replace(/%2F/i,"/");$("cover").value=covers[id]||covers[legacyId]||"";$("preview").src=$("cover").value||"";$("coverCandidates").innerHTML="";renderList()}
 function preview(){const u=$("cover").value.trim();$("preview").src=u}
 async function load(){if(!api){notice("Укажи адрес Worker в поле справа сверху.");return}try{const who=await request("/api/me");me=who;const d=await request("/api/catalog");const raw=d?.tracks??d?.catalog??d?.data?.tracks??d?.data??d;const catalog=Array.isArray(raw)?raw:(Array.isArray(raw?.tracks)?raw.tracks:null);if(!catalog)throw new Error("Некорректный ответ /api/catalog: поле tracks не является массивом. Проверь версию Worker и формат опубликованного tracks.json.");tracks=catalog;overrides=d.overrides&&typeof d.overrides==="object"?d.overrides:{};covers=d.covers&&typeof d.covers==="object"?d.covers:{};restoreDraft();$("who").textContent="ONLINE · "+who.login;$("logout").hidden=false;$("loginPanel").classList.add("hidden");$("editorLayout").classList.remove("hidden");notice("Каталог загружен. Выбери трек и отредактируй его.","good");renderList();if(selected)selectTrack(selected.id)}catch(e){$("who").textContent="DISCONNECTED";$("loginPanel").classList.remove("hidden");$("editorLayout").classList.add("hidden");notice(e.message)}}
 $("setApi").onclick=()=>{api=$("apiBase").value.trim().replace(/\/$/,"");localStorage.setItem("universum-admin-api",api);notice("Адрес API сохранён в этом браузере.");};
