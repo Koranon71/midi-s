@@ -1,0 +1,2545 @@
+meta:
+  title: MIDI архив Саспенс
+  description: Полное собрание musical space.
+  sponsor: The House Always Wins (The Stupendium) — очень незакончено
+categories:
+  01_Cinema_Anime_TV:
+    title: Кино, аниме, ТВ
+    icon: 🎬
+    tracks:
+      groups:
+      - credit: David Bowie
+        tracks:
+        - title: Space oddity
+        - title: 'Space oddity #2'
+      - credit: KPop Demon Hunters
+        tracks:
+        - title: Golden
+        - title: Your idol
+      - credit: Neon Genesis Evangelion
+        tracks:
+        - title: Angel of doom
+        - title: Asuka strikes
+        - title: Barefoot in the park
+        - title: Both of you dance like you want to win
+        - title: Decisive battle
+        - title: Everything you've ever dreamed
+        - title: 'Everything you''ve ever dreamed #2'
+        - title: Hedgehog's dilemma
+        - title: Misato
+        - title: Opening of dream
+        - title: Rei I
+        - title: Rei II
+        - title: Rei III
+        - title: Thanatos
+        - title: 'Thanatos #2'
+        - title: The beast II
+        - title: The chase
+      - credit: Neon Genesis Evangelion (ТВ-опенинг)
+        tracks:
+        - title: Cruel Angel Thesis
+        - title: 'Cruel Angel Thesis #2'
+      - credit: Neon Genesis Evangelion (ТВ-эндинг)
+        tracks:
+        - title: Fly me to the Moon
+        - title: 'Fly me to the Moon #2'
+      - credit: Serial Experiments Lain (bôa)
+        tracks:
+        - title: Duvet
+        - title: 'Duvet #2'
+      - credit: The End of Evangelion
+        tracks:
+        - title: Borderline case
+        - title: Escape to the beginning
+        - title: Expansion of blockade
+        - title: Interference of others
+        - title: 'Komm suesser tod #2'
+        - title: Komm susser tod
+        - title: Marking time, waiting for death
+        - title: Substitute invasion
+      - credit: Время Приключений (Adventure Time)
+        tracks:
+        - title: Come along with me
+        - title: Everything stays
+        - title: 'Everything stays #2'
+      - credit: Крёстный отец (The Godfather)
+        tracks:
+        - title: Speak softly love
+        - title: 'Speak softly love #2'
+        - title: 'Speak softly love #3'
+      - credit: м/ф «Бременские музыканты»
+        tracks:
+        - title: Завтра грабим короля
+        - title: Ох, рано встает охрана
+        - title: Песня атаманши
+        - title: Песня Василисы
+        - title: Песня Гениального Сыщика
+      - credit: м/ф «Остров сокровищ»
+        tracks:
+        - title: О мальчике Бобби
+        - title: Песенка о вреде курения
+      - credit: м/ф «Приключения капитана Врунгеля»
+        tracks:
+        - title: Бандито
+        - title: 'Бандито #2'
+        - title: Песня агента
+        - title: Песня капитана Врунгеля
+        - title: Что такое С-О-С
+      - credit: м/ф «Тайна третьей планеты»
+        tracks:
+        - title: Планета Шелезяка
+        - title: Тайна Третьей Планеты
+      - credit: Мюзикл «Чикаго»
+        tracks:
+        - title: Cell block tango
+        - title: Mr.Cellophane
+        - title: Razzle dazzle
+        - title: 'We both reached fo the gun #2'
+        - title: We both reached for the gun
+        - title: When you're good to mama
+      - credit: Призрак Оперы
+        tracks:
+        - title: The phantom of the opera
+        - title: 'The phantom of the opera #2'
+      - credit: Рик и Морти
+        tracks:
+        - title: 'Goodbuy Moonmen #2'
+        - title: Goodbye Moonmen
+      - credit: Следствие ведут Колобки
+        tracks:
+        - title: Братья Пилоты
+        - title: 'Братья Пилоты #2'
+      - credit: Удивительный цифровой цирк
+        tracks:
+        - title: Running the show
+        - title: The amazing digital circus
+        - title: The ones who running the show
+        - title: Your new home
+      - credit: х/ф «Бриллиантовая рука»
+        tracks:
+        - title: Остров невезения
+        - title: Про зайцев
+      - credit: х/ф «Звуки музыки»
+        tracks:
+        - title: Edelweiss
+        - title: 'Edelweiss #2'
+      - credit: х/ф «Кавказская пленница»
+        tracks:
+        - title: Песня о медведях
+        - title: Султан
+      - credit: х/ф «Приключения Буратино»
+        tracks:
+        - title: Тема битвы
+        - title: Тема Цирка
+      singles:
+      - title: A real hero
+        credit: Electric Youth (Drive OST)
+      - title: A step forward into terror
+        credit: Guilty Gear Xrd
+      - title: Addict
+        credit: Hazbin Hotel (Отель Хазбин)
+      - title: America fuck yeah
+        credit: 'Team America: World Police'
+      - title: Bad Apple
+        credit: Touhou Project
+      - title: Benny hill
+        credit: Шоу Бенни Хилла (Yakety Sax)
+      - title: Better call Saul
+        credit: Сериал «Лучше звоните Солу» / «Во все тяжкие»
+      - title: Bitter choco decoration
+        credit: syudou feat. Hatsune Miku
+      - title: Black sheep
+        credit: Metric
+      - title: Bling-bang-bang-born
+        credit: 'Аниме «Mashle: Magic and Muscles» (Opening)'
+      - title: Blood theme
+        credit: Сериал «Декстер» (Dexter OST)
+      - title: Breaking Bad OST
+        credit: Сериал «Во все тяжкие»
+      - title: Cantina
+        credit: Звёздные войны (Star Wars)
+      - title: Chikatto Chika Chika
+        credit: 'Konomi Kohara (Аниме «Kaguya-sama: Love Is War» Chika Dance OST)'
+      - title: Climbing up the walls
+        credit: Radiohead
+      - title: Cooking by the book
+        credit: LazyTown (Мемный трек Стефани со Стедфастом из Лентяево)
+      - title: Daddy cop
+        credit: Сериал «Новичок» (The Rookie)
+      - title: Eye of the tiger
+        credit: Survivor (Рокки III)
+      - title: Far from any road
+        credit: Сериал «Настоящий детектив» (The Handsome Family)
+      - title: Fate
+        credit: 'Evangelion: 2.0 You Can (Not) Advance'
+      - title: For the damage coda
+        credit: Рик и Морти (Злой Морти / Blonde Redhead)
+      - title: Fugget about it
+        credit: Из мультсериала «Fugget About It»
+      - title: Gonna fly
+        credit: Рокки (Rocky Theme)
+      - title: Good, bad, the ugly
+        credit: Хороший, плохой, злой (Эннио Морриконе)
+      - title: Green hornet
+        credit: Убить Билла (Al Hirt)
+      - title: How bad can i be
+        credit: м/ф «Лоракс»
+      - title: I really want to stay at your house
+        credit: 'Cyberpunk: Edgerunners (Rosa Walton)'
+      - title: I'll be there for you
+        credit: Сериал «Друзья» (The Rembrandts)
+      - title: Ik ben het maar
+        credit: Ongezellig
+      - title: Inferno
+        credit: Пламенный отряд кошек (Fire Force Opening)
+      - title: Let us adore you
+        credit: из м/ф «Steven Universe» (Песня Алмазов)
+      - title: Merry go round of life
+        credit: Ходячий замок Хаула (Джо Хисаиси)
+      - title: Misirlou
+        credit: Криминальное чтиво (Pulp Fiction)
+      - title: Never meant to belong
+        credit: Аниме «Блич» (Bleach OST)
+      - title: Nightcall
+        credit: Kavinsky (Drive OST)
+      - title: Office
+        credit: Сериал «Офис» (The Office Theme)
+      - title: One last kiss
+        credit: 'Evangelion: 3.0+1.0 Thrice Upon a Time (Hikaru Utada)'
+      - title: Pinky and the Brain
+        credit: Animaniacs
+      - title: Renai circulation
+        credit: Kana Hanazawa (Опенинг аниме «Bakemonogatari»)
+      - title: Round and round
+        credit: Игра в кальмара
+      - title: Shikanoko nokonoko koshitantan
+        credit: из аниме «My Deer Friend Nokotan»
+      - title: Skies of love
+        credit: Легенда о героях Галактики (Mitchie M)
+      - title: Steve's lava chicken
+        credit: ЛАЛАЛАЛАВА ЦЫЦЫЦЫЦЫПА
+      - title: Stuck in the middle with you
+        credit: Бешеные псы (Stealers Wheel)
+      - title: Supercalifragilisticexpialidocious
+        credit: м/ф «Мэри Поппинс»
+      - title: Take a look around
+        credit: Миссия невыполнима 2 (Limp Bizkit)
+      - title: Take me out
+        credit: Franz Ferdinand
+      - title: The entertainer
+        credit: Скотт Джоплин (Рэгтайм)
+      - title: The lion sleeps tonight
+        credit: The Tokens (м/ф «Король Лев»)
+      - title: The lonely shepherd
+        credit: Убить Билла (Джеймс Ласт и Георге Замфир)
+      - title: This Fffire
+        credit: 'Franz Ferdinand (Cyberpunk: Edgerunners)'
+      - title: Twisted nerve
+        credit: Убить Билла (Свист / Бернард Херрманн)
+      - title: Una mattina
+        credit: 1+1 / Неприкасаемые (Людовико Эйнауди)
+      - title: Unravel
+        credit: Токийский гуль (Tokyo Ghoul)
+      - title: Unwelcome school
+        credit: Blue Archive
+      - title: We are number one
+        credit: Лентяево (LazyTown)
+      - title: What if
+        credit: 'Evangelion: 3.0+1.0 Thrice Upon a Time'
+      - title: Where is my mind
+        credit: Бойцовский клуб (Pixies)
+      - title: Woo-hoo
+        credit: Убить Билла (The 5.6.7.8's)
+      - title: Yakko's world
+        credit: из м/с «Анимашки» (Песня Якко про страны мира)
+      - title: Yokoku
+        credit: Neon Genesis Evangelion (Анонс следующей серии)
+      - title: You never can tell
+        credit: Chuck Berry (х/ф «Криминальное чтиво»)
+      - title: You'll be okay
+        credit: Адский босс (Helluva Boss)
+      - title: You're the best around
+        credit: The Karate Kid
+      - title: You've got a friend in me
+        credit: История игрушек (Toy Story)
+      - title: Бригада
+        credit: Сериал «Бригада» (главная тема)
+      - title: Бумер
+        credit: х/ф «Бумер» (мобильник)
+      - title: В краю магнолий
+        credit: х/ф «Груз 200» (Ариэль)
+      - title: В синем море,в белой пене
+        credit: м/ф «В синем море, в белой пене...»
+      - title: Ваше благородие, госпожа Удача
+        credit: Павел Луспекаев (х/ф «Белое солнце пустыни»)
+      - title: Все хорошо, Прекрасная Маркиза
+        credit: Леонид Утёсов
+      - title: Двенадцать стульев
+        credit: х/ф «12 стульев»
+      - title: Деревня дураков
+        credit: Каламбур (Деревня дураков)
+      - title: Кин-дза-дза
+        credit: Гия Канчели (х/ф «Кин-дза-дза!»)
+      - title: Колыбельная медведицы
+        credit: м/ф «Умка»
+      - title: Кто первый богатырь на Руси
+        credit: м/ф «Алёша Попович и Тугарин Змей»
+      - title: Мой ласковый и нежный зверь
+        credit: Евгений Дога (Культовый свадебный вальс)
+      - title: Надежда
+        credit: Анна Герман
+      - title: Ночной дозор
+        credit: х/ф «Ночной дозор» (Уматурман)
+      - title: Ну погоди
+        credit: м/ф «Ну, погоди!»
+      - title: Облака - белогривые лошадки
+        credit: м/ф «Трям! Здравствуйте!»
+      - title: Падал прошлогодний снег (финальная тема)
+        credit: Григорий Гладков (м/ф «Падал прошлогодний снег»)
+      - title: Первым делом - самолеты
+        credit: х/ф «Небесный тихоход»
+      - title: Постой, паровоз, не стучите колеса
+        credit: Юрий Никулин (х / ф «Операция Ы»)
+      - title: Поход
+        credit: х/ф «Сибириада» (Эдуард Артемьев)
+      - title: Прекрасное далёко
+        credit: х/ф «Гостья из будущего»
+      - title: Проснись и пой
+        credit: д/ф «Джентльмены удачи» (Лариса Мондрус)
+      - title: Разговор со счастьем
+        credit: х/ф «Иван Васильевич меняет профессию»
+      - title: С чего начинается родина
+        credit: Марк Бернес (х/ф «Щит и меч»)
+      - title: Тёмная ночь
+        credit: х/ф «Два бойца» (Марк Бернес)
+      - title: Тихий огонёк
+        credit: Сериал «Дальнобойщики» (Високосный Год)
+      - title: Три белых коня
+        credit: х/ф «Чародеи»
+      - title: У природы нет плохой погоды
+        credit: х/ф «Служебный роман» (Алиса Фрейндлих)
+      - title: Уно - Моменто
+        credit: х/ф «Формула любви»
+      - title: Черное-белое
+        credit: Светлана Крючкова (х/ф «Большая перемена»)
+      - title: Я спросил у ясеня
+        credit: х/ф «Ирония судьбы, или С лёгким паром!»
+  02_Classic_Rock_Metal:
+    title: Классический рок и метал
+    icon: 🎸
+    tracks:
+      groups:
+      - credit: AC/DC
+        tracks:
+        - title: Back in black
+        - title: Thunderstruck
+      - credit: Bon Jovi
+        tracks:
+        - title: It's my life
+        - title: Livin' on a prayer
+      - credit: Creedence Clearwater Revival
+        tracks:
+        - title: Fortunate son
+        - title: Run through the jungle
+      - credit: Curta'n Wall
+        tracks:
+        - title: Fear of God
+        - title: Siege tower
+      - credit: Duran Duran
+        tracks:
+        - title: Save a prayer
+        - title: She's too much
+      - credit: Joy Division
+        tracks:
+        - title: Love will tear us apart
+        - title: The eternal
+      - credit: Lacuna Coil
+        tracks:
+        - title: Swamped
+        - title: Trip the darkness
+      - credit: Linkin Park
+        tracks:
+        - title: Faint
+        - title: In the end
+        - title: Numb
+        - title: What i've done
+      - credit: Men at Work
+        tracks:
+        - title: Down under
+        - title: 'Down under #2'
+        - title: Who can it be now
+      - credit: Metallica
+        tracks:
+        - title: Enter Sandman
+        - title: For whom the bell tolls
+        - title: Master of puppets
+      - credit: Muse
+        tracks:
+        - title: Apocalypse please
+        - title: Blackout
+        - title: Bliss
+        - title: Cave
+        - title: New born
+        - title: Space dementia
+        - title: Supermassive black hole
+        - title: Time is running out
+        - title: Uprising
+      - credit: My Chemical Romance
+        tracks:
+        - title: Teenagers
+        - title: Welcome to the Black Parade
+      - credit: Nena
+        tracks:
+        - title: 99 Luftballons
+        - title: '99 luftballons #2'
+        - title: Nur getraeumt
+      - credit: Nirvana
+        tracks:
+        - title: Come as you are
+        - title: Smells like teen spirit
+      - credit: Radiohead
+        tracks:
+        - title: Airbag
+        - title: Electioneering
+        - title: Exit music
+        - title: Karma police
+        - title: Kid a
+        - title: Let down
+        - title: 'Let down #2'
+        - title: Lucky
+        - title: Man of war
+        - title: My iron lung
+        - title: 'My iron lung #2'
+        - title: No surprises
+        - title: 'No Surprises #2'
+        - title: Paranoid android
+        - title: Weird fishes (arpeggi)
+      - credit: Rammstein
+        tracks:
+        - title: Engel
+        - title: Sonne
+      - credit: Sabaton
+        tracks:
+        - title: Night witches
+        - title: Primo Victoria
+        - title: Rorkes drift
+        - title: White death
+      - credit: Scorpions
+        tracks:
+        - title: Humanity
+        - title: 'Humanity #2'
+        - title: Still loving you
+      - credit: The Animals
+        tracks:
+        - title: The house of the rising sun
+        - title: 'The house of the rising Sun #2'
+      - credit: The Birthday
+        tracks:
+        - title: Alright
+        - title: 'Alright #2'
+        - title: 涙がこぼれそう
+      - credit: The Blake Robinson Synthetic Orchestra
+        tracks:
+        - title: GT400
+        - title: Immaculata
+      - credit: The Police
+        tracks:
+        - title: Every breath you take
+        - title: 'Every breath you take #2'
+        - title: Message in a bottle
+      - credit: The Prodigy
+        tracks:
+        - title: Omen
+        - title: Voodo people
+      - credit: The White Stripes
+        tracks:
+        - title: Fell in love with a girl
+        - title: Seven nation army
+      - credit: Three Days Grace
+        tracks:
+        - title: Animal i have become
+        - title: I hate everything about you
+      - credit: Эдипов Комплекс
+        tracks:
+        - title: Hight clouds
+        - title: Space shuttle
+      singles:
+      - title: Another brick in the wall
+        credit: Pink Floyd
+      - title: Bad to the bone
+        credit: George Thorogood
+      - title: Black hole sun
+        credit: Soundgarden
+      - title: Bodies
+        credit: Drowning Pool
+      - title: Bohemian rhapsody
+        credit: Queen
+      - title: Bring me to life
+        credit: Evanescence
+      - title: Can't stop
+        credit: Red Hot Chili Peppers
+      - title: Carry on my wayward son
+        credit: Kansas
+      - title: Chainmail
+        credit: Luderin
+      - title: Darekaga
+        credit: (Это трек от Ken Ashcorp — "Darekaga")
+      - title: Daylight dancer
+        credit: Royal Blood
+      - title: Do the evolution
+        credit: Pearl Jam
+      - title: Dream on
+        credit: Aerosmith
+      - title: Englishman in New York
+        credit: Sting
+      - title: Enjoy the silence
+        credit: Depeche Mode
+      - title: Everybody wants to rule the world
+        credit: Tears for Fears
+      - title: Free bird
+        credit: Lynyrd Skynyrd
+      - title: Gay bar
+        credit: Electric Six
+      - title: Here comes the Sun
+        credit: The Beatles
+      - title: Hotel California
+        credit: Eagles
+      - title: Kaminari today
+        credit: ''
+      - title: La bamba
+        credit: Los Lobos
+      - title: Lemon tree
+        credit: Fools Garden
+      - title: Ljubi se istok i zapad
+        credit: (Сербская народная)
+      - title: Monster
+        credit: Skillet
+      - title: One last breath
+        credit: Creed
+      - title: Paint It black
+        credit: The Rolling Stones
+      - title: Paralyzer
+        credit: Finger Eleven
+      - title: Paranoid
+        credit: Black Sabbath
+      - title: Roundabout
+        credit: 'Yes'
+      - title: Say it
+        credit: Blue October
+      - title: Shut your mouth
+        credit: Pain
+      - title: Smoke on the water
+        credit: Deep Purple
+      - title: Starman
+        credit: David Bowie
+      - title: Sultans of swing
+        credit: Dire Straits
+      - title: Surfin bird
+        credit: The Trashmen
+      - title: Tear you apart
+        credit: She Wants Revenge
+      - title: Ten o'clock postman
+        credit: Secret Service
+      - title: The chain
+        credit: Fleetwood Mac
+      - title: The man who solds the world
+        credit: David Bowie / Nirvana
+      - title: The only
+        credit: Static-X
+      - title: Titanic
+        credit: Falco
+      - title: Warcry of Salieri
+        credit: Warmen
+      - title: Why cant we be friends
+        credit: War
+      - title: You could be mine
+        credit: Guns N' Roses
+      - title: You're gonna go far kid
+        credit: The Offspring
+      - title: Zombie
+        credit: The Cranberries
+  03_Classical_New_Year:
+    title: Классика и Новый год
+    icon: 🎻
+    tracks:
+      groups:
+      - credit: Вольфганг Амадей Моцарт («Реквием» — Лакримоза)
+        tracks:
+        - title: Lacrimosa
+        - title: Реквием - Lacrimosa
+      - credit: Иоганн Себастьян Бах (Хорал «Иисус моя радость остаётся»)
+        tracks:
+        - title: Jesus bleibet meine Freude
+        - title: 'Jesus Bleibet Meine Freude #2'
+      - credit: Пётр Чайковский (Балет «Щелкунчик»)
+        tracks:
+        - title: Танец сахарной феи
+        - title: Щелкунчик балет
+      - credit: Поль Мориа (Оркестр Поля Мориа — L'Amour Est Bleu)
+        tracks:
+        - title: Love is blue
+        - title: 'Love is blue #2'
+      - credit: Рождественский гимн
+        tracks:
+        - title: God rest ye merry gentlemen
+        - title: 'God rest ye merry gentlemen #2'
+      - credit: Феликс Мендельсон (Свадебный марш)
+        tracks:
+        - title: Wedding march
+        - title: 'Wedding march #2'
+      singles:
+      - title: 1812 overture
+        credit: Пётр Чайковский («1812 год», Торжественная увертюра)
+      - title: Air
+        credit: Иоганн Себастьян Бах («Воздух» / Оркестровая сюита №3)
+      - title: All i want for christmas
+        credit: Mariah Carey (Новогодний хит)
+      - title: Besame mucho
+        credit: Консуэло Веласкес (Мексиканское болеро)
+      - title: Bolero
+        credit: Морис Равель («Болеро»)
+      - title: Canon
+        credit: Иоганн Пахельбель («Канон в ре мажор»)
+      - title: Caprice 24
+        credit: Никколо Паганини (Каприс №24)
+      - title: Carmen Suite No. 1, Les Toréadors
+        credit: Жорж Бизе (Балет «Кармен»)
+      - title: Cello Suite No. 1 in G Major, BWV 1007
+        credit: Иоганн Себастьян Бах (Сюита для виолончели №1)
+      - title: Clair de Lune
+        credit: Клод Дебюсси («Лунный свет»)
+      - title: Debussy Deux №1
+        credit: Клод Дебюсси («Два арабеска» / Arabesque No. 1)
+      - title: Dies iræ 2b
+        credit: День гнева (Средневековый католический гимн)
+      - title: Dis moi Lune
+        credit: Мельница / Лолита (Кавер на песню группы Mecano — Hijo de la Luna)
+      - title: Eine kleine nachtmusik K. 525 1. Allegro
+        credit: Вольфганг Амадей Моцарт («Маленькая ночная серенада»)
+      - title: Gloria in D major, RV 589
+        credit: Антонио Вивальди (Глория)
+      - title: Grave march
+        credit: Похоронный марш (Традиционная траурная музыка)
+      - title: Hungarian dance
+        credit: Иоганнес Брамс («Венгерский танец №5»)
+      - title: Jew on Christmas
+        credit: South Park (Песня Кайла «The Lonely Jew on Christmas»)
+      - title: Jingle bells
+        credit: Джеймс Пьерпонт
+      - title: La petite fille de la mer
+        credit: Vangelis (Из альбома L'Apocalypse des animaux)
+      - title: La stravaganza, Op.4
+        credit: Антонио Вивальди («La stravaganza»)
+      - title: Last christmas
+        credit: Wham! (Джордж Майкл)
+      - title: Last day before schol
+        credit: (Саундтрек из игры / Аниме)
+      - title: Let it snow
+        credit: Фрэнк Синатра / Дин Мартин (Новогодний хит)
+      - title: Lohengrin, prelude to act 3
+        credit: Рихард Вагнер (Опера «Лоэнгрин» / Вступление к 3 акту)
+      - title: Mahler symphony No3
+        credit: Густав Малер (Симфония №3)
+      - title: Minuet
+        credit: Луиджи Боккерини (Знаменитый «Менуэт»)
+      - title: Moments musicaux d 780 no 3 in f minor
+        credit: Франц Шуберт (Музыкальные моменты)
+      - title: Moonlight sonata
+        credit: Людвиг ван Бетховен («Лунная соната»)
+      - title: Moving pictures
+        credit: Rush
+      - title: Nocturne in E Flat Opus 9 No2
+        credit: Фредерик Шопен (Ноктюрн ми-бемоль мажор)
+      - title: Nocturne in F sharp major Op. 15 No2
+        credit: Фредерик Шопен (Ноктюрн фа-диез мажор)
+      - title: Nocturne No9 Op.32 No1 in B major
+        credit: Фредерик Шопен (Ноктюрн си мажор)
+      - title: Nocturnes, Op.9 No1 in B-flat Minor
+        credit: Фредерик Шопен (Ноктюрн си-бемоль минор)
+      - title: Non più andrai,farfallone amoroso
+        credit: Вольфганг Амадей Моцарт (Ария Фигаро)
+      - title: Ode to Joy
+        credit: Людвиг ван Бетховен («Ода к радости» / Симфония №9)
+      - title: 'Piano Concerto #1 in B-flat Minor'
+        credit: Пётр Чайковский (Концерт для фортепиано №1)
+      - title: Radetzky marsch
+        credit: Иоганн Штраус (Марш Радецкого)
+      - title: Rain
+        credit: Иоганн Себастьян Бах («Дождь»)
+      - title: Sonata facile
+        credit: Вольфганг Амадей Моцарт (Соната №16)
+      - title: Sonata No8 in C Minor, Op. 13 Pathetique
+        credit: Людвиг ван Бетховен (Патетическая соната)
+      - title: Spring Waltz
+        credit: Фредерик Шопен («Весенний вальс» / Ошибочно приписываемый)
+      - title: Swan lake finalle
+        credit: Пётр Чайковский (Балет «Лебединое озеро» — Финал)
+      - title: Swan lake valse
+        credit: Пётр Чайковский (Балет «Лебединое озеро» — Вальс)
+      - title: Symphony No.9 From new world
+        credit: Антонин Дворжак (Симфония №9 «Из Нового Света»)
+      - title: The four seasons violin concerto in e major, op 8 no 1, rv 269 spring , i allegro – antonio vivaldi
+        credit: Антонио Вивальди («Весна»)
+      - title: The four seasons, summer
+        credit: Антонио Вивальди («Лето»)
+      - title: The Second Waltz
+        credit: Дмитрий Шостакович (Вальс №2)
+      - title: Verdi, rigoletto act 3 - la donna è mobile
+        credit: Джузеппе Верди (Ария Герцога)
+      - title: Violin Concerto No. 1 in D major
+        credit: Никколо Паганини (Концерт для скрипки №1)
+      - title: Violin Concerto No. 2 in B minor
+        credit: Никколо Паганини (Концерт для скрипки №2)
+      - title: Voices Of spring
+        credit: Иоганн Штраус («Весенние голоса»)
+      - title: Waltz
+        credit: Евгений Дога (Вальс из х / ф «Мой ласковый и нежный зверь»)
+      - title: Waltz b minor
+        credit: Фредерик Шопен (Вальс си минор, Op. 69 No. 2)
+      - title: Waltz in C sharp minor 64 No2
+        credit: Фредерик Шопен (Вальс до-диез минор)
+      - title: Waltz No2 in B Minor
+        credit: Фредерик Шопен (Вальс си минор)
+      - title: Полёт шмеля
+        credit: Николай Римский-Корсаков (Опера «Сказка о царе Салтане»)
+      - title: Танец рыцарей
+        credit: Сергей Прокофьев (Балет «Ромео и Джульетта»)
+      - title: Трепак
+        credit: Пётр Чайковский (Балет «Щелкунчик» — Русский танец)
+  04_Dreams_Memes_Trash:
+    title: Мечты, мемы, трэш
+    icon: 💾
+    tracks:
+      groups:
+      - credit: Hatsune Miku
+        tracks:
+        - title: Dummy romance
+        - title: Monitoring
+        - title: 'Monitoring #2'
+        - title: PoPiPo
+        - title: Triple baka
+        - title: 'Triple baka #2'
+      - credit: Kasane Teto
+        tracks:
+        - title: Brain rot
+        - title: Doomer
+        - title: 'Doomer #2'
+        - title: Execution clap
+        - title: 'Execution clap #2'
+        - title: Ochame kinou
+        - title: Short and Sweet
+        - title: Yarara
+      - credit: Kevin MacLeod
+        tracks:
+        - title: Cool vibes
+        - title: 'Cool vibes #2'
+        - title: Local forecast
+        - title: Meatball parade
+      - credit: The Blake Robinson Synthetic Orchestra
+        tracks:
+        - title: An unhealthy obsession
+        - title: Morning broadway
+      - credit: The Living Tombstone
+        tracks:
+        - title: 1000 Doors
+        - title: Basics in behavior
+        - title: Die in a fire
+        - title: Discord
+        - title: Drunk
+        - title: My ordinary life
+        - title: No Mercy
+      - credit: перс Koranon'a (лоровая херня)
+        tracks:
+        - title: Мечты Blesstar
+        - title: Мечты Куллер
+        - title: Мечты Моримото
+        - title: Мечты Саспенс
+        - title: Мечты Сладкоежки
+        - title: Мечты Спектра-71
+        - title: Мечты Степчина
+        - title: Мечты Такомур
+        - title: Мечты Хиппель
+      singles:
+      - title: 100 Years
+        credit: OR3O
+      - title: A Crimewave is Coming
+        credit: Cryptrik
+      - title: Aishu no karamatsuba yashi
+        credit: muship ft. Kasane Teto
+      - title: Alberto balsalm
+        credit: Aphex Twin
+      - title: AMONG US DRIP
+        credit: Амогус / Among Us Meme
+      - title: BL studio loop
+        credit: Backrooms Meme
+      - title: Bubble
+        credit: Yorushika
+      - title: Chaosexe
+        credit: Zenless Zone Zero
+      - title: Chicken dance
+        credit: Танец маленьких утят
+      - title: Chipi chipi chapa chapa
+        credit: Boy interaction
+      - title: Close eyes
+        credit: DVRST
+      - title: Discord call
+        credit: Звук входящего звонка Discord
+      - title: Do you like air conditioning
+        credit: The​Phirst
+      - title: El beeper funk
+        credit: Dj Paulinho Mondi
+      - title: Entry of the gladiators
+        credit: Цирковой марш (Юлиус Фучик)
+      - title: Girl hell 1999
+        credit: Femtanyl
+      - title: Hatachi no Koi
+        credit: Taiyou Someya
+      - title: Hello
+        credit: OMFG
+      - title: I kiss your lips
+        credit: Charly Lownoise
+      - title: It's not like i like you
+        credit: Static-P
+      - title: Kerosene
+        credit: Crystal Castles
+      - title: Kocchi no kento
+        credit: Hai Yorokonde (я знаю что проебался, ладно? Позвольте проебаться, я ебал писать всё это)
+      - title: Lagtrain
+        credit: inabakumori (feat. Kaai Yuki)
+      - title: Larping the rooms
+        credit: The Larping Tombstone
+      - title: Life letters
+        credit: Never Get Used To People
+      - title: Looping the rooms
+        credit: Rusino
+      - title: Me and the Devil
+        credit: Soap&Skin
+      - title: No monkey
+        credit: Wally Warning
+      - title: Nokia
+        credit: Звук звонка Nokia
+      - title: Nyan cat
+        credit: Нянкэт
+      - title: Scamper
+        credit: FNF
+      - title: Schnappi
+        credit: Schnappi, Das Kleine Krokodil
+      - title: Scooby snacks
+        credit: p3b3
+      - title: Skype call
+        credit: Звук звонка Skype
+      - title: Snowfall
+        credit: Reidenshi
+      - title: Stronger than you
+        credit: Estelle (Steven Universe)
+      - title: The fine print
+        credit: The Stupendium
+      - title: The human shields
+        credit: The Stringini Bros
+      - title: The perfect girl
+        credit: Mareux
+      - title: This land
+        credit: JibJab
+      - title: Yamaguchi
+        credit: Yoshiko Yamaguchi
+      - title: Гимн НаноТрейзен
+        credit: SS14 NT
+      - title: Гимн Синди
+        credit: SS14 Синдикат
+      - title: РАФФАЕЛО
+        credit: Реклама Раффаело
+      - title: Сок 'Я'
+        credit: Реклама Сока 'Я'
+      - title: Судно
+        credit: Молчат Дома
+  05_Folk_Anthems_Reggae_Tango:
+    title: Фолк, гимны, регги, танго
+    icon: 🌍
+    tracks:
+      groups:
+      - credit: Bob Marley (Рэгги)
+        tracks:
+        - title: Could you be loved
+        - title: Three little birds
+      - credit: Rednex
+        tracks:
+        - title: Cotton Eye Joe
+        - title: 'Cotton Eye Joe #2'
+      - credit: Гимн Российской Империи
+        tracks:
+        - title: Боже Царя храни
+        - title: 'Боже Царя храни #2'
+      - credit: Гимн США
+        tracks:
+        - title: The star spangled banner
+        - title: 'The star spangled banner #2'
+      - credit: Еврейская народная (Клезмер)
+        tracks:
+        - title: Hava Nagila
+        - title: Hava shalom
+        - title: Hevenu shalom
+      - credit: Китайская патриотическая песня (Ода Мао Цзэдуну)
+        tracks:
+        - title: Red sun in the sky
+        - title: 'Red sun in the sky #2'
+      - credit: Традиционное аргентинское танго
+        tracks:
+        - title: 'Tango #1'
+        - title: 'Tango #2'
+        - title: 'Tango #3'
+        - title: 'Tango #4'
+      singles:
+      - title: Angel
+        credit: Shaggy
+      - title: Baby i love your way
+        credit: Big Mountain (Рэгги)
+      - title: Bad boys
+        credit: Inner Circle (Рэгги / Тема из х / ф «Плохие парни»)
+      - title: Battoai
+        credit: Военный гимн Императорской Японии
+      - title: Because i got high
+        credit: Afroman
+      - title: Bella Ciao
+        credit: Итальянская народная (Песня партизан)
+      - title: Caravan
+        credit: Хуан Тизол и Дюк Эллингтон (Джазовый стандарт)
+      - title: Colonel Bogey
+        credit: Кеннет Элфорд (Марш Полковника Боуги)
+      - title: Der offene aufmarsch
+        credit: Ганс Эйслер (Немецкая антифашистская песня)
+      - title: Drum bun
+        credit: Молдавская народная
+      - title: England
+        credit: Гимн Великобритании (God Save the King)
+      - title: Germany
+        credit: Гимн Германии (Песнь немцев)
+      - title: Ich bin soldat
+        credit: Немецкая народная
+      - title: Its a long long way to Tipperary
+        credit: Британская военная песня (Марш Первой мировой)
+      - title: Jalousie
+        credit: Якоб Гаде (Цыганское танго «Ревность»)
+      - title: La cumparsita
+        credit: Херардо Родригес
+      - title: La Verdine
+        credit: Latcho Drom
+      - title: Lambada
+        credit: Kaoma
+      - title: Levan polkka
+        credit: Финская народная полька (Полька Евы)
+      - title: Mambo Italiano
+        credit: Розмари Клуни / Розина (Итало-американский шлягер)
+      - title: Mambo-Mambo
+        credit: Lou Bega (Мамбо)
+      - title: Mazel tov
+        credit: Еврейская народная (Поздравительная клезмер-песня)
+      - title: Mein kleiner grüner Kaktus
+        credit: Comedian Harmonists
+      - title: Niet Molotoff
+        credit: Финская военная песня (Песня Зимней войны)
+      - title: Non je ne regrette rien
+        credit: Эдит Пиаф
+      - title: O Canada
+        credit: Гимн Канады
+      - title: O, du lieber Augustin
+        credit: Австрийская народная
+      - title: Orange colored sky
+        credit: Nat King Cole
+      - title: Red red wine
+        credit: UB40 (Рэгги-поп кавер)
+      - title: Ring a ring o roses
+        credit: Детская народная песенка-игра
+      - title: Sakkijarven polkka
+        credit: Финская народная полька (Полька Сяккиярви)
+      - title: Sambra
+        credit: Традиционная латиноамериканская самба
+      - title: Scotland the brave
+        credit: Неофициальный гимн Шотландии (Волынки)
+      - title: Serbia strong
+        credit: Сербская патриотическая песня (Ремзија)
+      - title: Shuckin the corn
+        credit: Американская народная
+      - title: Sieben tage lang
+        credit: Bots
+      - title: Smooth
+        credit: Santana feat. Rob Thomas
+      - title: Soldiers march
+        credit: Роберт Шуман («Марш солдат» из Альбома для юношества)
+      - title: Spanish flea
+        credit: Herb Alpert
+      - title: Sunshine reggae
+        credit: Laid Back
+      - title: Take me home, country road
+        credit: John Denver
+      - title: Tangos caminito
+        credit: Хуан де Диос Филиберто
+      - title: The battle hymn of the republic
+        credit: Американский патриотический гимн
+      - title: The girl from Ipanema
+        credit: Аструд Жилберту
+      - title: Union Dixie
+        credit: Песня Гражданской войны в США (Северяне)
+      - title: When Johnny comes marching home
+        credit: Американская военная песня (Времён Гражданской войны)
+      - title: You don't love me (no no no)
+        credit: Dawn Penn
+      - title: You gotta move
+        credit: Mississippi Fred McDowell
+      - title: Zundoko-bushi
+        credit: Японская народная песня (The Drifters версии)
+      - title: Гимн РФ 93
+        credit: Патриотическая песня (Михаил Глинка / Гимн РФ в 1993-2000 гг.)
+      - title: Дорогой длинною
+        credit: Борис Фомин (Русский романс)
+      - title: Идёт солдат
+        credit: Советская песня (ВИА «Пламя» — Идёт солдат по городу)
+      - title: Калинка
+        credit: Иван Ларионов (Русская народная песня)
+      - title: Красная Армия всех сильней
+        credit: Красноармейская песня
+      - title: Крейсер 'Аврора'
+        credit: м/ф «Ка things» (Владимир Шаинский / Эдуард Хиль)
+      - title: Молдованка
+        credit: Анатолий Новиков (Советская вальс-песня)
+      - title: Нам нужна одна победа
+        credit: Булат Окуджава (х/ф «Белорусский вокзал»)
+      - title: Последний бой
+        credit: х/ф «Освобождение» (Михаил Ножкин)
+      - title: Синий платочек
+        credit: Клавдия Шульженко (Советская вальс-песня)
+      - title: Славься Русь
+        credit: Жанна Бичевская (Патриотическая песня)
+      - title: Славянка
+        credit: Василий Агапкин (Марш «Прощание славянки»)
+      - title: Юный октябрь
+        credit: Советская песня (Иосиф Кобзон — И вновь продолжается бой)
+  06_Jazz_Swing_Retro:
+    title: Джаз, свинг, ретро
+    icon: 🎷
+    tracks:
+      groups:
+      - credit: Caravan Palace
+        tracks:
+        - title: Boogie man
+        - title: Dramophone
+        - title: Lone digger
+        - title: Rock it for me
+      - credit: Elvis Presley
+        tracks:
+        - title: Blue christmas
+        - title: Blue suede shoes
+        - title: Can't help falling in love
+        - title: Heartbreak hotel
+        - title: Hound dog
+        - title: Jailhouse rock
+      - credit: Fats Waller
+        tracks:
+        - title: Ain't Misbehavin'
+        - title: Alligator crawl
+        - title: Vipers drag
+      - credit: Frank Sinatra
+        tracks:
+        - title: My way
+        - title: That's life
+        - title: Fly me to the moon
+        - title: 'Fly me to the Moon #2'
+      - credit: Nat King Cole
+        tracks:
+        - title: Orange colored sky
+        - title: The very thought of you
+      - credit: Parov Stelar
+        tracks:
+        - title: All night
+        - title: Booty swing
+        - title: Catgroove
+        - title: Chambermaid swing
+      - credit: Zez Confrey
+        tracks:
+        - title: Dizzy fingers
+        - title: Kitten on the keys
+      - credit: из мюзикла «Юг Тихого океана»
+        tracks:
+        - title: Some enchanted evening
+        - title: 'Some enchanted evening #2'
+      singles:
+      - title: A kiss to build a dream on
+        credit: Louis Armstrong (Джазовый стандарт / Fallout 2 OST)
+      - title: A little dream of me
+        credit: The Mamas & the Papas
+      - title: A Smile and a Ribbon
+        credit: Patience and Prudence
+      - title: All you are going to want to do is get back there
+        credit: The Caretaker (Проект Лейланда Кирби)
+      - title: Angela
+        credit: Bob James (Тема из сериала «Такси»)
+      - title: Atom bomb baby
+        credit: Fallout 4 (The Five Stars)
+      - title: Bang bang
+        credit: Nancy Sinatra (х/ф «Убить Билла»)
+      - title: Beyond the sea
+        credit: BioShock / Bobby Darin
+      - title: Big Iron
+        credit: 'Fallout: New Vegas (Marty Robbins)'
+      - title: Big spender
+        credit: Shirley Bassey (Мюзикл «Милая Чарити» / Sweet Charity)
+      - title: Black betty
+        credit: Ram Jam
+      - title: Blue Moon
+        credit: 'Fallout: New Vegas (Frank Sinatra)'
+      - title: Cheek to cheek
+        credit: Fred Astaire / Ella Fitzgerald & Louis Armstrong (Джазовый стандарт)
+      - title: Close to you
+        credit: The Carpenters
+      - title: Coin operated boy
+        credit: The Dresden Dolls
+      - title: Cry me a river
+        credit: Julie London
+      - title: Dear hearts and gentle people
+        credit: Bob Crosby / Bing Crosby (Fallout 3 OST)
+      - title: Don't let the stars get in you eyes
+        credit: 'Perry Como (Fallout: New Vegas OST)'
+      - title: Earth angel
+        credit: The Penguins (Ду-воп классика / х/ф «Назад в будущее»)
+      - title: Feeling good
+        credit: Nina Simone / Muse
+      - title: Five hundred miles
+        credit: Hedy West / Peter, Paul and Mary
+      - title: Glitz at the ritz
+        credit: Jules Gaia
+      - title: Heartaches
+        credit: Ted Weems & His Orchestra
+      - title: Heartaches by the number
+        credit: 'Fallout: New Vegas (Guy Mitchell)'
+      - title: Hello my baby
+        credit: Howard and Emerson
+      - title: Hey pachuco
+        credit: Royal Crown Revue (Свинг / х/ф «Маска»)
+      - title: Hit the road Jack
+        credit: Ray Charles
+      - title: Hurt
+        credit: Nine Inch Nails / Johnny Cash
+      - title: I don't want to set the world on fire
+        credit: Fallout 3 (The Ink Spots)
+      - title: I'm always chaising rainbow
+        credit: Perry Como / Judy Garland
+      - title: In a sentimental mood
+        credit: Duke Ellington & John Coltrane
+      - title: Into each life some rains must fall
+        credit: The Ink Spots & Ella Fitzgerald (Fallout 3 OST)
+      - title: It don't mean a thing
+        credit: Duke Ellington (Эра свинга / Джазовый стандарт)
+      - title: It had to be you
+        credit: Isham Jones
+      - title: It's just a burning memory
+        credit: The Caretaker (Проект Everywhere at the End of Time)
+      - title: Jazz around midnight
+        credit: Традиционный полуночный джаз-сборник
+      - title: Jingle jangle jingle
+        credit: 'Fallout: New Vegas (Kay Kyser)'
+      - title: Just the two of us
+        credit: Grover Washington Jr. feat. Bill Withers
+      - title: La vie en rose
+        credit: Edith Piaf / Louis Armstrong
+      - title: Life could be dream
+        credit: The Chords
+      - title: LiraInfluencia do jazz
+        credit: Carlos Lyra
+      - title: Lost in the rhythm
+        credit: Jamie Berry feat. Octavia Rose
+      - title: Love and marrige
+        credit: Frank Sinatra (Сериал «Женаты… с детьми»)
+      - title: Magic moments
+        credit: Perry Como
+      - title: Maybe
+        credit: The Ink Spots
+      - title: Mein herr
+        credit: Мюзикл «Кабаре» (Лайза Миннелли)
+      - title: Mr.Sandman
+        credit: The Chordettes
+      - title: NewYork
+        credit: Frank Sinatra (Theme from New York, New York)
+      - title: Olive Branch
+        credit: Lackadaisy
+      - title: Only you
+        credit: The Platters (Ду-воп / Романтический хит 50-х)
+      - title: Peeping Tom
+        credit: Jamie Berry feat. Rosie Harte
+      - title: Pistol packing mama
+        credit: Fallout 4 (Bing Crosby & The Andrews Sisters)
+      - title: Put on your sunday clothe
+        credit: Мюзикл «Хелло, Долли!» (х / ф «ВАЛЛ-И» OST)
+      - title: Raindrops keep falling on my head
+        credit: B.J. Thomas (х/ф «Буч Кэссиди и Сандэнс Кид»)
+      - title: Rock around the clock
+        credit: Bill Haley & His Comets
+      - title: Run rabbit run
+        credit: Flanagan and Allen (Из хорроров / Доктор Кто)
+      - title: Russian
+        credit: Традиционный цыганский или русский романс в джазовой обработке
+      - title: Sixteen tons
+        credit: Tennessee Ernie Ford
+      - title: Sixty minute man
+        credit: Fallout 4 (The Dominoes)
+      - title: Slowly jazz
+        credit: Традиционный медленный джаз / Лаунж
+      - title: Softly as in a morning sunrise
+        credit: Джазовый стандарт (Арт Шоу / Сонни Роллинз)
+      - title: Something stupid
+        credit: Frank Sinatra & Nancy Sinatra
+      - title: Southern nights
+        credit: Glen Campbell (х / ф «Стражи Галактики 2» OST)
+      - title: The end of the world
+        credit: Skeeter Davis (Fallout 4 OST)
+      - title: The wanderer
+        credit: Dion
+      - title: Two of kind
+        credit: Фрэнк Синатра и Бинг Кросби
+      - title: Unfinished business
+        credit: Традиционный блюз / Джазовый инструментал
+      - title: Wash my hands
+        credit: Традиционный спиричуэлс / Госпел-блюз
+      - title: Way back home
+        credit: Bob Crosby (Fallout 4 OST)
+      - title: What you won't do for love
+        credit: Bobby Caldwell
+      - title: Who gonna shack it night along
+        credit: Традиционный блюз-рок / Ритм-энд-блюз
+      - title: Why don't you do it right
+        credit: Peggy Lee / Lil Green (х/ф «Кто подставил кролика Роджера»)
+      - title: Will meet again
+        credit: Vera Lynn (Песня времён Второй мировой / х / ф «Доктор Стрейнджлав»)
+      - title: Wonderful world
+        credit: Louis Armstrong (What a Wonderful World)
+      - title: Young and foolish
+        credit: Джазовый стандарт (Билл Эванс / Тони Беннетт)
+  07_Pop_Music_International:
+    title: Зарубежная поп-музыка
+    icon: 🌐
+    tracks:
+      groups:
+      - credit: Aaron Smith
+        tracks:
+        - title: Dancin
+        - title: Dancin'
+      - credit: ABBA
+        tracks:
+        - title: Lay all your love on me
+        - title: The winner takes it all
+      - credit: Alizée
+        tracks:
+        - title: Jen ai marre
+        - title: Moi lolita
+      - credit: And One
+        tracks:
+        - title: Beauty clown
+        - title: Body company
+        - title: Dancing in the factory
+        - title: Driving with my darling
+        - title: Girls on girls
+        - title: Military fashion show
+      - credit: Armin van Buuren
+        tracks:
+        - title: In and out of love
+        - title: 'In and out of love #2'
+      - credit: Bastille
+        tracks:
+        - title: Pompeii
+        - title: 'Pompeii #2'
+      - credit: Blondie
+        tracks:
+        - title: Denise
+        - title: Maria
+        - title: One way or another
+      - credit: Bob Sinclar
+        tracks:
+        - title: World hold on
+        - title: 'World hold on #2'
+      - credit: Bronski Beat
+        tracks:
+        - title: Small town boys
+        - title: 'Smalltown boys #2'
+      - credit: Candy Dulfer & David A. Stewart (Легендарное соло на саксофоне)
+        tracks:
+        - title: Lily was here
+        - title: 'Lily was here #2'
+      - credit: Chris Isaak
+        tracks:
+        - title: Wicked game
+        - title: 'Wicked game #2'
+      - credit: Coldplay
+        tracks:
+        - title: Adventure of a Lifetime
+        - title: Viva la Vida
+      - credit: Daft Punk
+        tracks:
+        - title: Around the world
+        - title: Giorgio
+        - title: Something about us
+        - title: Veridis Quo
+        - title: 'Veridis Quo #2'
+      - credit: DNCE
+        tracks:
+        - title: Cake by the ocean
+        - title: Kissing strangers
+      - credit: Earth, Wind & Fire
+        tracks:
+        - title: Let's groove
+        - title: September
+      - credit: Enigma (Нью-эйдж / Энигматика / Этно-эмбиент)
+        tracks:
+        - title: Sadness
+        - title: 'Sadness #2'
+      - credit: Fish in a Birdcage
+        tracks:
+        - title: 'Rule #1'
+        - title: 'Rule #34'
+        - title: 'Rule #4'
+      - credit: General Elektriks
+        tracks:
+        - title: Little lady
+        - title: Rubber bones
+      - credit: Gloria Gaynor
+        tracks:
+        - title: I will survive
+        - title: 'I will survive #2'
+      - credit: Gorillaz
+        tracks:
+        - title: Dare
+        - title: On melancholy hill
+      - credit: Imogen Heap
+        tracks:
+        - title: Headlock
+        - title: 'Headlock #2'
+      - credit: Jim Croce
+        tracks:
+        - title: Time In a bottle
+        - title: 'Time in a bottle #2'
+      - credit: Juice Newton (х / ф «Дэдпул» OST)
+        tracks:
+        - title: Angel of the morning
+        - title: 'Angel of the morning #2'
+      - credit: Katy Perry
+        tracks:
+        - title: ET
+        - title: Firework
+        - title: HotNCold
+        - title: I kissed a girl
+        - title: Roar
+      - credit: KitschKrieg feat. Blumengarten & Shirin David
+        tracks:
+        - title: Du bist gut genug
+        - title: 'Du bist gut genug #2'
+      - credit: Lady Gaga
+        tracks:
+        - title: Applause
+        - title: Fun tonight
+        - title: Paparazzi
+      - credit: Lenka (Реклама Windows 8)
+        tracks:
+        - title: Everything at once
+        - title: 'Everything at once #2'
+      - credit: MGMT
+        tracks:
+        - title: Kids
+        - title: Little dark age
+      - credit: Michael Sembello (х/ф «Танец-вспышка» / Синема-синти)
+        tracks:
+        - title: Maniac
+        - title: 'Maniac #2'
+      - credit: Modern Talking
+        tracks:
+        - title: Brother Louie
+        - title: Cheri lady
+        - title: 'Cheri lady #2'
+        - title: You're my soul
+      - credit: Nasa Histoires
+        tracks:
+        - title: Cactus
+        - title: Trébol
+      - credit: One Direction
+        tracks:
+        - title: One thing
+        - title: 'One thing #2'
+      - credit: Pet Shop Boys
+        tracks:
+        - title: Go west
+        - title: 'Go west #2'
+        - title: West end girls
+      - credit: Radiohead
+        tracks:
+        - title: Creep
+        - title: Everything in the right place
+        - title: Fitter happier
+      - credit: Reamonn
+        tracks:
+        - title: Supergirl
+        - title: 'Supergirl #2'
+        - title: Tonight
+      - credit: Robert Miles
+        tracks:
+        - title: Children
+        - title: 'Children #2'
+      - credit: Sade
+        tracks:
+        - title: Smooth operator
+        - title: 'Smooth operator #2'
+      - credit: Scatman John
+        tracks:
+        - title: Scatman
+        - title: Scatmans world
+      - credit: Shayfer James
+        tracks:
+        - title: Blood moon love
+        - title: Weight of the world
+      - credit: Stromae
+        tracks:
+        - title: Papaoutai
+        - title: Stromae alors on danse
+        - title: Tous les memes
+      - credit: Taylor Swift
+        tracks:
+        - title: Knew you were trouble
+        - title: Shake it off
+      - credit: That Handsome Devil
+        tracks:
+        - title: Charlie's inferno
+        - title: 'Charlie''s Inferno #2'
+      - credit: The Rah Band (Синти-фанк 80-х / ТикТок хит)
+        tracks:
+        - title: Messages from the stars
+        - title: 'Messages from the stars #2'
+      - credit: The Stranglers (Нью-вейв / х/ф «Большой куш»)
+        tracks:
+        - title: Golden brown
+        - title: 'Golden brown #2'
+      - credit: Wham!
+        tracks:
+        - title: Everything she wants
+        - title: Wake me up before you go go
+      - credit: Will Wood
+        tracks:
+        - title: 2econd 2ight 2eer (that was fun, goodbye.)
+        - title: Black box warrior
+        - title: I. me. myself
+      - credit: XXXTentacion
+        tracks:
+        - title: Jocelyn flores
+        - title: Revenge
+      - credit: Инди-поп / Меланхоличный фолк
+        tracks:
+        - title: Sinking town
+        - title: 'Sinking town #2'
+      - credit: Поп-шлягер / Кавай-поп мелодия
+        tracks:
+        - title: Sweety sweety
+        - title: 'Sweety sweety #2'
+      - credit: Эдипов Комплекс
+        tracks:
+        - title: Old mother Europe
+        - title: Only sky
+      singles:
+      - title: '505'
+        credit: Arctic Monkeys
+      - title: A thousand miles
+        credit: Vanessa Carlton
+      - title: ABCDFU
+        credit: GAYLE
+      - title: Abracadabra
+        credit: Steve Miller Band
+      - title: Accidentally in love
+        credit: Counting Crows (м / ф «Шрек 2» OST)
+      - title: Across the sea
+        credit: Weezer
+      - title: Adult education
+        credit: Hall & Oates (GTA Vice City OST)
+      - title: After dark
+        credit: Mr.Kitty
+      - title: Alright
+        credit: Supergrass (Брит-поп / х/ф «Бестолковые»)
+      - title: American idiot
+        credit: Green Day
+      - title: American pie
+        credit: Don McLean / Madonna
+      - title: Animals
+        credit: Maroon 5
+      - title: Another day In paradise
+        credit: Phil Collins
+      - title: Another love
+        credit: Tom Odell
+      - title: Army dreamers
+        credit: Kate Bush
+      - title: As it was
+        credit: Harry Styles
+      - title: As the world caves in
+        credit: Matt Maltese
+      - title: Baby one more time
+        credit: Britney Spears
+      - title: Bad girls
+        credit: Donna Summer (GTA Grand Theft Auto OST)
+      - title: Bailando
+        credit: Enrique Iglesias
+      - title: Ballin
+        credit: Mustard feat. Roddy Ricch
+      - title: Bambalailo
+        credit: Gipsy Kings
+      - title: Barbie girl
+        credit: Aqua
+      - title: Beach parade
+        credit: Armando Trovajoli (Легкомысленная ретро-мелодия)
+      - title: Beautiful life
+        credit: Ace of Base
+      - title: Better off alone
+        credit: Alice Deejay
+      - title: Big and chunky
+        credit: Will.i.am (Мото-Мото из Мадагаскар 2)
+      - title: Big city life
+        credit: Mattafix
+      - title: Big in Japan
+        credit: Alphaville
+      - title: Bimbo doll
+        credit: Tila Tequila / Tami
+      - title: Bitter sweet symphony
+        credit: The Verve
+      - title: Black black heart
+        credit: David Usher
+      - title: Blue monday
+        credit: New Order
+      - title: Bomb Iran
+        credit: Vince Vance & The Valiants
+      - title: Boom-Boom-Boom
+        credit: Vengaboys
+      - title: Breakfast in America
+        credit: Supertramp
+      - title: Build a bitch
+        credit: Bella Poarch
+      - title: Buttercup
+        credit: Jack Stauber
+      - title: California dreaming
+        credit: The Mamas & the Papas
+      - title: Call me
+        credit: Blondie (Нью-вейв / х/ф «Американский жиголо»)
+      - title: Call me maybe
+        credit: Carly Rae Jepsen
+      - title: Camel by camel
+        credit: Sandy Marton
+      - title: Can't hold us
+        credit: Macklemore & Ryan Lewis
+      - title: Caramell dansen
+        credit: Caramell (Аниме-мем)
+      - title: Careless whisper
+        credit: George Michael
+      - title: Carolina Moon
+        credit: ''
+      - title: Cats on Mars
+        credit: The Seatbelts (Cowboy Bebop)
+      - title: Celebrate the love
+        credit: Zhanna
+      - title: Cigarettes out the Window
+        credit: TV Girl
+      - title: Circle in the Sand
+        credit: Belinda Carlisle
+      - title: Closer
+        credit: Nine Inch Nails
+      - title: Club bizarre
+        credit: U96
+      - title: Coca Jambo
+        credit: Mr. President
+      - title: Come a little bit closer
+        credit: Jay & The Americans (х / ф «Стражи Галактики 2» OST)
+      - title: Come and get your love
+        credit: Redbone (х / ф «Стражи Галактики» OST)
+      - title: Cooler than me
+        credit: Mike Posner
+      - title: Crimewave
+        credit: Crystal Castles vs. HEALTH
+      - title: Criminal
+        credit: Fiona Apple
+      - title: Crucified
+        credit: Army of Lovers
+      - title: Cupid
+        credit: FIFTY FIFTY
+      - title: D.I.S.C.O
+        credit: Ottawan
+      - title: Dancing in the Moon light
+        credit: King Harvest / Toploader
+      - title: Das ist alles von der Kunstfreiheit gedeckt
+        credit: Danger Dan
+      - title: Destination Calabria
+        credit: Alex Gaudino feat. Crystal Waters
+      - title: Die for you
+        credit: The Weeknd
+      - title: Do ya think i'm sexy
+        credit: Rod Stewart
+      - title: Don't cry tonight
+        credit: Savage
+      - title: Don't stop me now
+        credit: Queen
+      - title: Don't wanna fall in love
+        credit: Jane Child
+      - title: Don't worry be happy
+        credit: Bobby McFerrin
+      - title: Dumb dumb
+        credit: Red Velvet
+      - title: Egoist
+        credit: Falco
+      - title: Eleanor Rigby
+        credit: The Beatles
+      - title: Electric avenue
+        credit: Eddy Grant
+      - title: Empty
+        credit: BoyWithUke
+      - title: Escape (The Pina Colada song)
+        credit: Rupert Holmes (Яхт-рок / х/ф «Стражи Галактики»)
+      - title: Estrelar
+        credit: Marcos Valle (Бразильский фанк / Буги 80-х)
+      - title: Every time we touch
+        credit: Cascada
+      - title: Eyes without a face
+        credit: Billy Idol
+      - title: Fading
+        credit: JEdipov Kompleks
+      - title: Fairytale
+        credit: Александр Рыбак (Победитель Евровидения 2009)
+      - title: Fergie glamorous
+        credit: Fergie feat. Ludacris
+      - title: Finale coutdown
+        credit: Europe
+      - title: Fliday chinatown
+        credit: Yasuha
+      - title: Forget me nots
+        credit: Patrice Rushen
+      - title: Free from desire
+        credit: Gala
+      - title: From the start
+        credit: Laufey
+      - title: Funkytown
+        credit: Lipps Inc.
+      - title: Gangstas Paradise
+        credit: Coolio (Легендарный хип-хоп / х/ф «Опасные умы»)
+      - title: Gas gas gas
+        credit: Manuel (Аниме «Initial D»)
+      - title: Get around town
+        credit: Revolting Cocks
+      - title: Get low
+        credit: Lil Jon & The East Side Boyz (Кранк / NFS Underground OST)
+      - title: Get lucky
+        credit: Daft Punk feat. Pharrell Williams
+      - title: Gimme
+        credit: ABBA (Gimme! Gimme! Gimme!)
+      - title: Glamorous
+        credit: Fergie
+      - title: Gold
+        credit: Spandau Ballet
+      - title: Guten tag liebes glück
+        credit: Max Raabe
+      - title: Gypsy woman
+        credit: Crystal Waters
+      - title: Hafanana
+        credit: Afric Simone
+      - title: Happiest year
+        credit: Jaymes Young
+      - title: Hay loft
+        credit: Mother Mother
+      - title: Heaven knows i'm miserable now
+        credit: The Smiths
+      - title: Hooked on a feeling
+        credit: Blue Swede (х / ф «Стражи Галактики» OST)
+      - title: Hot stuff
+        credit: Donna Summer
+      - title: Hurt
+        credit: Nine Inch Nails / Johnny Cash
+      - title: I belong to you
+        credit: Muse
+      - title: I can kill you so easily
+        credit: Ashbury Heights
+      - title: I can't stop the loneliness
+        credit: Anri
+      - title: I just died in your arms
+        credit: Cutting Crew (GTA Vice City OST)
+      - title: I like the way kiss me
+        credit: Artemas (Дарк-синти / ТикТок хит)
+      - title: I love it
+        credit: Icona Pop feat. Charli XCX
+      - title: I love you so
+        credit: The Walters
+      - title: I need some sleep
+        credit: Eels (м / ф «Шрек 2» OST)
+      - title: I thought i saw your face today
+        credit: She & Him
+      - title: I want it that way
+        credit: Backstreet Boys
+      - title: I want to know what love is
+        credit: Foreigner
+      - title: I'm a believer
+        credit: The Monkeys / Smash Mouth (м / ф «Шрек» OST)
+      - title: I'm just a kid
+        credit: Simple Plan
+      - title: I'm too sexy
+        credit: Right Said Fred
+      - title: In da club
+        credit: 50 Cent
+      - title: In the navy
+        credit: Village People
+      - title: In the summertime
+        credit: Mungo Jerry
+      - title: Industry baby
+        credit: Lil Nas X feat. Jack Harlow
+      - title: Instant crush
+        credit: Daft Punk feat. Julian Casablancas
+      - title: INVISIBLE
+        credit: Duran Duran
+      - title: It doesn't have to be this way
+        credit: The Blow Monkeys
+      - title: It was a good day
+        credit: Ice Cube
+      - title: Jenny
+        credit: Studio Killers
+      - title: Jodellavitanonhocapitouncazzo
+        credit: Caparezza
+      - title: Jump
+        credit: Van Halen
+      - title: Kylie
+        credit: Akcent
+      - title: Lady
+        credit: Modjo
+      - title: Leni (vs GoodBooks)
+        credit: The Crystal Method
+      - title: Let it happen
+        credit: Tame Impala
+      - title: Let's go
+        credit: Stuck in the Sound
+      - title: Lets go to bed
+        credit: The Cure
+      - title: Life goes on
+        credit: Oliver Tree
+      - title: Livin la vida loca
+        credit: Ricky Martin
+      - title: Lollipop
+        credit: The Chordettes
+      - title: Lose yourself
+        credit: Eminem (х / ф «8 миля» OST)
+      - title: Love is a long road
+        credit: Tom Petty (Трейлер GTA VI)
+      - title: Lovers on the sun
+        credit: David Guetta
+      - title: Macarena
+        credit: Los Del Rio (Латино-танцевальный хит 90-х)
+      - title: Magic spells
+        credit: Crystal Castles
+      - title: Major Tom
+        credit: Peter Schilling (Синти-поп / Немецкая «Новая волна»)
+      - title: Make your own kind of music
+        credit: Cass Elliot (х / ф «Free Guy» / Сериал «LOST» OST)
+      - title: Mamma Maria
+        credit: Ricchi e Poveri
+      - title: Maria Magdalena
+        credit: Sandra
+      - title: Mary on a cross
+        credit: Ghost
+      - title: Material girl
+        credit: Madonna
+      - title: Me and the birds
+        credit: Duster (Слоукор / Мем с Сизифом)
+      - title: Me gustas tu
+        credit: Manu Chao
+      - title: Meet me halfway
+        credit: Black Eyed Peas
+      - title: Midnight city
+        credit: M83
+      - title: Miss Jackson
+        credit: Panic! At The Disco
+      - title: Miss the Rage
+        credit: Trippie Redd feat. Playboi Carti
+      - title: Moonlighting
+        credit: Al Jarreau
+      - title: More then a filling
+        credit: Boston
+      - title: Moves like jagger
+        credit: Maroon 5 feat. Christina Aguilera
+      - title: Mr.Blue Sky
+        credit: Electric Light Orchestra (Симфо-рок / х/ф «Стражи Галактики 2»)
+      - title: Mr.Bombastic
+        credit: Shaggy
+      - title: Mr.Saxobeat
+        credit: Alexandra Stan
+      - title: Mr.Vain
+        credit: Culture Beat
+      - title: Murder on the dancefloor
+        credit: Sophie Ellis-Bextor
+      - title: Music sounds better with you
+        credit: Stardust
+      - title: My favorite game
+        credit: The Cardigans
+      - title: Narcotic
+        credit: Liquido
+      - title: Natural
+        credit: Imagine Dragons
+      - title: Never gonna give you up
+        credit: Рикролл / Rick Astley
+      - title: New jeans
+        credit: NewJeans
+      - title: New sensation
+        credit: INXS
+      - title: Nothing breaks like a heart
+        credit: Mark Ronson feat. Miley Cyrus
+      - title: One
+        credit: Metallica
+      - title: Only girl
+        credit: Rihanna
+      - title: Only time will tell
+        credit: Asia (Metal Gear Solid V OST)
+      - title: Ordinary life
+        credit: The Living Tombstone
+      - title: Out of touch
+        credit: Hall & Oates (фанк / GTA Vice City OST)
+      - title: Piano man
+        credit: Billy Joel
+      - title: Play that funky music
+        credit: Wild Cherry
+      - title: Playing dead
+        credit: CHVRCHES
+      - title: Pretty woman
+        credit: Roy Orbison
+      - title: Promises, promises
+        credit: Naked Eyes
+      - title: Psycho killer
+        credit: Talking Heads
+      - title: Pumped up kicks
+        credit: Foster the People
+      - title: Pure shores
+        credit: All Saints (х / ф «Пляж» OST)
+      - title: Push it to the limit
+        credit: Paul Engemann (х / ф «Лицо со шрамом» OST)
+      - title: Puzzle pieces
+        credit: Saint Motel
+      - title: Radio
+        credit: Bershy
+      - title: Relaxed scene
+        credit: Лаунж / Традиционная фоновая музыка для расслабления
+      - title: Replay
+        credit: Iyaz
+      - title: Rhythm is a dancer
+        credit: Snap!
+      - title: Ride It
+        credit: Jay Sean / Regard
+      - title: Ridin dirty
+        credit: Chamillionaire (Хип-хоп / Мем «They see me rollin'»)
+      - title: Riptide
+        credit: Vance Joy
+      - title: Run away baby
+        credit: Bruno Mars
+      - title: Running in 90s
+        credit: Max Coveri (Аниме «Initial D»)
+      - title: Running up that hill
+        credit: Kate Bush (Синти-поп / Сериал «Очень странные дела»)
+      - title: Safe and sound
+        credit: Capital Cities
+      - title: Sailor song
+        credit: Gigi Perez
+      - title: Save your kisses for me
+        credit: Brotherhood of Man
+      - title: Sayonara
+        credit: Дискотека Авария / Танцевальный поп
+      - title: Send me an angel
+        credit: Real Life / Scorpions
+      - title: Sexy eyes
+        credit: Dr. Hook / Whigfield
+      - title: Shape of my heart
+        credit: Sting
+      - title: Short dick man
+        credit: 20 Fingers feat. Gillette
+      - title: Six undeground
+        credit: Sneaker Pimps (Трип-хоп / 6 Underground)
+      - title: Skyfall
+        credit: 'Adele (х/ф «007: Координаты „Скайфолл“»)'
+      - title: So far so good
+        credit: Bryan Adams / Sheena Easton
+      - title: So klingt liebe
+        credit: 50 Hertz / Немецкий поп-трек
+      - title: Somebody that i used to know
+        credit: Gotye
+      - title: Somebody to love
+        credit: Queen / Jefferson Airplane
+      - title: Somthing got me started
+        credit: Simply Red
+      - title: Song 2
+        credit: Blur
+      - title: Space song
+        credit: Beach House
+      - title: Stan
+        credit: Eminem feat. Dido
+      - title: Stay
+        credit: The Kid LAROI & Justin Bieber
+      - title: Stayin alive
+        credit: Bee Gees (Диско-классика / х/ф «Лихорадка субботнего вечера»)
+      - title: Stereo heart
+        credit: Gym Class Heroes feat. Adam Levine
+      - title: Still DRE
+        credit: Dr. Dre feat. Snoop Dogg
+      - title: Stolen dance
+        credit: Milky Chance
+      - title: Stressed out
+        credit: Twenty One Pilots
+      - title: Stumblin' in
+        credit: Chris Norman & Suzi Quatro
+      - title: Sugar sugar
+        credit: The Archies
+      - title: Sunny
+        credit: Boney M.
+      - title: Supersonic rocket ship
+        credit: 'The Kinks (Классический рок / х/ф «Мстители: Финал»)'
+      - title: Suspicious minds
+        credit: Elvis Presley
+      - title: Sweet dreams
+        credit: Eurythmics
+      - title: Sweet harmony
+        credit: The Beloved
+      - title: Tek it
+        credit: Cafuné
+      - title: Tell It to my heart
+        credit: Taylor Dayne
+      - title: Thank you
+        credit: Dido
+      - title: The bidding
+        credit: Tally Hall
+      - title: The dream
+        credit: Ветро-синти / Трэк в стиле саундтреков 80-х
+      - title: The lost song
+        credit: The Cat Empire
+      - title: The rhythm of the night
+        credit: Corona
+      - title: The sense of me
+        credit: Mud Flow
+      - title: The sign
+        credit: Ace of Base (Европоп 90-х)
+      - title: The smell of an artist
+        credit: Cats on Fire
+      - title: They call me Sonic
+        credit: Reset
+      - title: Tick Tock
+        credit: Joji
+      - title: Time to say goodbye
+        credit: Andrea Bocelli & Sarah Brightman
+      - title: Titanium
+        credit: David Guetta feat. Sia
+      - title: Tokyo reggie
+        credit: Masayoshi Takanaka
+      - title: Tom's diner
+        credit: Suzanne Vega
+      - title: Toujours l'amour
+        credit: Lewis Hanton
+      - title: Troublemaker
+        credit: Olly Murs
+      - title: Twilight
+        credit: Electric Light Orchestra (Аниме Daicon IV)
+      - title: Ulterior motives
+        credit: Christopher Saint Booth (Потерянная песня 80-х / Everyone Knows That)
+      - title: Upside down
+        credit: Diana Ross
+      - title: Video killed the radio star
+        credit: The Buggles
+      - title: Virtual Insanity
+        credit: Jamiroquai
+      - title: Voyage voyage
+        credit: Desireless
+      - title: Wake me up
+        credit: Avicii
+      - title: Wannabe
+        credit: Spice Girls
+      - title: Washing machine heart
+        credit: Mitski
+      - title: Weeping willow
+        credit: Sébastien Schuller
+      - title: Welcome to the jungle
+        credit: Guns N' Roses
+      - title: What is love
+        credit: Haddaway
+      - title: When we stand together
+        credit: Nickelback
+      - title: Wish you were here
+        credit: Pink Floyd / Avril Lavigne
+      - title: Wolf in sheeps clothing
+        credit: Set It Off
+      - title: Wonderful life
+        credit: Black
+      - title: Wonderful tonight
+        credit: Eric Clapton
+      - title: Words
+        credit: F.R. David
+      - title: Wouldn't it be nice
+        credit: The Beach Boys (Fallout 76 OST)
+      - title: Write this down
+        credit: Soulchef
+      - title: X gona give it to ya
+        credit: DMX (Хардкор-рэп / х/ф «Дэдпул»)
+      - title: Yeah
+        credit: Usher feat. Lil Jon
+      - title: You can't touch this
+        credit: MC Hammer
+      - title: You speen me round
+        credit: Dead or Alive
+      - title: Your lucky day in hell
+        credit: Eels
+      - title: Your woman
+        credit: White Town
+  08_Pop_Music_Russian:
+    title: Русская поп-музыка
+    icon: 🇷🇺
+    tracks:
+      groups:
+      - credit: Flëur
+        tracks:
+        - title: Тёплые коты
+        - title: Формалин
+      - credit: SEREBRO
+        tracks:
+        - title: Мало тебя
+        - title: Мама Люба
+      - credit: t.A.T.u.
+        tracks:
+        - title: Мальчик-гей
+        - title: Нас не догонят
+        - title: Я сошла с ума
+      - credit: Алла Пугачёва
+        tracks:
+        - title: Арлекино
+        - title: 'Арлекино #2'
+      - credit: ДДТ (Юрий Шевчук)
+        tracks:
+        - title: Дождь
+        - title: Просвистела
+      - credit: Звери
+        tracks:
+        - title: Всё, что тебя касается
+        - title: До скорой встречи
+      - credit: Земфира
+        tracks:
+        - title: Ариведерчи
+        - title: Ромашки
+        - title: СПИД
+        - title: Хочешь
+      - credit: Кассиопея
+        tracks:
+        - title: Железный дровосек
+        - title: Орки
+      - credit: Маша и Медведи
+        tracks:
+        - title: Альпинист
+        - title: Любочка
+        - title: 'Любочка #2'
+      - credit: Мираж
+        tracks:
+        - title: Звёзды нас ждут
+        - title: Музыка нас связала
+      - credit: Сплин
+        tracks:
+        - title: Выхода нет
+        - title: Моё сердце
+        - title: Мы сидели и курили
+        - title: Небо в алмазах
+        - title: Танцуй
+      singles:
+      - title: When the Sun explodes
+        credit: Эдипов Комплекс
+      - title: Yes future
+        credit: Noize MC
+      - title: Алиса
+        credit: Секрет
+      - title: Батарейка
+        credit: Жуки
+      - title: Белая ночь
+        credit: Форум / Виктор Салтыков
+      - title: Белые розы
+        credit: Ласковый май / Юрий Шатунов
+      - title: Бродяга
+        credit: Эльбрус Джанмирзоев
+      - title: Букет
+        credit: Александр Барыкин
+      - title: Вечно молодой
+        credit: Смысловые Галлюцинации (х / ф «Брат 2» OST)
+      - title: Владимирский централ
+        credit: Михаил Круг
+      - title: Восточные сказки
+        credit: Блестящие feat. Arash
+      - title: Гимнастика
+        credit: Владимир Высоцкий (Утренняя гимнастика)
+      - title: Главное
+        credit: Мара / Город 312
+      - title: Голая
+        credit: Градусы
+      - title: Город которого нет
+        credit: Игорь Корнелюк (Сериал «Бандитский Петербург» OST)
+      - title: Девочка-видение
+        credit: Максим Леонидов
+      - title: До свидания
+        credit: Земфира (До свиданья...)
+      - title: Дорога
+        credit: АукцЫон (х / ф «Брат 2» OST)
+      - title: Ева, я любила
+        credit: Винтаж
+      - title: Железо поёт
+        credit: Советский индустриальный марш / Электронный трек
+      - title: Звёздное лето
+        credit: Алла Пугачёва (Советская эстрада)
+      - title: Как бы всё
+        credit: Ноль
+      - title: Как на войне
+        credit: Агата Кристи
+      - title: Комарово
+        credit: Игорь Скляр / Atomic Heart OST
+      - title: Косил Ясь конюшину
+        credit: Песняры (Белорусская народная песня / ВИА)
+      - title: Кто
+        credit: Ноль (Человек и кошка) / Децл
+      - title: Кто ты
+        credit: Децл
+      - title: Кустурица
+        credit: Братья Грим
+      - title: Люди встречаются
+        credit: Весёлые Ребята (Советский ВИА-шлягер)
+      - title: Мой друг
+        credit: Машина Времени / Игорь Крутой
+      - title: Моя любовь
+        credit: Владимир Кузьмин / Би-2
+      - title: Моя маленькая дрянь
+        credit: Свидетельство О Смерти
+      - title: На белом покрывале января
+        credit: Сладкий сон
+      - title: На седьмом этаже
+        credit: Лера Массква
+      - title: Наше лето
+        credit: Валентин Стрыкало
+      - title: Не волнуйтесь, тётя
+        credit: Весёлые Ребята (Советский ВИА)
+      - title: Не танцую
+        credit: Quest Pistols Show
+      - title: Опера#2
+        credit: Витас
+      - title: Отпускаю
+        credit: МакSим
+      - title: Поворот
+        credit: Машина Времени
+      - title: Поезд в огне
+        credit: Аквариум (Борис Гребенщиков)
+      - title: Позови меня с собой
+        credit: Алла Пугачёва (Татьяна Снежина)
+      - title: Полдень
+        credit: АукцЫон
+      - title: Прасковья
+        credit: Uma2rman
+      - title: Представь
+        credit: Порез на собаке
+      - title: Привет
+        credit: Секрет / Юлия Савичева
+      - title: Прованс
+        credit: Ёлка
+      - title: Прости, прощай, привет
+        credit: Ранетки / Поп-рок
+      - title: Снег
+        credit: Николай Носков / Филипп Киркоров / Машина Времени
+      - title: Солнышко
+        credit: Демо
+      - title: Тополиный пух
+        credit: Иванушки International
+      - title: Трава у дома
+        credit: Земляне
+      - title: Убили негра
+        credit: Запрещённые Барабанщики
+      - title: Улыбки cфинксов
+        credit: Ретро-электроника / Советский синти-поп
+      - title: Уматурман
+        credit: Uma2rman (Ночной дозор OST)
+      - title: Фаина
+        credit: На-На
+      - title: Фантазёр
+        credit: Ярослав Евдокимов (Эстрадный шлягер)
+      - title: Фотограф
+        credit: Электрофорез
+      - title: Хали-гали
+        credit: Леприконсы
+      - title: Чёрный кот
+        credit: Тамара Миансарова / Браво (Советский твист)
+      - title: Человек и кошка
+        credit: Ноль (Фёдор Чистяков)
+      - title: Черная речка
+        credit: Серебряная Свадьба
+      - title: Шамбала
+        credit: БИ-2
+      - title: Шарманка
+        credit: Николай Басков (Эстрада)
+      - title: Эй толстый
+        credit: Дискотека Авария
+      - title: Я солдат
+        credit: 5'nizza
+      - title: Январская вьюга
+        credit: Нина Бродская (х / ф «Иван Васильевич меняет профессию» OST)
+  09_Russian_Rock_Alternative:
+    title: Русский рок и альтернатива
+    icon: 🖤
+    tracks:
+      groups:
+      - credit: Агата Кристи
+        tracks:
+        - title: Опиум для никого
+        - title: Сказочная тайга
+        - title: Я на тебе как на войне
+      - credit: Ария
+        tracks:
+        - title: '1100'
+        - title: Потерянный рай
+      - credit: БИ-2
+        tracks:
+        - title: Варвара
+        - title: Её глаза
+        - title: Молитва
+        - title: Феллини
+      - credit: Гражданская Оборона (Егор Летов)
+        tracks:
+        - title: Всё идёт по плану
+        - title: Моя оборона
+        - title: Мы лёд
+      - credit: Кино (Виктор Цой)
+        tracks:
+        - title: Алюминиевые огурцы
+        - title: Восьмиклассница
+        - title: Группа крови
+        - title: Закрой за мной дверь
+        - title: Звезда по имени Солнце
+        - title: Когда твоя девушка больна
+        - title: Кончится лето
+        - title: Кукушка
+        - title: Последний герой
+      - credit: Машина Времени
+        tracks:
+        - title: Кого ты хотел удивить
+        - title: 'Кого ты хотел удивить #2'
+        - title: Марионетки
+      - credit: Наутилус Помпилиус
+        tracks:
+        - title: Прогулки по воде
+        - title: Скованные одной цепью
+        - title: Я хочу быть с тобой
+      - credit: Свидетельство О Смерти
+        tracks:
+        - title: Когда погаснет солнце
+        - title: Петля
+        - title: Я предпочту тебе
+      - credit: Сплин
+        tracks:
+        - title: Гни свою линию
+        - title: Дочь самурая
+        - title: Маяк
+        - title: Моё сердце
+        - title: Мороз по коже
+        - title: Мы сидели И курили
+        - title: Орбит без сахара
+        - title: Шахматы
+      singles:
+      - title: 2000 баксов за сигарету
+        credit: Торба-на-Круче
+      - title: Алиса в стране чудес
+        credit: Эдипов Комплекс
+      - title: Андердог
+        credit: Ляпис Трубецкой
+      - title: Беспечный ангел
+        credit: Ария (Хэви-метал кавер на Golden Earring)
+      - title: Гибралтар - лабрадор
+        credit: Вячеслав Бутусов (х / ф «Брат 2» OST)
+      - title: Два вора и монета
+        credit: Король и Шут (Хоррор-панк)
+      - title: Джокер
+        credit: Король и Шут / Сплин
+      - title: Капитал
+        credit: Ляпис Трубецкой (Ска-панк)
+      - title: ПММЛ
+        credit: Земфира (Прости меня моя любовь)
+      - title: Полковнику никто не пишет
+        credit: Би-2 (Брат 2 OST)
+      - title: Романс
+        credit: Сплин (И лампа не горит...)
+      - title: Северный ветер
+        credit: Сектор Газа / Рок-хит
+      - title: Сентябрь
+        credit: Stigmata (Металкор / Мем про «Сентябрь горит»)
+      - title: Трасса Е-95
+        credit: Алиса (Константин Кинчев)
+      - title: Устрой дестрой
+        credit: Noize MC feat. Чача
+      - title: Фантом
+        credit: Чиж & Co (Рок-кавер на советскую дворовую песню)
+  10_SS14_Game_OST:
+    title: SS14 и игровые саундтреки
+    icon: 🎮
+    tracks:
+      groups:
+      - credit: 'Deltarune: Chapter 1 (Тема магазина Руулса Каарда)'
+        tracks:
+        - title: Hip Shop
+        - title: 'Hip shop #2'
+      - credit: Disco Elysium OST
+        tracks:
+        - title: Off we go into the wild pale yonder
+        - title: Whirling in rags, 12PM
+        - title: Whirling in rags, 8PM
+      - credit: MDRG
+        tracks:
+        - title: Against all odds
+        - title: Ass Effect
+        - title: Boner jam
+        - title: Choir boy drama
+        - title: Cream N Pie
+        - title: Emotional
+        - title: Exotic hardware
+        - title: Its him again
+        - title: Juice
+        - title: Jun in a white dress
+        - title: 'Jun in a white dress #2'
+        - title: Juns song
+        - title: Just you and me
+        - title: Make It Snappy
+        - title: Night
+        - title: Oddly enough
+        - title: One wish
+        - title: 'One wish #2'
+        - title: Polluted sunshine
+        - title: Promise
+        - title: Sex
+        - title: Steel In your socks
+        - title: Working from home
+        - title: Yogurt male
+      - credit: No, I'm not a human
+        tracks:
+        - title: Just asking at day
+        - title: Just asking at night
+        - title: Self isolation at night
+      - credit: Pizza Tower OST
+        tracks:
+        - title: It's pizza time
+        - title: Pizza delux
+      - credit: Project Zomboid
+        tracks:
+        - title: Maybe we can win this
+        - title: The end
+        - title: The zombie threat
+        - title: What was lost
+      - credit: Silent Hill 2 OST (Акира Ямаока)
+        tracks:
+        - title: Claw finger
+        - title: Promise reprise
+      - credit: Sonic
+        tracks:
+        - title: Automation
+        - title: Perspiration
+      - credit: SS13
+        tracks:
+        - title: Flip-Flap
+        - title: Head revolutionary
+        - title: Phoron will make us rich
+      - credit: Team Fortress 2
+        tracks:
+        - title: Mannrobics
+        - title: Rocket jump waltz
+        - title: Soilder of dance
+        - title: Upgrade station
+      - credit: Undertale OST
+        tracks:
+        - title: Fallen
+        - title: Shop
+      - credit: Valiant Hearts
+        tracks:
+        - title: Little trinketry
+        - title: Little trinketry#2
+      - credit: Бесконечное лето OST (Everlasting Summer)
+        tracks:
+        - title: A promise from distant days
+        - title: About her
+        - title: Everylasting summer
+        - title: Farewell to the past
+        - title: Forest maiden
+        - title: Let's be friends
+        - title: Miku`s song
+      singles:
+      - title: A little heart to heart
+        credit: Team Fortress 2 (Meet the Medic OST)
+      - title: Absolute territory
+        credit: Ken Ashcorp
+      - title: Arstotzkan Anthem
+        credit: Papers, Please
+      - title: Attack of the Killer Queen
+        credit: 'Deltarune: Chapter 2'
+      - title: Baka mitai
+        credit: Yakuza 0
+      - title: Battle against a true hero
+        credit: Undertale (Тема Бессмертной Андайн)
+      - title: Battle without honor or humanity
+        credit: Убить Билла (Томоёсу Асанума)
+      - title: Beneath The Mask
+        credit: Persona 5 OST
+      - title: BFG Division
+        credit: DOOM (Мик Гордон)
+      - title: Bonetrousle
+        credit: Undertale (Тема Папируса)
+      - title: Boombox
+        credit: Lethal Company
+      - title: Coalescence
+        credit: Risk of Rain OST (Крис Христодулу)
+      - title: Coconut mail
+        credit: Mario Kart Wii (Coconut Mall)
+      - title: Color your night
+        credit: Persona 3 Reload OST
+      - title: CP Violation
+        credit: Half-Life 2
+      - title: Death by glamour
+        credit: Undertale (Тема Меттатона)
+      - title: Detroit become human(главная тема)
+        credit: 'Detroit: Become Human (Тема Кары)'
+      - title: Dream BBQ
+        credit: ENA
+      - title: Eirin's clinic that people line up for
+        credit: Touhou Project (IOSYS)
+      - title: Elevator jam
+        credit: Roblox
+      - title: Every light is blinking at once
+        credit: Portal 2 OST
+      - title: Fairy fountain
+        credit: The Legend of Zelda OST (Тема Великих Фей)
+      - title: FUNKY MODE
+        credit: ХЗ
+      - title: Goat chill
+        credit: Undertale OST (Размеренная тема Ториэль)
+      - title: Gourmet race concert
+        credit: Kirby Super Star (Гурмэ-гонка / Трэп и оркестровые ремиксы)
+      - title: Greateful love
+        credit: Аниме-трек / J-Pop
+      - title: Heartache
+        credit: Undertale (Тема Ториэль)
+      - title: Help me Erinnnnnn
+        credit: Touhou Project
+      - title: Henry stickman dance
+        credit: The Henry Stickmin Collection (Мем с отвлекающим танцем)
+      - title: Hydrocity zone
+        credit: Sonic the Hedgehog 3 (Hydrocity Zone)
+      - title: Ice cream song
+        credit: Невинная ретро-мелодия фургончика с мороженым
+      - title: In the pines
+        credit: Telltale's The Walking Dead
+      - title: It has to be this way
+        credit: 'Metal Gear Rising: Revengeance'
+      - title: Last Surpise
+        credit: Persona 5 (Тема боя / Last Surprise)
+      - title: Live to forget
+        credit: Сталкер
+      - title: Make it bun dem
+        credit: Skrillex & Damian Marley (Far Cry 3 OST)
+      - title: Metal сrusher
+        credit: Undertale (Первая встреча с Меттатоном)
+      - title: Meteor
+        credit: SS13 / SS14 OST
+      - title: Metro exodus
+        credit: 'Метро: Исход (Главная тема)'
+      - title: Mond, Mond! Ja, Ja!
+        credit: 'Wolfenstein: The New Order OST'
+      - title: Nine thou superstars
+        credit: 'Need for Speed: Most Wanted (Styles of Beyond - Nine Thou)'
+      - title: O cara mia, addio
+        credit: Portal 2 (Турельная опера)
+      - title: Pandora palace
+        credit: 'Deltarune: Chapter 2 (Тема дворца Королевы)'
+      - title: Peaceful days
+        credit: Zelda
+      - title: Pizza theme
+        credit: 'Spider-Man 2: The Game'
+      - title: Power of NEO
+        credit: Undertale (Тема Меттатона НЕО)
+      - title: Queen
+        credit: 'Deltarune: Chapter 2 (Тема Королевы)'
+      - title: Razormind
+        credit: PAYDAY 2 (Simon Viklund)
+      - title: Resident evil
+        credit: Resident Evil OST
+      - title: Right behind you
+        credit: Team Fortress 2 (Meet the Spy)
+      - title: Running out
+        credit: SS14
+      - title: Scarlet forest
+        credit: 'Deltarune: Chapter 1'
+      - title: Song that may play when you fight Sans
+        credit: Undertale (Секретный трек из саундтрека)
+      - title: Soviet march
+        credit: 'Command & Conquer: Red Alert 3'
+      - title: Space asshole
+        credit: Спейс ассхолл
+      - title: Space Station 14 OST
+        credit: Главная тема СС14
+      - title: Spider dance
+        credit: Undertale (Тема Маффет)
+      - title: The death that I deservioli
+        credit: Pizza Tower OST (Тема побега на ранг S)
+      - title: The finale flash of existence
+        credit: 'SCP: Secret Laboratory OST'
+      - title: The last of us
+        credit: The Last of Us (Густаво Сантаолалья)
+      - title: The only thing that scares me
+        credit: DOOM Eternal OST (Мик Гордон)
+      - title: The rebel path
+        credit: Cyberpunk 2077 OST
+      - title: The world revolving
+        credit: 'Deltarune: Chapter 1 (Тема Джевила)'
+      - title: Tidal present
+        credit: Sonic CD (Tidal Tempest Present)
+      - title: Tin-tin on the moon
+        credit: Тинтин на Луне
+      - title: Ugh
+        credit: Friday Night Funkin' (Неделя 7 / Танкмен)
+      - title: Victory theme
+        credit: Слава Колечии!
+      - title: Vitality
+        credit: Helltaker OST (Mittsies)
+      - title: Want you gone
+        credit: Portal 2 (Финальная песня GLaDOS)
+      - title: Welcome to Silent Hill
+        credit: Silent Hill OST
+      - title: Whirling in rags, 8AM
+        credit: Disco Elysium OST (British Sea Power)
+      - title: Xenophobia
+        credit: Stellaris (Мемная фанатская песня)
+root:
+  title: Гимны SS14
+  icon: 🚩
+  tracks:
+    groups: []
+    singles:
+    - title: Гимн Империи
+      credit: SS14 Империя Миртана
+    - title: Гимн Республики Элизиум
+      credit: SS14 Республика Элизиум
+    - title: Гимн Свободных Планет
+      credit: SS14 СНК
+    - title: Гимн СССП
+      credit: SS14 СССП
+    - title: Гимн ТСФ
+      credit: SS14 ТСФ
+    - title: Спонсированно Мисс Хаус
+      credit: Хаус Холдинг
+recommendations:
+  title: Рекомендации Саспенс
+  icon: 🎯
+  tracks:
+  - 'Duvet #2'
+  - One last kiss
+  - Everything you've ever dreamed
+  - 'Space oddity #2'
+  - A kiss to build a dream on
+  - Close to you
+  - Black black heart
+  - Egoist
+  - Gold
+  - Everything stays
+easter_eggs:
+  canada:
+    match:
+    - o canada
+    - ocanada
+    - канада
+    widget_image: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSU0m2P-0H8z08W7gY0IRPTU4REHc2m_Yl2a2UH2zgmA8Hs9z4250Y-egQx&s=10
+    caption: 🇨🇦 Слава Нью-Канаде 🇨🇦
