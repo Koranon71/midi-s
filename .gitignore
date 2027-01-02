@@ -8,3 +8,4 @@ tracks_list.txt
 scan_tracks.py
 validate.py
 build_site.py
+tracks.json
