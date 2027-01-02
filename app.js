@@ -359,11 +359,11 @@ function saveFavorites() {
 async function loadLibrary() {
   try {
     $("libraryStatus").textContent="ЧИТАЕМ КОЛЛЕКЦИЮ";
-    const response=await fetch("./tracks.json");
+    const response=await fetch("./tracks.json?v="+Date.now(),{cache:"no-store"});
     if(!response.ok) throw new Error("tracks.json: "+response.status);
     state.tracks=await response.json();
     try {
-      const overridesResponse=await fetch("./track-overrides.json");
+      const overridesResponse=await fetch("./track-overrides.json?v="+Date.now(),{cache:"no-store"});
       if(overridesResponse.ok){
         const overrides=await overridesResponse.json();
         for(const track of state.tracks){
@@ -376,7 +376,7 @@ async function loadLibrary() {
       }
     } catch(error) { console.warn("Track overrides unavailable:",error.message); }
     if(!state.tracks.length) throw new Error("Каталог пуст");
-    const coverResponse=await fetch("./covers.json");
+    const coverResponse=await fetch("./covers.json?v="+Date.now(),{cache:"no-store"});
     if(coverResponse.ok){
       const manual=await coverResponse.json();
       state.manualCovers=Object.fromEntries(Object.entries(manual||{}).filter(([id,url])=>typeof id==="string"&&typeof url==="string"&&/^https?:\/\//i.test(url)));
