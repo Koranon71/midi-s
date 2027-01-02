@@ -68,6 +68,24 @@ async function networkFirst(request, cacheName, key) {
   }
 }
 
+function staleWhileRevalidate(event, cacheName) {
+  const request = event.request;
+  const cachePromise = caches.open(cacheName);
+  const updatePromise = cachePromise.then(cache =>
+    fetch(new Request(request, { cache: "no-store" })).then(response => {
+      if (!response.ok) return response;
+      return cache.put(request, response.clone()).then(() => response);
+    })
+  );
+
+  // Keep the background refresh alive after returning a cached response.
+  event.waitUntil(updatePromise.then(() => undefined).catch(() => undefined));
+  event.respondWith(cachePromise.then(async cache => {
+    const saved = await cache.match(request, { ignoreSearch: true });
+    return saved || updatePromise;
+  }));
+}
+
 async function cacheFirst(request, cacheName, limit) {
   const cache = await caches.open(cacheName);
   const saved = await cache.match(request, { ignoreSearch: cacheName === SHELL });
@@ -136,6 +154,6 @@ self.addEventListener("fetch", event => {
 
   if (ownOrigin && /\.(?:js|css|svg)$/i.test(path)) {
     // The shell cache is versioned with this worker and available offline.
-    event.respondWith(cacheFirst(request, SHELL, 24));
+    staleWhileRevalidate(event, SHELL);
   }
 });
