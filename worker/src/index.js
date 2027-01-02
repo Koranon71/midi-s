@@ -15,7 +15,7 @@ function setCookie(name, value, options = {}) {
 }
 function corsHeaders(request, env) {
   const origin = request.headers.get("Origin");
-  const headers = { "Vary": "Origin", "Access-Control-Allow-Methods": "GET,POST,OPTIONS", "Access-Control-Allow-Headers": "Content-Type" };
+  const headers = { "Vary": "Origin", "Access-Control-Allow-Methods": "GET,POST,OPTIONS", "Access-Control-Allow-Headers": "Content-Type, Authorization" };
   if (origin === env.ADMIN_ORIGIN) {
     headers["Access-Control-Allow-Origin"] = origin;
     headers["Access-Control-Allow-Credentials"] = "true";
@@ -38,7 +38,8 @@ async function github(path, token, options = {}) {
   return fetch("https://api.github.com" + path, { ...options, headers: { "Accept": "application/vnd.github+json", "Authorization": "Bearer " + token, "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "Universum-Control-Room", ...(options.headers || {}) } });
 }
 async function currentUser(request, env) {
-  const sid = cookie(request, "universum_session");
+  const authorization = request.headers.get("Authorization") || "";
+  const sid = authorization.startsWith("Bearer ") ? authorization.slice(7) : cookie(request, "universum_session");
   if (!sid) return null;
   const token = await env.SESSIONS.get(sid);
   if (!token) return null;
@@ -98,12 +99,12 @@ export default {
         if (user.login !== env.ADMIN_GITHUB_LOGIN) return new Response("Access denied", { status: 403 });
         const sid = randomToken();
         await env.SESSIONS.put(sid, tokenData.access_token, { expirationTtl: 60 * 60 * 24 * 7 });
-        return redirect(env.ADMIN_URL + "/admin/?login=ok", { "Set-Cookie": [setCookie("universum_session", sid, { maxAge: 604800 }), setCookie("universum_oauth_state", "", { sameSite: "Lax", maxAge: 0 })] });
+        return redirect(env.ADMIN_URL + "/admin/#session=" + encodeURIComponent(sid), { "Set-Cookie": setCookie("universum_oauth_state", "", { sameSite: "Lax", maxAge: 0 }) });
       }
       if (url.pathname === "/auth/logout" && request.method === "POST") {
-        const sid = cookie(request, "universum_session");
-        if (sid) await env.SESSIONS.delete(sid);
-        return json({ ok: true }, 200, { ...cors, "Set-Cookie": setCookie("universum_session", "", { maxAge: 0 }) });
+        const session = await currentUser(request, env);
+        if (session) await env.SESSIONS.delete(session.sid);
+        return json({ ok: true }, 200, cors);
       }
       if (url.pathname.startsWith("/api/")) {
         const session = await currentUser(request, env);

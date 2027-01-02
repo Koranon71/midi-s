@@ -17,4 +17,4 @@ Backend for the static GitHub Pages admin panel.
    - `npx wrangler deploy`
 6. Open `/admin/` on GitHub Pages and paste the Worker URL into the API field.
 
-The Worker accepts the GitHub login configured in `ADMIN_GITHUB_LOGIN` only. It stores session tokens in KV and exposes them only through HttpOnly cookies. The browser never receives a GitHub token.
+The Worker accepts the GitHub login configured in `ADMIN_GITHUB_LOGIN` only. It stores session tokens in KV and exposes them only through HttpOnly cookies. The browser receives only a short-lived opaque session ID in the URL fragment, then keeps it in sessionStorage. The actual GitHub access token remains in KV and is never sent to the browser.

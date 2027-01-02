@@ -1,9 +1,9 @@
-const $=id=>document.getElementById(id);let api=localStorage.getItem("universum-admin-api")||"",tracks=[],overrides={},covers={},selected=null,me=null;
+const $=id=>document.getElementById(id);let api=localStorage.getItem("universum-admin-api")||"",session=sessionStorage.getItem("universum-admin-session")||"",tracks=[],overrides={},covers={},selected=null,me=null;
 $("apiBase").value=api;
 function base(){return api.replace(/\/$/,"")}
 function notice(msg,type=""){const n=$("notice");n.textContent=msg;n.className="notice "+type}
-function headers(){return {"Content-Type":"application/json"}}
-async function request(path,options={}){const r=await fetch(base()+path,{...options,credentials:"include",headers:{...headers(),...(options.headers||{})}});let d={};try{d=await r.json()}catch{}if(!r.ok)throw new Error(d.error||("HTTP "+r.status));return d}
+function headers(){return {"Content-Type":"application/json",...(session?{"Authorization":"Bearer "+session}:{})}}
+async function request(path,options={}){const r=await fetch(base()+path,{...options,credentials:"omit",headers:{...headers(),...(options.headers||{})}});let d={};try{d=await r.json()}catch{}if(!r.ok)throw new Error(d.error||("HTTP "+r.status));return d}
 function effective(t){const o=overrides[t.id]||{};return {title:o.title??t.title,artist:o.artist??t.artist}}
 function renderList(){const q=$("search").value.toLowerCase().trim();const found=tracks.filter(t=>{const x=effective(t);return (x.title+" "+x.artist).toLowerCase().includes(q)}).slice(0,250);$("list").innerHTML=found.map(t=>{const x=effective(t);const cover=covers[t.id];return '<div class="item '+(selected?.id===t.id?'active':'')+'" data-id="'+encodeURIComponent(t.id)+'"><img class="thumb" src="'+(cover||"")+'" onerror="this.style.visibility=\'hidden\'"><div><b>'+esc(x.title)+'</b><small>'+esc(x.artist||"Неизвестный автор")+'</small></div></div>'}).join("")||'<div class="empty">Ничего не найдено</div>';document.querySelectorAll(".item").forEach(el=>el.onclick=()=>selectTrack(decodeURIComponent(el.dataset.id)));$("count").textContent=tracks.length+" треков"}
 function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
@@ -12,10 +12,10 @@ function preview(){const u=$("cover").value.trim();$("preview").src=u}
 async function load(){if(!api){notice("Укажи адрес Worker в поле справа сверху.");return}try{const who=await request("/api/me");me=who;const d=await request("/api/catalog");tracks=d.tracks;overrides=d.overrides||{};covers=d.covers||{};$("who").textContent="ONLINE · "+who.login;$("logout").hidden=false;$("loginPanel").classList.add("hidden");$("editorLayout").classList.remove("hidden");notice("Каталог загружен. Выбери трек и отредактируй его.","good");renderList();if(selected)selectTrack(selected.id)}catch(e){$("who").textContent="DISCONNECTED";$("loginPanel").classList.remove("hidden");$("editorLayout").classList.add("hidden");notice(e.message)}}
 $("setApi").onclick=()=>{api=$("apiBase").value.trim().replace(/\/$/,"");localStorage.setItem("universum-admin-api",api);notice("Адрес API сохранён в этом браузере.");};
 $("login").onclick=()=>{if(!base()){notice("Сначала укажи адрес Worker.");return}location.href=base()+"/auth/login"};
-$("logout").onclick=async()=>{try{await request("/auth/logout",{method:"POST"})}catch{}location.reload()};
+$("logout").onclick=async()=>{try{await request("/auth/logout",{method:"POST"})}catch{}session="";sessionStorage.removeItem("universum-admin-session");location.reload()};
 $("search").oninput=renderList;$("previewBtn").onclick=preview;$("cover").onchange=preview;$("clearCover").onclick=()=>{$("cover").value="";$("preview").removeAttribute("src")};
 $("save").onclick=async()=>{if(!selected)return;const id=selected.id,baseTrack=selected;const title=$("title").value.trim(),artist=$("artist").value.trim(),cover=$("cover").value.trim();if(!title){notice("Название не может быть пустым.","error");return}if(cover&&!/^https?:\/\//i.test(cover)){notice("Обложка должна быть ссылкой http(s).","error");return}
 const next={...overrides};if(title===baseTrack.title&&artist===(baseTrack.artist||""))delete next[id];else next[id]={title,artist};const nextCovers={...covers};if(cover)nextCovers[id]=cover;else delete nextCovers[id];
 $("save").disabled=true;notice("Сохраняем изменения в GitHub…");try{await request("/api/save",{method:"POST",body:JSON.stringify({overrides:next,covers:nextCovers})});overrides=next;covers=nextCovers;notice("Сохранено. Обновление GitHub Pages начнётся автоматически.","good");renderList()}catch(e){notice("Не удалось сохранить: "+e.message,"error")}finally{$("save").disabled=false}};
-if(new URLSearchParams(location.search).get("login")==="ok"){history.replaceState({},"",location.pathname);notice("GitHub авторизация прошла. Загружаем каталог…")}
+if(location.hash.startsWith("#session=")){session=decodeURIComponent(location.hash.slice(9));sessionStorage.setItem("universum-admin-session",session);history.replaceState({},"",location.pathname);notice("GitHub авторизация прошла. Загружаем каталог…")}
 if(api)load();
