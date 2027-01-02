@@ -6,7 +6,7 @@ function headers(){return {"Content-Type":"application/json",...(session?{"Autho
 async function request(path,options={}){const r=await fetch(base()+path,{...options,credentials:"omit",headers:{...headers(),...(options.headers||{})}});let d={};try{d=await r.json()}catch{}if(!r.ok)throw new Error(d.error||("HTTP "+r.status));return d}
 function effective(t){const o=overrides[t.id]||{};return {title:o.title??t.title,artist:o.artist??t.artist}}
 function renderList(){if(!Array.isArray(tracks)){notice("Каталог не загружен: API вернул не массив треков. Переподключись к Worker после обновления.","error");return}const q=$("search").value.toLowerCase().trim();const matching=tracks.filter(t=>{const x=effective(t);return (x.title+" "+x.artist).toLowerCase().includes(q)});const found=matching.slice(0,visibleLimit);$("moreInfo").textContent="Показано "+found.length+" из "+matching.length;$("moreBtn").hidden=found.length>=matching.length;$("list").innerHTML=found.map(t=>{const x=effective(t);const legacyId=t.id.replace(/%2F/i,"/");const cover=covers[t.id]||covers[legacyId];return '<div class="item '+(selected?.id===t.id?'active':'')+'" data-id="'+encodeURIComponent(t.id)+'"><input class="pick" type="checkbox" aria-label="Выбрать композицию" '+(selectedIds.has(t.id)?'checked':'')+'><img class="thumb" src="'+(cover||"")+'" onerror="this.style.visibility=\'hidden\'"><div class="item-info"><b>'+esc(x.title)+'</b><small>'+esc(x.artist||"Неизвестный автор")+'</small></div></div>'}).join("")||'<div class="empty">Ничего не найдено</div>';document.querySelectorAll(".item").forEach(el=>{el.onclick=e=>{if(e.target.classList.contains("pick"))return;selectTrack(decodeURIComponent(el.dataset.id))};const cb=el.querySelector(".pick");cb.onchange=()=>{const id=decodeURIComponent(el.dataset.id);if(cb.checked)selectedIds.add(id);else selectedIds.delete(id);updateBulkCount()}});$("count").textContent=tracks.length+" треков";updateBulkCount()}
-function updateBulkCount(){$("bulkCount").textContent=selectedIds.size+" выбрано";$("bulkPanel").classList.toggle("hidden",selectedIds.size===0)}
+function updateBulkCount(){$("bulkCount").textContent=selectedIds.size+" выбрано";$("bulkPanel").classList.toggle("hidden",selectedIds.size===0);if($("batchFindCovers"))$("batchFindCovers").disabled=selectedIds.size===0}
 function draftKey(){return "universum-admin-draft:"+base()}
 function updatePublishUI(){const count=Object.keys(pending.overrides).length+Object.keys(pending.covers).length;$("pendingInfo").textContent=count?("Ожидают публикации: "+count+" изменений"):"Нет неопубликованных изменений";$("publish").disabled=!count;$("discardPending").disabled=!count}
 function persistDraft(){localStorage.setItem(draftKey(),JSON.stringify(pending));updatePublishUI()}
@@ -21,6 +21,44 @@ $("bulkArtistApply").onclick=()=>{const artist=$("bulkArtist").value.trim();if(!
 $("bulkCoverApply").onclick=()=>{const cover=$("bulkCover").value.trim();if(!/^https?:\/\//i.test(cover)){notice("Укажи корректную ссылку http(s) на обложку.","error");return}saveBulk((id,next,nextCovers)=>{nextCovers[id]=cover},"Обложка назначена")};
 $("bulkCoverRemove").onclick=()=>saveBulk((id,next,nextCovers)=>{delete nextCovers[id];delete nextCovers[id.replace(/%2F/i,"/")]},"Обложки удалены");
 $("bulkReset").onclick=()=>{if(!confirm("Сбросить индивидуальные названия и авторов выбранных композиций?"))return;saveBulk((id,next)=>{delete next[id]},"Индивидуальные данные сброшены")};
+
+let batchStopRequested=false,batchResults=[];
+function renderBatchResults(){
+ const root=$("batchResults");if(!root)return;
+ root.innerHTML=batchResults.map((entry,index)=>{
+  const head='<section class="batch-result"><div class="batch-track"><b>'+esc(entry.track.title)+'</b><small>'+esc(entry.track.artist||"Неизвестный автор")+'</small><span class="hint">'+esc(entry.status)+'</span></div>';
+  if(!entry.candidates.length)return head+'<p class="hint">Подходящие обложки не найдены.</p></section>';
+  const choices=entry.candidates.slice(0,3).map((item,ci)=>'<div class="batch-choice"><img src="'+esc(item.url)+'" alt="" onerror="this.style.opacity=.2"><div class="candidate-info"><b>'+esc(item.album||item.title)+'</b><small>'+esc(item.artist||item.title)+' · '+esc(item.source)+' · '+Math.round(item.score*100)+'%</small><button class="btn" data-batch-track="'+index+'" data-batch-candidate="'+ci+'">В черновик</button></div></div>').join("");
+  return head+'<div class="batch-choices">'+choices+'</div></section>';
+ }).join("");
+ root.querySelectorAll("[data-batch-track]").forEach(button=>button.onclick=()=>{
+  const entry=batchResults[Number(button.dataset.batchTrack)],item=entry?.candidates[Number(button.dataset.batchCandidate)];
+  if(!entry||!item)return;
+  const changes={overrides:{},covers:{}};changes.covers[entry.track.id]=item.url;
+  stageChanges(changes,"Обложка добавлена в черновик: "+entry.track.title);
+  entry.status="Обложка добавлена в черновик";renderBatchResults();
+ });
+}
+$("batchFindCovers").onclick=async()=>{
+ const ids=[...selectedIds].slice(0,20);
+ if(!ids.length)return;
+ const queue=ids.map(id=>tracks.find(t=>t.id===id)).filter(t=>t&&!covers[t.id]&&!covers[t.id.replace(/%2F/i,"/")]);
+ if(!queue.length){notice("Среди выбранных треков нет композиций без назначенной обложки.");return}
+ batchStopRequested=false;batchResults=queue.map(track=>({track:{...track,...effective(track)},candidates:[],status:"Ожидает поиска"}));
+ renderBatchResults();$("batchFindCovers").disabled=true;$("batchStopCovers").hidden=false;
+ for(let i=0;i<batchResults.length;i++){
+  if(batchStopRequested){batchResults[i].status="Остановлено";for(let j=i+1;j<batchResults.length;j++)batchResults[j].status="Не обработан";break}
+  const entry=batchResults[i];entry.status="Ищем…";renderBatchResults();notice("Поиск обложек: "+(i+1)+" из "+batchResults.length+" — "+entry.track.title+". Не закрывай страницу.");
+  try{const result=await findCoverCandidates(entry.track);entry.candidates=result.candidates;entry.status=result.candidates.length?"Найдено вариантов: "+result.candidates.length:"Ничего не найдено";if(result.errors.length)entry.status+=" · "+result.errors.join("; ")}
+  catch(error){entry.status="Ошибка поиска: "+error.message}
+  renderBatchResults();
+ }
+ $("batchFindCovers").disabled=false;$("batchStopCovers").hidden=true;
+ const found=batchResults.filter(x=>x.candidates.length).length;
+ notice("Пакетный поиск завершён: "+found+" из "+batchResults.length+" треков имеют варианты. Выбирай обложки вручную — они сохраняются в черновики.","good");
+};
+$("batchStopCovers").onclick=()=>{batchStopRequested=true;$("batchStopCovers").disabled=true;notice("Останавливаем пакет после текущего трека…")};
+
 
 function coverNorm(value){return String(value||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9а-яё]+/gi," ").trim().replace(/\s+/g," ")}
 function coverScore(a,b){const x=coverNorm(a),y=coverNorm(b);if(!x||!y)return 0;if(x===y)return 1;if(x.includes(y)||y.includes(x)){const ratio=Math.min(x.length,y.length)/Math.max(x.length,y.length);if(ratio>=.62)return .88}const aa=new Set(x.split(" ")),bb=new Set(y.split(" "));const common=[...aa].filter(v=>bb.has(v)).length;return common/(new Set([...aa,...bb]).size||1)}
