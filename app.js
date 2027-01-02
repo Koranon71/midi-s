@@ -359,6 +359,19 @@ async function loadLibrary() {
     const response=await fetch("./tracks.json");
     if(!response.ok) throw new Error("tracks.json: "+response.status);
     state.tracks=await response.json();
+    try {
+      const overridesResponse=await fetch("./track-overrides.json");
+      if(overridesResponse.ok){
+        const overrides=await overridesResponse.json();
+        for(const track of state.tracks){
+          const override=overrides?.[track.id];
+          if(override&&typeof override==="object"){
+            if(typeof override.title==="string"&&override.title.trim()) track.title=override.title.trim();
+            if(typeof override.artist==="string") track.artist=override.artist.trim();
+          }
+        }
+      }
+    } catch(error) { console.warn("Track overrides unavailable:",error.message); }
     if(!state.tracks.length) throw new Error("Каталог пуст");
     const coverResponse=await fetch("./covers.json");
     if(coverResponse.ok){

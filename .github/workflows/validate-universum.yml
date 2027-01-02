@@ -23,6 +23,6 @@ jobs:
       - name: Check JavaScript syntax
         run: |
           node --input-type=module --check < app.js
-          node --check terminal.js
+          node --check terminal.js\n          node --check admin/admin.js\n          node --check worker/src/index.js
       - name: Validate track catalogue
         run: python -m json.tool tracks.json > /dev/null
