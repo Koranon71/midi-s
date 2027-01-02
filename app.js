@@ -118,21 +118,8 @@ function render() {
       <div class="tile-actions"><button class="tile-fav ${state.favorites.has(t.id)?"active":""}" data-fav="${esc(t.id)}" aria-label="В избранное">♡</button></div>
     </article>`
   ).join("");
-  if(state.coverObserver) state.coverObserver.disconnect();
-  if("IntersectionObserver" in window){
-    state.coverObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
-      if(!entry.isIntersecting)return;
-      const track=state.tracks.find(t=>t.id===entry.target.dataset.id);
-      if(track) void loadCover(track);
-      state.coverObserver.unobserve(entry.target);
-    }),{root:document.querySelector(".library"),rootMargin:"180px"});
-    document.querySelectorAll(".track-card").forEach(card=>{
-      const id=card.dataset.id;
-      if(!state.covers[id]&&!hasFreshCoverMiss(id)) state.coverObserver.observe(card);
-    });
-  }else{
-    state.filtered.slice(0,8).forEach(track=>void loadCover(track));
-  }
+  // Artwork lookup is deliberately on-demand (when a track is played).
+  // Do not query iTunes/MusicBrainz for every visible card: that triggers rate limits.
   if(state.view!=="player") requestAnimationFrame(()=>{const library=document.querySelector(".library");const savedScroll=Number(readStored("universum-library-scroll",0))||0;if(library)library.scrollTop=libraryScrollTop||savedScroll;});
 }
 function updatePlayer() {
