@@ -1,4 +1,4 @@
-const VERSION = "universum-cache-v1";
+const VERSION = "universum-cache-v2";
 const SHELL = VERSION + "-shell";
 const DATA = VERSION + "-data";
 const MEDIA = VERSION + "-media";
