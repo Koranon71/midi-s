@@ -295,8 +295,11 @@ function hasFreshCoverMiss(id){
   return missedAt>0&&Date.now()-missedAt<COVER_MISS_TTL;
 }
 async function loadCover(track){
-  if(state.manualCovers[track.id]){state.covers[track.id]=state.manualCovers[track.id];applyCover(track);void updateDominantCoverColor(track,state.manualCovers[track.id]);return;}
-  if(state.covers[track.id]){applyCover(track);void updateDominantCoverColor(track,state.covers[track.id]);return;}
+  const legacyId=track.id.replace(/%2F/i,"/");
+  const manualCover=state.manualCovers[track.id]||state.manualCovers[legacyId];
+  if(manualCover){state.covers[track.id]=manualCover;applyCover(track);void updateDominantCoverColor(track,manualCover);return;}
+  const savedCover=state.covers[track.id]||state.covers[legacyId];
+  if(savedCover){state.covers[track.id]=savedCover;applyCover(track);void updateDominantCoverColor(track,savedCover);return;}
   if(hasFreshCoverMiss(track.id)||state.coverPending.has(track.id))return;
   state.coverPending.add(track.id);
   let coverUrl=null;
@@ -364,7 +367,7 @@ async function loadLibrary() {
       if(overridesResponse.ok){
         const overrides=await overridesResponse.json();
         for(const track of state.tracks){
-          const override=overrides?.[track.id];
+          const override=overrides?.[track.id]??overrides?.[track.id.replace(/%2F/i,"/")];
           if(override&&typeof override==="object"){
             if(typeof override.title==="string"&&override.title.trim()) track.title=override.title.trim();
             if(typeof override.artist==="string") track.artist=override.artist.trim();
