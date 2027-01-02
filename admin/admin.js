@@ -11,7 +11,7 @@ async function saveBulk(mutator,message){if(!selectedIds.size)return;const next=
 $("selectVisible").onclick=()=>{const q=$("search").value.toLowerCase().trim();tracks.filter(t=>{const x=effective(t);return (x.title+" "+x.artist).toLowerCase().includes(q)}).slice(0,250).forEach(t=>selectedIds.add(t.id));renderList()};
 $("clearSelection").onclick=()=>{selectedIds.clear();renderList()};
 $("bulkArtistApply").onclick=()=>{const artist=$("bulkArtist").value.trim();if(!artist){notice("Введи исполнителя для массового изменения.","error");return}saveBulk((id,next)=>{const t=tracks.find(x=>x.id===id),x=effective(t);next[id]={...x,artist}}, "Исполнитель обновлён")};
-$("bulkCoverApply").onclick=()=>{const cover=$("bulkCover").value.trim();if(!/^https?:\\/\\//i.test(cover)){notice("Укажи корректную ссылку http(s) на обложку.","error");return}saveBulk((id,next,nextCovers)=>{nextCovers[id]=cover},"Обложка назначена")};
+$("bulkCoverApply").onclick=()=>{const cover=$("bulkCover").value.trim();if(!/^https?:\/\//i.test(cover)){notice("Укажи корректную ссылку http(s) на обложку.","error");return}saveBulk((id,next,nextCovers)=>{nextCovers[id]=cover},"Обложка назначена")};
 $("bulkCoverRemove").onclick=()=>saveBulk((id,next,nextCovers)=>{delete nextCovers[id]},"Обложки удалены");
 $("bulkReset").onclick=()=>{if(!confirm("Сбросить индивидуальные названия и авторов выбранных композиций?"))return;saveBulk((id,next)=>{delete next[id]},"Индивидуальные данные сброшены")};
 function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
