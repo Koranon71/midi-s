@@ -75,7 +75,12 @@ async function cacheFirst(request, cacheName, limit) {
 
   const response = await fetch(request);
   if (response.ok || response.type === "opaque") {
-    await cache.put(request, response.clone());
+    try {
+      await cache.put(request, response.clone());
+    } catch (error) {
+      // Quota pressure must never break a successful file or image request.
+      console.warn("Universum: browser cache is full:", error);
+    }
     const keys = await cache.keys();
     while (keys.length > limit) {
       await cache.delete(keys.shift());
@@ -101,6 +106,18 @@ self.addEventListener("fetch", event => {
 
   if (ownOrigin && path.endsWith(".mid")) {
     // MIDI files are cached only after the listener actually selects them.
+    event.respondWith(cacheFirst(request, MEDIA, 220));
+    return;
+  }
+
+  if (request.destination === "script" && url.hostname === "esm.sh") {
+    // Keep the bundled MIDI engine available for repeat visits.
+    event.respondWith(cacheFirst(request, SHELL, 40));
+    return;
+  }
+
+  if (url.hostname === "raw.githubusercontent.com" && path.endsWith(".sf2")) {
+    // The SoundFont is cached only after the listener has chosen to load the player.
     event.respondWith(cacheFirst(request, MEDIA, 220));
     return;
   }
