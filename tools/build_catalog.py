@@ -72,7 +72,22 @@ def build_catalog() -> list[dict[str, str]]:
             by_stem.setdefault(norm(path.stem), []).append(path)
 
         matched: set[str] = set()
+        unique_tracks: dict[str, tuple[str, str]] = {}
         for title, credit in flatten_tracks(data):
+            key = norm(title)
+            if key in unique_tracks:
+                previous_title, previous_credit = unique_tracks[key]
+                previous_known = previous_credit.strip() not in {"", "???", "Не указан"}
+                current_known = credit.strip() not in {"", "???", "Не указан"}
+                if previous_known and current_known and previous_credit.strip() != credit.strip():
+                    raise ValueError(f"[{category or 'корень'}] конфликт авторов для повторной записи {title!r}: {previous_credit!r} / {credit!r}")
+                if current_known and not previous_known:
+                    unique_tracks[key] = (title, credit)
+                print(f"[WARN] Дубликат записи в YAML объединён: [{category or 'корень'}] {title}")
+                continue
+            unique_tracks[key] = (title, credit)
+
+        for title, credit in unique_tracks.values():
             candidates = by_stem.get(norm(title), [])
             if len(candidates) != 1:
                 detail = ", ".join(p.relative_to(ROOT).as_posix() for p in candidates) or "файл не найден"
