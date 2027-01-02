@@ -7,5 +7,6 @@ binding = "SESSIONS"
 id = "bd3922ba5e804ffb88eaf05d0b58dac8"
 
 [vars]
-ADMIN_ORIGIN = "https://koranon71.github.io"\nADMIN_URL = "https://koranon71.github.io/midi-s"
+ADMIN_ORIGIN = "https://koranon71.github.io"
+ADMIN_URL = "https://koranon71.github.io/midi-s"
 ADMIN_GITHUB_LOGIN = "Koranon71"
