@@ -30,7 +30,7 @@ $("login").onclick=()=>{if(!base()){notice("Сначала укажи адрес
 $("logout").onclick=async()=>{try{await request("/auth/logout",{method:"POST"})}catch{}session="";sessionStorage.removeItem("universum-admin-session");location.reload()};
 $("search").oninput=()=>{visibleLimit=250;renderList()};$("moreBtn").onclick=()=>{visibleLimit+=250;renderList()};$("previewBtn").onclick=preview;$("cover").onchange=preview;$("clearCover").onclick=()=>{$("cover").value="";$("preview").removeAttribute("src")};
 $("save").onclick=()=>{if(!selected)return;const id=selected.id,baseTrack=selected;const title=$("title").value.trim(),artist=$("artist").value.trim(),cover=$("cover").value.trim();if(!title){notice("Название не может быть пустым.","error");return}if(cover&&!/^https?:\/\//i.test(cover)){notice("Обложка должна быть ссылкой http(s).","error");return}
-const changes={overrides:{},covers:{}},legacyId=id.replace(/%2F/i,"/");if(title===baseTrack.title&&artist===(baseTrack.artist||""))changes.overrides[id]=null;else changes.overrides[id]={title,artist};if(cover){changes.covers[id]=cover;if(legacyId!==id)changes.covers[legacyId]=null}else{changes.covers[id]=null;if(legacyId!==id)changes.covers[legacyId]=null}
+const changes={overrides:{},covers:{}},legacyId=id.replace(/%2F/i,"/");if(title===baseTrack.title&&artist===(baseTrack.artist||""))changes.overrides[id]=null;else changes.overrides[id]={title,artist};changes.covers[id]=cover||null;
 stageChanges(changes,"Черновик трека сохранён");};
 if(location.hash.startsWith("#session=")){session=decodeURIComponent(location.hash.slice(9));sessionStorage.setItem("universum-admin-session",session);history.replaceState({},"",location.pathname);notice("GitHub авторизация прошла. Загружаем каталог…")}
 if(api)load();
